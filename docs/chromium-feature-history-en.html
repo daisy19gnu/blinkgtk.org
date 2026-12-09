@@ -45,7 +45,7 @@
 </div><div class="card doc">
 <h1 id="chromium-147--154--what-blinkgtk-gained">Chromium 147 → 154 —
 What BlinkGTK Gained</h1>
-<p>Version: 1.2.7-build5 / Language: English | <a
+<p>Version: 1.2.8-build1 / Language: English | <a
 href="chromium-feature-history-ja.html">日本語</a></p>
 <p>BlinkGTK embeds Chromium's rendering engine, Blink, as-is. When
 Chromium gains a new<br />
@@ -1191,6 +1191,79 @@ upstream commit descriptions and the source; we did not<br />
 run and measure them. We did not measure
 <code>text-decoration-inset</code> or the ruby and underline placement
 in horizontal text.</p>
+<h2
+id="157--158--new-defaults-and-a-change-to-the-xslt-feature-flag">157 →
+158 — new defaults, and a change to the XSLT feature flag</h2>
+<p>The release for BlinkGTK 1.2.7 (Chromium 158). 44 Blink features
+became enabled by default (15 promoted from experimental and similar, 29
+newly added as enabled) and 7 were turned off by default. Nine
+user-facing CSS properties were added, but all are experimental and not
+usable by default.</p>
+<h3 id="migration-notes-3">Migration notes</h3>
+<ul>
+<li><strong>The XSLT feature flag (<code>XSLT</code>) is no longer
+marked enabled by default; it is now enabled through a deprecation
+origin trial</strong>. Pages that display XML through an XSLT stylesheet
+may render differently in 158 (not confirmed by running it)</li>
+<li>The <code>top-level-storage-access</code> permission descriptor
+(IDL) was removed</li>
+</ul>
+<h3 id="other-features-enabled-by-default-main-ones">Other features
+enabled by default (main ones)</h3>
+<ul>
+<li>Logical <code>flow-start</code> / <code>flow-end</code>
+(<code>CSSFlowStartAndEnd</code>)</li>
+<li>Pseudo-elements for media elements
+(<code>CSSMediaElementPseudos</code>)</li>
+<li>Nastaliq shaping for Arabic script
+(<code>NastaliqScript</code>)</li>
+</ul>
+<h3 id="not-measured-3">Not measured</h3>
+<p>This chapter is based on the differences in feature flags, CSS
+properties and IDL between the 157.0.8103.38 and 158.0.8127.36 sources
+(added on 2026-12-09 together with the 159 chapter). Nothing was run or
+measured. No default change affecting vertical typesetting was found in
+this diff.</p>
+<h2
+id="158--159--webtransport-features-become-default-protected-audience-removed">158
+→ 159 — WebTransport features become default, Protected Audience
+removed</h2>
+<p>The release for BlinkGTK 1.2.8 (Chromium 159).</p>
+<h3 id="enabled-by-default">Enabled by default</h3>
+<ul>
+<li>Seven WebTransport features: congestion-control selection
+(<code>WebTransportCongestionControl</code>), datagram read/write forms
+(<code>WebTransportDatagramsReadableType</code>,
+<code>WebTransportDatagramsWritable</code>), exporting keying material
+(<code>WebTransportExportKeyingMaterial</code>), receive and send
+streams (<code>WebTransportReceiveStream</code>,
+<code>WebTransportSendGroup</code>), and error serialization
+(<code>WebTransportErrorSerialization</code>)</li>
+<li>ICU-based capitalization (<code>ICUCapitalization</code>:
+<code>text-transform: capitalize</code> is applied by ICU according to
+the element's language)</li>
+<li>A fast path for laying out paragraphs made only of Latin text and
+punctuation
+(<code>LayoutSegmentationFastPathForLatinAndPunctuation</code>). It
+applies only to paragraphs consisting of Latin characters (below U+0250)
+and general punctuation (U+2010–U+2027); <strong>paragraphs containing
+Japanese characters are not affected</strong></li>
+</ul>
+<h3 id="removed-migration-notes">Removed (migration notes)</h3>
+<ul>
+<li>Protected Audience (FLEDGE) and related features
+(<code>Fledge</code> and others)</li>
+<li>Document Patching (<code>DocumentPatching</code>) and
+ResponsiveIframes (<code>ResponsiveIframes</code>)</li>
+<li><code>"top-level-storage-access"</code> is no longer a permission
+request type (it no longer reaches BlinkGTK's permission-request
+signal)</li>
+</ul>
+<h3 id="not-measured-4">Not measured</h3>
+<p>This chapter is based on the feature-flag differences between
+158.0.8127.88 and 159.0.8154.13 (the 159 beta) and on upstream commit
+descriptions. The difference to stable 159.0.8154.58 was not taken.
+WebTransport and ICU capitalization were not run to confirm.</p>
 <h2
 id="where-japanese-typography-stands--the-eight-versions-at-a-glance">Where
 Japanese typography stands — the eight versions at a glance</h2>

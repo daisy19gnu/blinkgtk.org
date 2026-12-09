@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BlinkGTK 1.2.8-build1 リリースノート — BlinkGTK</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="docs.css" />
+<meta name="description" content="リリース日: 2026-12-09 / Chromium: 159.0.8154.58 / 言語: 日本語 | English">
+<link rel="canonical" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BlinkGTK 1.2.8-build1 リリースノート — BlinkGTK">
+<meta property="og:description" content="リリース日: 2026-12-09 / Chromium: 159.0.8154.58 / 言語: 日本語 | English">
+<meta property="og:url" content="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
+<meta property="og:site_name" content="BlinkGTK">
+<meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/privacy-consent.js" defer></script>
+<link rel="alternate" hreflang="en" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-en.html">
+<link rel="alternate" hreflang="ja" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
+</head>
+<body>
+<div class="wrap"><div class="navbar">
+  <a href="index.html">Documentation</a> ·
+  <a href="../index.html">BlinkGTK</a> ·
+  <span class="langsw"><strong>日本語</strong> / <a href="RELEASE_NOTES-1.2.8-en.html" hreflang="en" lang="en">English</a></span>
+</div><div class="card doc">
+<h1 id="blinkgtk-128-build1-リリースノート">BlinkGTK 1.2.8-build1
+リリースノート</h1>
+<p><strong>リリース日</strong>: 2026-12-09 / <strong>Chromium</strong>:
+159.0.8154.58 / 言語: 日本語 | <a
+href="RELEASE_NOTES-1.2.8-en.html">English</a></p>
+<h2 id="build1-chromium-159-へ更新">build1: Chromium 159 へ更新</h2>
+<p>BlinkGTK のレンダリングエンジンを Chromium
+<strong>159.0.8154.58</strong> に更新しました。</p>
+<h3 id="できるようになったこと">できるようになったこと</h3>
+<p><strong>スクリーンリーダーをアプリから有効にできる</strong> —
+<code>blink_gtk_set_accessibility_enabled()</code>
+で、スクリーンリーダー (Orca など)
+が起動していなくても、ページの構造を支援技術に渡せます。アプリの設定画面からアクセシビリティを切り替える場合などに使います。今どうなっているかは
+<code>blink_gtk_get_accessibility_enabled()</code> と
+<code>blink_web_view_get_accessibility_enabled()</code>
+で調べられます。詳しくは <a
+href="https://blinkgtk.org/docs/api-reference/accessibility-api-ja.html">アクセシビリティ
+API</a> をご覧ください。</p>
+<p><strong>右クリックメニューに項目を足す・自前のメニューに替える</strong>
+— <code>context-menu</code> シグナルで、メニューを出す直前にその内容
+(<code>GMenu</code>) を変えられます。アプリのアクション
+(<code>win.xxx</code>・<code>app.xxx</code>) をそのまま項目にでき、TRUE
+を返せばアプリ自身のメニューを出せます。右クリックした所がリンク・画像・入力欄・選択した文字のどれかも分かります。詳しくは
+<a
+href="https://blinkgtk.org/docs/api-reference/context-menu-api-ja.html">右クリックメニュー
+API</a> をご覧ください。</p>
+<p><strong>読み込みの進み具合の通知</strong> — プロパティ
+<code>estimated-load-progress</code> の変化が
+<code>notify::estimated-load-progress</code>
+で届くようになりました。以前からヘッダに説明がありましたが、プロパティとして登録していなかったため、通知が届いていませんでした。</p>
+<h3 id="速くなったこと">速くなったこと</h3>
+<ul>
+<li><strong>起動</strong>:
+子プロセスを作るための補助のプロセスのうち、普段は使わない 1 つ
+(サンドボックスを掛けないもの)
+を、使うときまで起動しないようにしました。ライブラリどうしの結び付けも見直しました。いずれもページが最初に表示されるまでの時間が短くなります</li>
+<li><strong>ページの一部だけが変わるときの描画</strong>: 変わった範囲を
+256 ピクセルの区画に分けて GTK
+に渡すようにしました。小さな範囲が頻繁に変わるページ
+(アニメーションや時計など) で、アプリ側の処理が軽くなります</li>
+</ul>
+<h3 id="直したこと">直したこと</h3>
+<ul>
+<li><strong>コンテンツ保護のコピー禁止・貼り付け禁止</strong>:
+<code>BLINK_CONTENT_POLICY_NO_COPY</code> を設定しても、文字を選択して
+Ctrl+C を押すとコピーできていました。キー操作
+(Ctrl+C・Ctrl+X・Ctrl+Insert・Shift+Delete)、ページのスクリプトからのコピー、中クリックの貼り付け用の選択
+(PRIMARY)
+のいずれでもコピーできないようにしました。<code>BLINK_CONTENT_POLICY_NO_PASTE</code>
+も、Ctrl+V・Shift+Insert
+とページのスクリプトからの読み取りを止めるようにしました。電子書籍向けのプリセット
+(<code>BLINK_CONTENT_POLICY_EBOOK_READER</code>)
+をお使いの場合は、本版への更新をお勧めします</li>
+<li><strong>他のアプリとのコピー・貼り付け</strong>:
+ページのスクリプトや右クリックメニューでコピーした文字が他のアプリに届かず、他のアプリでコピーした文字をページに貼れませんでした
+(Ctrl+C
+だけは届いていました)。文字のやり取りができるようにしました。HTML
+と画像はまだ扱いません</li>
+<li><strong>米国配列でないキーボード</strong>:
+フランス語・ドイツ語などの配列や仮想キーボードで、ページが受け取るキー
+(keydown)
+とショートカットがキーの位置で決まり、押した文字と違うキーになっていました
+(たとえばフランス語の配列では、A のキーが米国配列の Q
+の位置にあるため、Ctrl+A が Ctrl+Q
+として届きます)。押した文字どおりに届くようにしました。入力メソッドを使わない環境で、文字キーを押してもページにキーとして届かなかった問題も直しました</li>
+<li><strong>端末への出力</strong>:
+既定の起動では、描画のたびの診断の行などを端末に出さないようにしました。調査のために出したいときは
+<code>BLINKGTK_DIAG_VERBOSE=1</code> を指定してください</li>
+</ul>
+<h3 id="前の版から上げる方へ">前の版から上げる方へ</h3>
+<ul>
+<li><strong>アプリを作り直す必要はありません</strong>。消えた関数や、引数・型が変わった関数はありません</li>
+<li><code>blink_web_view_set_frame_data()</code>
+を非推奨にしました。以前から、呼んでも表示は変わりません。呼び出しを外してください
+(<code>-Werror</code>
+でビルドしている場合は、コンパイル時の警告で止まります)</li>
+<li><code>blink_web_view_register_message_handler()</code> の名前の規則:
+空の名前と <code>:</code>
+を含む名前は登録せずに断るようにしました。以前は登録できましたが、メッセージは届いていませんでした</li>
+<li>権限の要求の種類から <code>"top-level-storage-access"</code>
+が無くなりました (Chromium 159 で上流が取り除いたため)</li>
+<li>今回の変更は、次の環境変数で以前の動作に戻せます。不具合が疑われるときの切り分けにお使いください</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>環境変数</th>
+<th>戻るもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BLINKGTK_LAZY_UNSANDBOXED_ZYGOTE=0</code></td>
+<td>補助のプロセスを起動時に立てる</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_TILED_TEXTURES=0</code></td>
+<td>部分更新を区画に分けずに 1 枚で渡す</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_CLIPBOARD_BRIDGE=0</code></td>
+<td>他のアプリとのコピー・貼り付けの橋渡しを止める</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_COMMIT_AS_KEY=0</code></td>
+<td>入力メソッドが確定した 1 文字をキーとしてページに渡さない</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_DIAG_VERBOSE=1</code></td>
+<td>診断の行を端末に出す</td>
+</tr>
+</tbody>
+</table>
+<h2 id="セキュリティ-chromium-159">セキュリティ (Chromium 159)</h2>
+<p>Chromium 159 のデスクトップ安定版には、上流のセキュリティ修正 273
+件が含まれています。修正の詳細は<a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html">Chromium
+の公式発表</a>をご覧ください。</p>
+<p>直前の Chromium 158.0.8127.107 で公開された上流のセキュリティ修正 229
+件も、本版にすべて含まれています (<a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html">Chromium
+の公式発表</a>)。</p>
+<p>このリリースは Linux
+向けです。以前の版をお使いの場合は、セキュリティ修正を含む本版へ更新してください。</p>
+<h2 id="web-の機能の変更-chromium-159">Web の機能の変更 (Chromium
+159)</h2>
+<ul>
+<li>既定で使えるようになったもの: WebTransport の機能 7 つ
+(輻輳制御の指定など)、ICU による大文字化</li>
+<li>取り除かれたもの: Protected Audience (FLEDGE) と関連の機能、Document
+Patching、ResponsiveIframes</li>
+<li>欧文と句読点だけの段落の処理が速くなりました。日本語の文字を含む段落は対象外で、縦書きの表示が変わらないことを確かめています</li>
+</ul>
+</body>
+</html>
+</div></div>

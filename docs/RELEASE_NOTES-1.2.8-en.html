@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BlinkGTK 1.2.8-build1 Release Notes — BlinkGTK</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="docs.css" />
+<meta name="description" content="Release date: 2026-12-09 / Chromium: 159.0.8154.58 / Language: 日本語 | English">
+<link rel="canonical" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BlinkGTK 1.2.8-build1 Release Notes — BlinkGTK">
+<meta property="og:description" content="Release date: 2026-12-09 / Chromium: 159.0.8154.58 / Language: 日本語 | English">
+<meta property="og:url" content="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-en.html">
+<meta property="og:site_name" content="BlinkGTK">
+<meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/privacy-consent.js" defer></script>
+<link rel="alternate" hreflang="ja" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
+<link rel="alternate" hreflang="en" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-en.html">
+<link rel="alternate" hreflang="x-default" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-en.html">
+</head>
+<body>
+<div class="wrap"><div class="navbar">
+  <a href="index.html">Documentation</a> ·
+  <a href="../index.html">BlinkGTK</a> ·
+  <span class="langsw"><a href="RELEASE_NOTES-1.2.8-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
+</div><div class="card doc">
+<h1 id="blinkgtk-128-build1-release-notes">BlinkGTK 1.2.8-build1 Release
+Notes</h1>
+<p><strong>Release date</strong>: 2026-12-09 /
+<strong>Chromium</strong>: 159.0.8154.58 / Language: <a
+href="RELEASE_NOTES-1.2.8-ja.html">日本語</a> | English</p>
+<h2 id="build1-update-to-chromium-159">build1: Update to Chromium
+159</h2>
+<p>The BlinkGTK rendering engine has been updated to Chromium
+<strong>159.0.8154.58</strong>.</p>
+<h3 id="what-you-can-do-now">What you can do now</h3>
+<p><strong>Turn on accessibility from the application</strong> —
+<code>blink_gtk_set_accessibility_enabled()</code> exposes the page
+structure to assistive technologies even when no screen reader (such as
+Orca) is running, for example when the application has its own
+accessibility setting.
+<code>blink_gtk_get_accessibility_enabled()</code> and
+<code>blink_web_view_get_accessibility_enabled()</code> tell you the
+current state. See the <a
+href="https://blinkgtk.org/docs/api-reference/accessibility-api-en.html">Accessibility
+API</a>.</p>
+<p><strong>Add items to the right-click menu, or replace it with your
+own</strong> — the <code>context-menu</code> signal lets you change the
+menu (<code>GMenu</code>) just before it is shown. Items can use the
+application's own actions (<code>win.xxx</code>, <code>app.xxx</code>),
+and returning TRUE lets the application show its own menu. You can also
+tell whether the right-click was on a link, an image, an editable field
+or selected text. See the <a
+href="https://blinkgtk.org/docs/api-reference/context-menu-api-en.html">Context
+Menu API</a>.</p>
+<p><strong>Load progress notifications</strong> — changes to the
+<code>estimated-load-progress</code> property now arrive as
+<code>notify::estimated-load-progress</code>. The header described this
+property before, but it was not registered as a property, so no
+notification arrived.</p>
+<h3 id="what-is-faster">What is faster</h3>
+<ul>
+<li><strong>Start-up</strong>: one helper process for creating child
+processes (the one without a sandbox), which is not needed in normal
+use, is now started only when it is first needed. How the libraries are
+bound to each other was also reviewed. Both shorten the time until the
+page is first shown</li>
+<li><strong>Drawing when only part of the page changes</strong>: the
+changed area is now handed to GTK in 256-pixel tiles. On pages where a
+small area changes often (animations, clocks), the work on the
+application side is lighter</li>
+</ul>
+<h3 id="what-was-fixed">What was fixed</h3>
+<ul>
+<li><strong>Copy and paste protection in the content policy</strong>:
+with <code>BLINK_CONTENT_POLICY_NO_COPY</code> set, selecting text and
+pressing Ctrl+C still copied it. Copying is now blocked for keyboard
+shortcuts (Ctrl+C, Ctrl+X, Ctrl+Insert, Shift+Delete), for copies made
+by page scripts, and for the middle-click selection (PRIMARY).
+<code>BLINK_CONTENT_POLICY_NO_PASTE</code> now blocks Ctrl+V,
+Shift+Insert and clipboard reads by page scripts. If you use the ebook
+reader preset (<code>BLINK_CONTENT_POLICY_EBOOK_READER</code>), we
+recommend updating to this release</li>
+<li><strong>Copy and paste with other applications</strong>: text copied
+by page scripts or the right-click menu did not reach other
+applications, and text copied in other applications could not be pasted
+into the page (only Ctrl+C reached other applications). Text can now be
+exchanged in both directions. HTML and images are not handled yet</li>
+<li><strong>Keyboards with layouts other than US</strong>: with layouts
+such as French or German, or with virtual keyboards, the key the page
+received (keydown) and keyboard shortcuts were determined by the key's
+position and differed from the character typed (for example, on the
+French layout the A key sits where Q is on the US layout, so Ctrl+A
+arrived as Ctrl+Q). Keys now arrive as the character typed. Character
+keys also did not reach the page as keys in environments without an
+input method; this is fixed as well</li>
+<li><strong>Terminal output</strong>: a default start no longer prints
+per-frame diagnostic lines to the terminal. Set
+<code>BLINKGTK_DIAG_VERBOSE=1</code> to print them for
+troubleshooting</li>
+</ul>
+<h3 id="upgrading-from-an-earlier-release">Upgrading from an earlier
+release</h3>
+<ul>
+<li><strong>You do not need to rebuild your application.</strong> No
+function was removed and no arguments or types changed</li>
+<li><code>blink_web_view_set_frame_data()</code> is now deprecated.
+Calling it has never changed what is shown; please remove the call (if
+you build with <code>-Werror</code>, the compile-time warning stops the
+build)</li>
+<li>Message handler names for
+<code>blink_web_view_register_message_handler()</code>: empty names and
+names containing <code>:</code> are now rejected. They could be
+registered before, but their messages never arrived</li>
+<li>The permission type <code>"top-level-storage-access"</code> is gone
+(removed upstream in Chromium 159)</li>
+<li>The following environment variables restore the earlier behaviour.
+Use them to isolate a suspected problem</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Environment variable</th>
+<th>Restores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BLINKGTK_LAZY_UNSANDBOXED_ZYGOTE=0</code></td>
+<td>Start the helper process at launch</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_TILED_TEXTURES=0</code></td>
+<td>Hand partial updates to GTK as one image, not in tiles</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_CLIPBOARD_BRIDGE=0</code></td>
+<td>Stop the copy-and-paste bridge to other applications</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_COMMIT_AS_KEY=0</code></td>
+<td>Do not pass a single character committed by the input method to the
+page as a key</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_DIAG_VERBOSE=1</code></td>
+<td>Print diagnostic lines to the terminal</td>
+</tr>
+</tbody>
+</table>
+<h2 id="security-chromium-159">Security (Chromium 159)</h2>
+<p>The Chromium 159 desktop stable release includes 273 upstream
+security fixes. See the <a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html">official
+Chromium announcement</a> for details.</p>
+<p>All 229 upstream security fixes released in the preceding Chromium
+158.0.8127.107 are also included in this release (<a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop.html">official
+Chromium announcement</a>).</p>
+<p>This release is for Linux. If you use an earlier release, please
+update to this release, which includes the security fixes.</p>
+<h2 id="web-platform-changes-chromium-159">Web platform changes
+(Chromium 159)</h2>
+<ul>
+<li>Now available by default: seven WebTransport features (such as
+specifying congestion control), and upper-casing with ICU</li>
+<li>Removed: Protected Audience (FLEDGE) and related features, Document
+Patching, ResponsiveIframes</li>
+<li>Paragraphs that contain only Latin text and punctuation are
+processed faster. Paragraphs containing Japanese characters are not
+affected, and we confirmed that vertical text is shown the same</li>
+</ul>
+</body>
+</html>
+</div></div>

@@ -110,7 +110,7 @@
 </div><div class="card doc">
 <h1 id="blinkgtk-settings-api-reference">BlinkGTK Settings API
 Reference</h1>
-<p><strong>Version</strong>: 1.2.7-build5<br />
+<p><strong>Version</strong>: 1.2.8-build1<br />
 <strong>Last updated</strong>: 2026-07-29<br />
 <strong>Language</strong>: <a href="./settings-api-ja.html">日本語</a> |
 English</p>
@@ -588,11 +588,22 @@ readers and kiosks that must guarantee content-protection behaviour.</p>
 </tr>
 <tr>
 <td><code>BLINK_CONTENT_POLICY_NO_COPY</code></td>
-<td>Copying to the clipboard</td>
+<td>Copying to the clipboard. Blocks Ctrl+C, Ctrl+X, Ctrl+Insert and
+Shift+Delete, Copy in the right-click menu and copies made by page
+scripts (such as <code>document.execCommand('copy')</code>), and does
+not hand the selected text to middle-click paste (PRIMARY) (from v1.2.8;
+up to v1.2.7 the keyboard shortcuts and page-script copies were not
+blocked)</td>
+</tr>
+<tr>
+<td><code>BLINK_CONTENT_POLICY_NO_PASTE</code></td>
+<td>Pasting from the clipboard. Blocks Ctrl+V, Shift+Insert and
+clipboard reads by page scripts (from v1.2.8)</td>
 </tr>
 <tr>
 <td><code>BLINK_CONTENT_POLICY_NO_SAVE</code></td>
-<td>Saving the page</td>
+<td>Saving the page. BlinkGTK currently has no page-saving feature, so
+this flag has nothing to block</td>
 </tr>
 <tr>
 <td><code>BLINK_CONTENT_POLICY_NO_IMAGE_SAVE</code></td>

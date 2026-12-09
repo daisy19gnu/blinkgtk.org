@@ -113,7 +113,7 @@ Schemes, Messaging, Script Injection — BlinkGTK</title>
 id="blinkgtk-application-integration-api-reference--custom-schemes-messaging-script-injection">BlinkGTK
 Application Integration API Reference — Custom Schemes, Messaging,
 Script Injection</h1>
-<p><strong>Version</strong>: 1.2.7-build5<br />
+<p><strong>Version</strong>: 1.2.8-build1<br />
 <strong>Last updated</strong>: 2026-07-30</p>
 <p><a href="./app-integration-api-ja.html">日本語</a></p>
 <hr />
@@ -647,9 +647,15 @@ id="blink_web_view_register_message_handler">blink_web_view_register_message_han
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>                                             BlinkMessageCallback callback<span class="op">,</span></span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                                             gpointer user_data<span class="op">);</span></span></code></pre></div>
 <ul>
-<li><code>name</code> is the channel name. <strong>Use alphanumeric
-characters only</strong> (names<br />
-containing delimiter characters are not delivered correctly)</li>
+<li><code>name</code> is the channel name. <strong>It must be non-empty
+and must not contain <code>:</code></strong><br />
+(<code>-</code>, <code>_</code> and <code>.</code> are fine). The
+receiving side splits the name from the data<br />
+at the first <code>:</code>. From 1.2.8, a name that breaks this rule is
+rejected with a<br />
+warning and nothing is registered (up to 1.2.7 such a name was
+registered, but<br />
+its messages never arrived)</li>
 <li>The callback runs on the GTK main thread; you can call GTK APIs
 directly</li>
 <li>Re-registering the same channel <strong>overwrites</strong> (one

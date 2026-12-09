@@ -45,7 +45,7 @@
 </div><div class="card doc">
 <h1 id="chromium-147--154--blinkgtk-に何が増えたか">Chromium 147 → 154 —
 BlinkGTK に何が増えたか</h1>
-<p>バージョン: 1.2.7-build5 / 言語: 日本語 | <a
+<p>バージョン: 1.2.8-build1 / 言語: 日本語 | <a
 href="chromium-feature-history-en.html">English</a></p>
 <p>BlinkGTK は Chromium のレンダリングエンジン Blink
 をそのまま載せています。つまり<br />
@@ -1137,6 +1137,73 @@ id="そのほか既定で有効になったもの-主なもの-1">そのほか�
 項目以外は、上流のコミットの説明とソースに基づき、動かして測ってはいません。<br />
 <code>text-decoration-inset</code>
 の横組みでの描画、ルビと傍線の配置の横組みでの変化も測っていません。</p>
+<h2 id="157--158--既定の機能の追加とxslt-の機能フラグの変更">157 → 158 —
+既定の機能の追加と、XSLT の機能フラグの変更</h2>
+<p>BlinkGTK 1.2.7 (Chromium 158) の版です。Blink
+の機能のうち既定で有効になったものが 44 件 (試験段階などからの昇格 15
+件、新しく足されて最初から有効のもの 29 件)、既定から外れたものが 7
+件ありました。利用者が書ける CSS プロパティは 9
+件増えましたが、いずれも試験段階で、既定では使えません。</p>
+<h3 id="移行の注意-3">移行の注意</h3>
+<ul>
+<li><strong>XSLT の機能フラグ (<code>XSLT</code>)
+から既定で有効の印が外れ、非推奨の試用 (origin trial)
+で有効にする扱いになりました</strong>。XML に XSLT
+のスタイルシートを当てて表示する頁は、158 で表示が変わる可能性があります
+(動かして確かめてはいません)</li>
+<li>権限の問い合わせ <code>top-level-storage-access</code> の記述 (IDL)
+が取り除かれました</li>
+</ul>
+<h3
+id="そのほか既定で有効になったもの-主なもの-2">そのほか既定で有効になったもの
+(主なもの)</h3>
+<ul>
+<li>論理方向の <code>flow-start</code> / <code>flow-end</code>
+(<code>CSSFlowStartAndEnd</code>)</li>
+<li>動画・音声の要素の疑似要素
+(<code>CSSMediaElementPseudos</code>)</li>
+<li>アラビア文字のナスタアリーク体の組み
+(<code>NastaliqScript</code>)</li>
+</ul>
+<h3 id="測っていないこと-3">測っていないこと</h3>
+<p>この章は、157.0.8103.38 と 158.0.8127.36 のソースの機能フラグ・CSS
+プロパティ・IDL の差分に基づいて書きました (2026-12-09 に、159
+の章と合わせて足しました)。動かして測ってはいません。縦組みに関わる既定の変更は、この差分の中には見つかっていません。</p>
+<h2
+id="158--159--webtransport-の機能が既定に入りprotected-audience-が取り除かれた版">158
+→ 159 — WebTransport の機能が既定に入り、Protected Audience
+が取り除かれた版</h2>
+<p>BlinkGTK 1.2.8 (Chromium 159) の版です。</p>
+<h3 id="既定で有効になったもの">既定で有効になったもの</h3>
+<ul>
+<li>WebTransport の 7 つの機能: 輻輳制御の指定
+(<code>WebTransportCongestionControl</code>)、データグラムの読み書きの形
+(<code>WebTransportDatagramsReadableType</code>・<code>WebTransportDatagramsWritable</code>)、鍵の材料の書き出し
+(<code>WebTransportExportKeyingMaterial</code>)、受信・送信のストリーム
+(<code>WebTransportReceiveStream</code>・<code>WebTransportSendGroup</code>)、エラーの直列化
+(<code>WebTransportErrorSerialization</code>)</li>
+<li>ICU による大文字化
+(<code>ICUCapitalization</code>。<code>text-transform: capitalize</code>
+の大文字化を、要素の言語に合わせて ICU で行う)</li>
+<li>欧文と句読点だけの段落を組むときの近道
+(<code>LayoutSegmentationFastPathForLatinAndPunctuation</code>)。対象はラテン文字
+(U+0250 未満) と一般句読点 (U+2010〜U+2027)
+だけでできた段落で、<strong>日本語の文字を含む段落は対象外です</strong></li>
+</ul>
+<h3 id="取り除かれたもの-移行の注意">取り除かれたもの (移行の注意)</h3>
+<ul>
+<li>Protected Audience (FLEDGE) と関連の機能 (<code>Fledge</code>
+ほか)</li>
+<li>Document Patching (<code>DocumentPatching</code>)、ResponsiveIframes
+(<code>ResponsiveIframes</code>)</li>
+<li>権限の要求の種類から <code>"top-level-storage-access"</code>
+が無くなりました (BlinkGTK の権限の要求のシグナルにも届きません)</li>
+</ul>
+<h3 id="測っていないこと-4">測っていないこと</h3>
+<p>この章は、158.0.8127.88 と 159.0.8154.13 (159 の beta)
+の機能フラグの差分と、上流のコミットの説明に基づいて書きました。stable
+の 159.0.8154.58 との差分は取っていません。WebTransport・ICU
+による大文字化を動かして確かめてはいません。</p>
 <h2 id="日本語組版の現在地--8-版を通した俯瞰">日本語組版の現在地 — 8
 版を通した俯瞰</h2>
 <p>BlinkGTK

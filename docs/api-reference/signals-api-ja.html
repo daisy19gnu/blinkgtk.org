@@ -110,7 +110,7 @@
 </div><div class="card doc">
 <h1 id="blinkgtk-gobject-signals-api-リファレンス">BlinkGTK GObject
 Signals API リファレンス</h1>
-<p><strong>バージョン</strong>: 1.2.7-build5<br />
+<p><strong>バージョン</strong>: 1.2.8-build1<br />
 <strong>最終更新</strong>: 2026-07-30<br />
 <strong>言語</strong>: 日本語 |</p>
 <p><a href="./signals-api-en.html">English</a></p>
@@ -204,11 +204,20 @@ API</a>)</td>
 <td><code>switch_render_path()</code> の結果通知 (v1.2.0-build9
 以降)</td>
 </tr>
+<tr>
+<td><code>context-menu</code></td>
+<td>BlinkContextMenu* → gboolean</td>
+<td>右クリックメニューを出す直前</td>
+<td>項目を足す・自前のメニューに替える (1.2.8 以降、<a
+href="./context-menu-api-ja.html">右クリックメニュー API</a>)</td>
+</tr>
 </tbody>
 </table>
 <p><code>GtkWidget</code> 由来のプロパティ通知 <code>notify::uri</code>
 / <code>notify::title</code> /<br />
-<code>notify::is-loading</code> も使えます。</p>
+<code>notify::is-loading</code> /
+<code>notify::estimated-load-progress</code> (v1.2.8 以降)
+も使えます。</p>
 <p>WebKitGTK からの移行では、<code>notify::uri</code> /
 <code>notify::title</code> をそのまま流用するのが<br />
 最も簡単です。</p>
@@ -881,9 +890,10 @@ deny の前に
 <td>ページ送りの操作を占有する</td>
 </tr>
 <tr>
-<td><code>"storage-access"</code> /
-<code>"top-level-storage-access"</code></td>
-<td>別オリジンの保存領域を読む</td>
+<td><code>"storage-access"</code></td>
+<td>別オリジンの保存領域を読む (1.2.7 までは
+<code>"top-level-storage-access"</code> もありました。Chromium 159
+でこの種類が無くなったため、1.2.8 から一覧にありません)</td>
 </tr>
 </tbody>
 </table>

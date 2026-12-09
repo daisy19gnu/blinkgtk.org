@@ -110,7 +110,7 @@
 </div><div class="card doc">
 <h1 id="blinkgtk-gobject-signals-api-reference">BlinkGTK GObject Signals
 API Reference</h1>
-<p><strong>Version</strong>: 1.2.7-build5<br />
+<p><strong>Version</strong>: 1.2.8-build1<br />
 <strong>Last updated</strong>: 2026-07-30<br />
 <strong>Language</strong>: English |</p>
 <p><a href="./signals-api-ja.html">日本語</a></p>
@@ -209,12 +209,20 @@ Integration API</a>)</td>
 <td>Render-path swap completed</td>
 <td>Result of <code>switch_render_path()</code> (v1.2.0-build9+)</td>
 </tr>
+<tr>
+<td><code>context-menu</code></td>
+<td>BlinkContextMenu* → gboolean</td>
+<td>Just before the context menu is shown</td>
+<td>Add items or replace the menu (1.2.8+, <a
+href="./context-menu-api-en.html">Context Menu API</a>)</td>
+</tr>
 </tbody>
 </table>
 <p>The property notifications <code>notify::uri</code> /
 <code>notify::title</code> /<br />
-<code>notify::is-loading</code> also work (when migrating from
-WebKitGTK, reusing<br />
+<code>notify::is-loading</code> /
+<code>notify::estimated-load-progress</code> (v1.2.8 and later) also
+work (when migrating from WebKitGTK, reusing<br />
 <code>notify::uri</code> / <code>notify::title</code> unchanged is the
 easiest path).</p>
 <h3 id="three-facts-to-know-first">Three facts to know first</h3>
@@ -906,9 +914,10 @@ kinds (v1.2.2-build6 and later)</h4>
 <td>Take over page-turning input</td>
 </tr>
 <tr>
-<td><code>"storage-access"</code> /
-<code>"top-level-storage-access"</code></td>
-<td>Read another origin's storage</td>
+<td><code>"storage-access"</code></td>
+<td>Read another origin's storage (up to 1.2.7 there was also
+<code>"top-level-storage-access"</code>; Chromium 159 removed that kind,
+so it is no longer listed from 1.2.8)</td>
 </tr>
 </tbody>
 </table>

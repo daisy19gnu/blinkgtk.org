@@ -46,8 +46,8 @@
 <h1 id="blinkgtk-environment-variables-reference">BlinkGTK Environment
 Variables Reference</h1>
 <p><strong>Author</strong>: BlinkGTK Project<br />
-<strong>Last updated</strong>: 2026-11-18 (BlinkGTK 1.2.7-build5 /
-Chromium 158.0.8127.88)</p>
+<strong>Last updated</strong>: 2026-11-18 (BlinkGTK 1.2.8-build1 /
+Chromium 159.0.8154.58)</p>
 <p>This document is Chapter 9 (Environment Variables) of the API
 Reference Manual. Every environment variable BlinkGTK reads is listed
 here; a name that is not here is not used by BlinkGTK.</p>
@@ -182,9 +182,14 @@ being updated, during such a capture</td>
 <td><code>BLINKGTK_LOG_LEVEL</code></td>
 <td><code>0</code> / <code>1</code> / <code>2</code></td>
 <td><code>0</code></td>
-<td>Diagnostic output volume: <code>0</code> everything, <code>1</code>
-much reduced, <code>2</code> nearly silent. <strong>Raise it if the logs
-feel noisy</strong></td>
+<td>Diagnostic output volume. <code>0</code> everything / <code>1</code>
+limits Chromium's log to warnings and above, and also drops diagnostic
+lines that start with <code>[</code> / <code>2</code> limits Chromium's
+log to errors only, and also drops diagnostic lines that start with
+<code>[</code>. Raise it to reduce Chromium's log (standard error). Even
+at <code>2</code>, lines printed early during startup and lines that do
+not start with <code>[</code> remain. Chromium's
+<code>--log-level</code> has no effect in BlinkGTK</td>
 </tr>
 <tr>
 <td><code>BLINKGTK_CONSOLE_STDOUT</code></td>
@@ -198,7 +203,11 @@ Does not affect the BlinkGTK message bridge</td>
 <td><code>BLINKGTK_DIAG_VERBOSE</code></td>
 <td><code>1</code></td>
 <td>unset</td>
-<td>Also emit per-frame diagnostics (suppressed by default)</td>
+<td>Prints the diagnostic lines that are suppressed by default. From
+1.2.8, startup and shutdown progress lines are no longer written to
+standard output by default. Tests and scripts that read those lines
+should set this variable to <code>1</code>. Per-frame diagnostics are
+also enabled by this variable</td>
 </tr>
 <tr>
 <td><code>BLINKGTK_IM_MODULE</code></td>
@@ -239,9 +248,12 @@ technology is started after the application). From 1.2.4 this also works
 with at-spi2-core 2.61 or later (Fedora 45 and the like), and when an
 assistive technology is started after launching with
 <code>BLINKGTK_A11Y=1</code>. Set <code>1</code> where automatic
-activation does not happen. The command-line switch
-<code>--force-renderer-accessibility</code> does the same thing, but the
-environment variable does not depend on how the program is launched</td>
+activation does not happen. From 1.2.8 an application can also turn it
+on with <code>blink_gtk_set_accessibility_enabled()</code> (<a
+href="./accessibility-api-en.html">Accessibility API</a>). The
+command-line switch <code>--force-renderer-accessibility</code> does the
+same thing, but the environment variable does not depend on how the
+program is launched</td>
 </tr>
 <tr>
 <td><code>BLINKGTK_UPDATE_CHECK</code></td>
@@ -428,6 +440,46 @@ every frame. Use to isolate suspected missed image updates</td>
 <td>T2 partial-copy optimization</td>
 </tr>
 <tr>
+<td><code>BLINKGTK_TILED_TEXTURES=0</code></td>
+<td>Stops splitting the view into 256 px tiles on partial updates and
+passes one whole image to GTK every frame. Enabled by default from
+v1.2.8. Use it to isolate display problems such as part of the view
+staying stale or visible lines at tile boundaries</td>
+<td>Lower CPU use on partial updates (avoids the cost of the GTK
+renderer handling the whole view every frame)</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_LAZY_UNSANDBOXED_ZYGOTE=0</code></td>
+<td>Restores the earlier behaviour of starting the helper process
+(zygote) for unsandboxed child processes at start-up. From v1.2.8, by
+default it is started only when a child process that uses it (such as
+audio with the audio sandbox enabled, or printing) is first needed.
+Normal BlinkGTK use does not need it, so start-up is shorter. Use this
+if you want to avoid the wait the first time those features are
+used</td>
+<td>Shorter start-up (one fewer process started at launch)</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_COMMIT_AS_KEY=0</code></td>
+<td>Stops passing a single character committed as-is by the input method
+(for example, alphanumeric input without conversion) to the page as an
+ordinary key. Enabled by default from v1.2.8, so keydown and keypress
+now reach the page. Use it to isolate suspected problems with text input
+or key handling</td>
+<td>Lets the page's key handling (shortcuts, page turning with keys)
+work in environments that use an input method</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_CLIPBOARD_BRIDGE=0</code></td>
+<td>Stops the bridge between the page's clipboard and the desktop
+clipboard. Enabled by default from v1.2.8: copies made by page scripts
+or the right-click menu reach other applications, and text copied in
+other applications can be pasted into the page (text only). Use it to
+isolate clipboard problems</td>
+<td>Lets copy and paste work between the page and other
+applications</td>
+</tr>
+<tr>
 <td><code>BLINKGTK_CAPTURE_DAMAGE_GATE=0</code></td>
 <td>Disables the mechanism that skips copying the screen (capture) when
 nothing has changed (capture damage gate)</td>
@@ -579,6 +631,11 @@ not accepted. Since v1.2.7-build2) /
 control: with <code>1</code>, the preceding frame token is passed once
 for the same SurfaceId, to confirm that the stale frame is not accepted
 and that the next correct frame recovers. Since v1.2.7-build2) /
+<code>BLINKGTK_TILED_TEST_SKIP_ONE</code> (test-only negative control:
+<code>1</code> leaves the bottom-right changed tile un-updated; from
+v1.2.8) / <code>BLINKGTK_TILED_TEST_NO_EDGE_GUARD</code> (test-only
+negative control: <code>1</code> keeps tiles even at scales where tile
+boundaries do not land on whole screen pixels; from v1.2.8) /
 <code>BLINKGTK_T2_AUTO</code> (<code>0</code> stops automatically
 selecting T2 on a scale-1 display; on by default since 1.2.4) /
 <code>BLINKGTK_TEST_PERMISSION_LOAD_DELAY_MS</code> (testing only: delay

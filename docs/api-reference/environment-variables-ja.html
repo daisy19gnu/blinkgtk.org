@@ -46,8 +46,8 @@
 <h1 id="blinkgtk-環境変数リファレンス">BlinkGTK
 環境変数リファレンス</h1>
 <p><strong>作成者</strong>: BlinkGTK Project<br />
-<strong>最終更新</strong>: 2026-11-18 (BlinkGTK 1.2.7-build5 / Chromium
-158.0.8127.88)</p>
+<strong>最終更新</strong>: 2026-11-18 (BlinkGTK 1.2.8-build1 / Chromium
+159.0.8154.58)</p>
 <p>API リファレンスマニュアルの第 9 章 (環境変数)
 にあたる文書です。BlinkGTK
 が読む環境変数は、すべてこの一覧に載せています。ここに無い名前は
@@ -168,9 +168,14 @@ API。後方互換を維持し、変更時はリリースノートで告知し�
 <td><code>BLINKGTK_LOG_LEVEL</code></td>
 <td><code>0</code> / <code>1</code> / <code>2</code></td>
 <td><code>0</code></td>
-<td>診断出力の量。<code>0</code> すべて / <code>1</code> 大幅に削減 /
-<code>2</code>
-ほぼ無音。<strong>ログが多いと感じたら上げてください</strong></td>
+<td>診断出力の量。<code>0</code> すべて / <code>1</code> Chromium
+のログを警告以上に絞り、行頭が <code>[</code> の診断の行も止める /
+<code>2</code> Chromium のログをエラーだけにし、行頭が <code>[</code>
+の診断の行も止める。Chromium のログ (標準エラー)
+を減らすときに上げてください。<code>2</code>
+でも、起動の初めに出る行と、行頭が <code>[</code>
+でない行は残ります。Chromium の <code>--log-level</code> は BlinkGTK
+では反映されません</td>
 </tr>
 <tr>
 <td><code>BLINKGTK_CONSOLE_STDOUT</code></td>
@@ -185,7 +190,9 @@ API。後方互換を維持し、変更時はリリースノートで告知し�
 <td><code>BLINKGTK_DIAG_VERBOSE</code></td>
 <td><code>1</code></td>
 <td>未設定</td>
-<td>毎フレームの診断も出します (既定は抑止)</td>
+<td>既定で止めている診断の行を出します。1.2.8
+から、既定では起動・終了の経過を述べる行を標準出力に出しません。それらの行を読む検査やスクリプトは、この変数を
+<code>1</code> にしてください。毎フレームの診断もこの変数で出ます</td>
 </tr>
 <tr>
 <td><code>BLINKGTK_IM_MODULE</code></td>
@@ -227,8 +234,10 @@ API。後方互換を維持し、変更時はリリースノートで告知し�
 at-spi2-core 2.61 以降 (Fedora 45 等)
 でも自動で開き、<code>BLINKGTK_A11Y=1</code>
 で起動した後に支援技術を起動した場合も届きます。自動で開かない環境では
-<code>1</code> を指定してください。コマンドライン引数
-<code>--force-renderer-accessibility</code>
+<code>1</code> を指定してください。1.2.8 からは、アプリから
+<code>blink_gtk_set_accessibility_enabled()</code> でも有効にできます
+(<a href="./accessibility-api-ja.html">アクセシビリティ
+API</a>)。コマンドライン引数 <code>--force-renderer-accessibility</code>
 でも同じことができますが、起動経路に依存しない環境変数のほうが確実です</td>
 </tr>
 <tr>
@@ -407,6 +416,41 @@ WebView でも、ウィンドウの大きさの変化を毎フレーム調べる
 <td>T2 の部分コピー最適化</td>
 </tr>
 <tr>
+<td><code>BLINKGTK_TILED_TEXTURES=0</code></td>
+<td>部分更新のとき画面を 256 px のタイルに分けて GTK
+に渡す処理を止め、毎回 1 枚の画像で渡します。v1.2.8
+から既定で有効です。画面の一部が古いまま残る・タイルの境目に筋が見えるなど、表示の不具合を切り分けるときに使います</td>
+<td>部分更新の CPU の削減 (GTK
+の描画器が毎フレーム画面全体を扱う費用を避ける)</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_LAZY_UNSANDBOXED_ZYGOTE=0</code></td>
+<td>サンドボックスを掛けない子プロセス用の補助のプロセス (zygote)
+を、起動のときに立てる以前の形に戻します。v1.2.8
+から既定では、これを使う子プロセス
+(音声のサンドボックスを有効にしたときの音声・印刷など)
+が初めて要るときまで立てません。BlinkGTK
+の普段の使い方では使われないため、起動が短くなります。これらの機能を初めて使うときの待ちを避けたい場合に使います</td>
+<td>起動の短縮 (起動時に立てるプロセスを 1 つ減らす)</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_COMMIT_AS_KEY=0</code></td>
+<td>入力メソッドが 1 文字をそのまま確定したとき
+(変換をしない英数字の入力など)
+に、普通のキーとして頁に渡す処理を止めます。v1.2.8
+から既定で有効で、頁の keydown・keypress
+が届くようになりました。文字の入力やキー操作に不具合が疑われるときの切り分けに使います</td>
+<td>入力メソッドを使う環境でも、頁のキー操作
+(ショートカット・キーでのページ送り) が動くようにする</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_CLIPBOARD_BRIDGE=0</code></td>
+<td>頁のクリップボードとデスクトップのクリップボードの橋渡しを止めます。v1.2.8
+から既定で有効で、頁のスクリプトや右クリックメニューのコピーが他のアプリに届き、他のアプリでコピーした文字を頁に貼れます
+(扱うのは文字だけです)。クリップボードに関わる不具合の切り分けに使います</td>
+<td>頁と他のアプリの間でコピー・貼り付けができるようにする</td>
+</tr>
+<tr>
 <td><code>BLINKGTK_CAPTURE_DAMAGE_GATE=0</code></td>
 <td>画面が変わっていないときに画面のコピー (キャプチャ) を省く仕組み
 (capture damage gate) を無効化</td>
@@ -552,6 +596,11 @@ FrameSinkId で世代だけ違う LocalSurfaceId
 (試験専用の陰性対照: <code>1</code> で、同じ SurfaceId のまま 1
 つ前のフレームトークンを 1
 回だけ渡し、古いフレームを受け取らず、次の正しいフレームで回復することを確認する。v1.2.7-build2
+から) / <code>BLINKGTK_TILED_TEST_SKIP_ONE</code> (試験専用の陰性対照:
+<code>1</code> で、変わったタイルのうち右下の 1 枚を更新しない。v1.2.8
+から) / <code>BLINKGTK_TILED_TEST_NO_EDGE_GUARD</code>
+(試験専用の陰性対照: <code>1</code>
+で、タイルの境目が画面の画素に乗らない拡大率でもタイルで渡す。v1.2.8
 から) / <code>BLINKGTK_T2_AUTO</code> (<code>0</code> で、拡大率 1
 の画面で T2 を自動で選ぶのをやめる。1.2.4 から既定で有効) /
 <code>BLINKGTK_TEST_PERMISSION_LOAD_DELAY_MS</code> (試験用:

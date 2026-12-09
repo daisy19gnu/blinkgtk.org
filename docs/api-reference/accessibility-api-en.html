@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BlinkGTK Accessibility API Reference — BlinkGTK</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../docs.css" />
+<meta name="description" content="These functions let screen readers (such as Orca) read the contents of web pages. BlinkGTK exposes the structure of the page (headings, paragraphs, links, butto">
+<link rel="canonical" href="https://blinkgtk.org/docs/api-reference/accessibility-api-en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BlinkGTK Accessibility API Reference — BlinkGTK">
+<meta property="og:description" content="These functions let screen readers (such as Orca) read the contents of web pages. BlinkGTK exposes the structure of the page (headings, paragraphs, links, butto">
+<meta property="og:url" content="https://blinkgtk.org/docs/api-reference/accessibility-api-en.html">
+<meta property="og:site_name" content="BlinkGTK">
+<meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/privacy-consent.js" defer></script>
+<link rel="alternate" hreflang="ja" href="https://blinkgtk.org/docs/api-reference/accessibility-api-ja.html">
+<link rel="alternate" hreflang="en" href="https://blinkgtk.org/docs/api-reference/accessibility-api-en.html">
+<link rel="alternate" hreflang="x-default" href="https://blinkgtk.org/docs/api-reference/accessibility-api-en.html">
+</head>
+<body>
+<div class="wrap"><div class="navbar">
+  <a href="../index.html">Documentation</a> ·
+  <a href="../../index.html">BlinkGTK</a> ·
+  <span class="langsw"><a href="accessibility-api-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
+</div><div class="card doc">
+<h1 id="blinkgtk-accessibility-api-reference">BlinkGTK Accessibility API
+Reference</h1>
+<p><strong>Version</strong>: 1.2.8-build1<br />
+<strong>Last updated</strong>: 2026-11-26<br />
+<strong>Language</strong>: English |</p>
+<p><a href="./accessibility-api-ja.html">日本語</a></p>
+<hr />
+<h2 id="about-this-page">About this page</h2>
+<p>These functions let screen readers (such as Orca) read the contents
+of web pages.<br />
+BlinkGTK exposes the structure of the page (headings, paragraphs, links,
+buttons and so on) on AT-SPI.<br />
+Assistive technologies read it for speech or braille output.</p>
+<p><strong>Available from 1.2.8.</strong></p>
+<h3 id="when-it-is-on-without-any-call">When it is on without any
+call</h3>
+<p>It is on without the application doing anything when either of these
+holds:</p>
+<ul>
+<li>A screen reader is running (including one started after the
+application)</li>
+<li>The environment variable <code>BLINKGTK_A11Y=1</code> is set (<a
+href="./environment-variables-en.html">environment variables</a>)</li>
+</ul>
+<p>It is not always on by default, because building the accessibility
+information has a cost on every page.</p>
+<h3 id="when-to-use-these-functions">When to use these functions</h3>
+<ul>
+<li>Your application has a setting such as "Enable accessibility"</li>
+<li>You want the page structure on AT-SPI whether or not a screen reader
+is running (for example, when a tool that tests assistive technology
+reads it)</li>
+<li>You want to show in your application whether accessibility is
+currently on</li>
+</ul>
+<h2 id="example">Example</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* Can be called before or after blink_gtk_init() */</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>blink_gtk_set_accessibility_enabled<span class="op">(</span>TRUE<span class="op">);</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(!</span>blink_gtk_init<span class="op">(&amp;</span>argc<span class="op">,</span> <span class="op">&amp;</span>argv<span class="op">))</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">/* ... create the window and the BlinkWebView ... */</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">/* Is it on now? (whole process) */</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>blink_gtk_get_accessibility_enabled<span class="op">())</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  g_print<span class="op">(</span><span class="st">&quot;Accessibility is on</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">/* For the page being shown */</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>blink_web_view_get_accessibility_enabled<span class="op">(</span>BLINK_WEB_VIEW<span class="op">(</span>view<span class="op">)))</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  g_print<span class="op">(</span><span class="st">&quot;Assistive technologies can read this page</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">/* Withdraw the application&#39;s request */</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>blink_gtk_set_accessibility_enabled<span class="op">(</span>FALSE<span class="op">);</span></span></code></pre></div>
+<h2 id="functions">Functions</h2>
+<h3
+id="blink_gtk_set_accessibility_enabled"><code>blink_gtk_set_accessibility_enabled()</code></h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> blink_gtk_set_accessibility_enabled<span class="op">(</span>gboolean enabled<span class="op">);</span></span></code></pre></div>
+<p>With <code>TRUE</code>, asks BlinkGTK to build the page structure of
+every <code>BlinkWebView</code> in this process and expose it on AT-SPI,
+even when no screen reader is running.</p>
+<ul>
+<li>Called before <code>blink_gtk_init()</code>, it is on from start-up
+(same effect as <code>BLINKGTK_A11Y=1</code>)</li>
+<li>Called after <code>blink_gtk_init()</code>, it takes effect at once
+on the open pages</li>
+<li><code>FALSE</code> withdraws <strong>only the request made through
+this function</strong>. It stays on while <code>BLINKGTK_A11Y=1</code>
+is set or a screen reader is running</li>
+<li>Call it from the main (GTK) thread</li>
+</ul>
+<h3
+id="blink_gtk_get_accessibility_enabled"><code>blink_gtk_get_accessibility_enabled()</code></h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>gboolean blink_gtk_get_accessibility_enabled<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span></code></pre></div>
+<p>Returns whether accessibility is on in this process now, for any
+reason (this function, <code>BLINKGTK_A11Y=1</code>, or a detected
+screen reader).</p>
+<p>Called before <code>blink_gtk_init()</code>, it returns whether it
+will be on at start-up (this function was called with <code>TRUE</code>,
+or <code>BLINKGTK_A11Y=1</code> is set).</p>
+<h3
+id="blink_web_view_get_accessibility_enabled"><code>blink_web_view_get_accessibility_enabled()</code></h3>
+<div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>gboolean blink_web_view_get_accessibility_enabled<span class="op">(</span>BlinkWebView <span class="op">*</span>web_view<span class="op">);</span></span></code></pre></div>
+<p>Returns whether the structure of the page shown in
+<code>web_view</code> is being built. It is <code>FALSE</code> before
+the first page is loaded.</p>
+<h2 id="how-assistive-technologies-see-it">How assistive technologies
+see it</h2>
+<p>The page structure appears inside the tree of the application's
+window (window → page → headings, paragraphs, links, buttons). When a
+screen reader is running, the page also appears directly under the
+application.</p>
+<h2 id="what-we-checked-and-what-we-did-not">What we checked and what we
+did not</h2>
+<p><strong>Checked (2026-11-26, Fedora 45, at-spi2-core 2.62.1, virtual
+display)</strong></p>
+<ul>
+<li>Not called: off for both the process and the page (it is not always
+on)</li>
+<li><code>TRUE</code> before <code>blink_gtk_init()</code>: on for both
+after start-up. Off with <code>FALSE</code>, on again with
+<code>TRUE</code></li>
+<li><code>TRUE</code> after a page has loaded: on at once</li>
+<li>With <code>TRUE</code>, the text of the page's heading can be read
+from AT-SPI even with no screen reader running</li>
+<li>With <code>BLINKGTK_A11Y=1</code> set, it stays on after
+<code>FALSE</code></li>
+</ul>
+<p>These checks run automatically before every release.</p>
+<p><strong>Not checked</strong></p>
+<ul>
+<li>What Orca actually speaks. We checked what is exposed on AT-SPI, not
+Orca's speech output</li>
+<li>Reading ruby (<code>&lt;ruby&gt;</code>) and vertical-writing
+pages</li>
+<li>Calling <code>FALSE</code> after a screen reader or similar has
+already read the page structure. Chromium may keep the settings that
+assistive technology used, in which case it can stay on after
+<code>FALSE</code></li>
+</ul>
+</body>
+</html>
+</div></div>

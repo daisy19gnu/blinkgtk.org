@@ -113,7 +113,7 @@
 id="blinkgtk-アプリ連携-api-リファレンス--カスタムスキームメッセージングスクリプト注入">BlinkGTK
 アプリ連携 API リファレンス —
 カスタムスキーム・メッセージング・スクリプト注入</h1>
-<p><strong>バージョン</strong>: 1.2.7-build5<br />
+<p><strong>バージョン</strong>: 1.2.8-build1<br />
 <strong>最終更新</strong>: 2026-07-30</p>
 <p><a href="./app-integration-api-en.html">English</a></p>
 <hr />
@@ -633,10 +633,14 @@ id="blink_web_view_register_message_handler">blink_web_view_register_message_han
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>                                             BlinkMessageCallback callback<span class="op">,</span></span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>                                             gpointer user_data<span class="op">);</span></span></code></pre></div>
 <ul>
-<li><code>name</code>
-はチャネル名です。<strong>英数字のみ</strong>を使ってください
-(区切りに使われる<br />
-文字を含む名前は正しく配送されません)</li>
+<li><code>name</code> はチャネル名です。<strong>空でなく、<code>:</code>
+を含まない名前</strong>にしてください<br />
+(<code>-</code>・<code>_</code>・<code>.</code>
+は使えます)。受け取る側は最初の <code>:</code>
+で名前とデータを分けます。<br />
+1.2.8 から、この規則を守らない名前は警告を出して登録しません (1.2.7
+までは<br />
+登録されても、メッセージは届きませんでした)</li>
 <li>コールバックは GTK メインスレッドで呼ばれます。GTK API
 を直接呼べます</li>
 <li>同名チャネルへの再登録は<strong>上書き</strong>です (C 側・JS 側とも
