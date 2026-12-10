@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>BlinkGTK 1.2.8-build1 リリースノート — BlinkGTK</title>
+  <title>BlinkGTK 1.2.8-build2 リリースノート — BlinkGTK</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -23,11 +23,11 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="docs.css" />
-<meta name="description" content="リリース日: 2026-12-09 / Chromium: 159.0.8154.58 / 言語: 日本語 | English">
+<meta name="description" content="リリース日: 2026-12-10 / Chromium: 159.0.8154.58 / 言語: 日本語 | English">
 <link rel="canonical" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK 1.2.8-build1 リリースノート — BlinkGTK">
-<meta property="og:description" content="リリース日: 2026-12-09 / Chromium: 159.0.8154.58 / 言語: 日本語 | English">
+<meta property="og:title" content="BlinkGTK 1.2.8-build2 リリースノート — BlinkGTK">
+<meta property="og:description" content="リリース日: 2026-12-10 / Chromium: 159.0.8154.58 / 言語: 日本語 | English">
 <meta property="og:url" content="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -43,11 +43,44 @@
   <a href="../index.html">BlinkGTK</a> ·
   <span class="langsw"><strong>日本語</strong> / <a href="RELEASE_NOTES-1.2.8-en.html" hreflang="en" lang="en">English</a></span>
 </div><div class="card doc">
-<h1 id="blinkgtk-128-build1-リリースノート">BlinkGTK 1.2.8-build1
+<h1 id="blinkgtk-128-build2-リリースノート">BlinkGTK 1.2.8-build2
 リリースノート</h1>
-<p><strong>リリース日</strong>: 2026-12-09 / <strong>Chromium</strong>:
+<p><strong>リリース日</strong>: 2026-12-10 / <strong>Chromium</strong>:
 159.0.8154.58 / 言語: 日本語 | <a
 href="RELEASE_NOTES-1.2.8-en.html">English</a></p>
+<h2
+id="build2-撮影の通知とegl-で複数のビューを使うときの撮影の修正">build2:
+撮影の通知と、EGL で複数のビューを使うときの撮影の修正</h2>
+<h3 id="直したこと">直したこと</h3>
+<ul>
+<li><strong>撮影の要求を重ねたときの通知</strong>:
+<code>blink_web_view_capture_screenshot_async()</code>
+で、前の撮影の結果を待たずに次の撮影を頼むと、前の要求のコールバックが成功でも失敗でも呼ばれませんでした。撮影の待ちをビューごとに持つようにしました
+(1 つのプロセスで最大 16
+件)。同じビューに重ねて頼んだときは、前の要求に失敗
+(<code>success=FALSE</code>)
+を返してから新しい要求に置き換えます。待ちが 16
+件で埋まっているときは、新しい要求をすぐ失敗で返します</li>
+<li><strong>EGL で 2 つ以上のビューを使うときの撮影</strong>:
+<code>BLINKGTK_GPU_MODE=egl</code> で BlinkWebView を 2
+つ以上作ると、あるビューを撮る要求に別のビューの画像が成功として返っていました。ビューが
+2 つ以上ある間は、EGL
+での撮影の要求を失敗で返すようにしました。インスペクタなどで 2
+つ目のビューを作るアプリも、EGL では撮影が失敗になります。software
+(既定) と、ビューが 1 つの EGL の撮影は変わりません</li>
+</ul>
+<h3 id="既知の問題">既知の問題</h3>
+<ul>
+<li><strong>EGL で 2
+つ以上のビューを使うと、画面に別のビューの中身が出ます</strong>。たとえばタブを切り替えると、切り替えた先のタブが一瞬出た後、最初に作ったビューの中身で上書きされます。次のビルドで修正します。それまでは、2
+つ以上のビューを使うアプリは software (既定) でお使いください。EGL
+は今も実験的な扱いです</li>
+</ul>
+<h3 id="前の版から上げる方へ">前の版から上げる方へ</h3>
+<ul>
+<li>アプリを作り直す必要はありません。関数・型の変更はありません</li>
+<li>撮影の結果を待たずに次の撮影を頼んでいるアプリでは、前の要求に失敗が届くようになります</li>
+</ul>
 <h2 id="build1-chromium-159-へ更新">build1: Chromium 159 へ更新</h2>
 <p>BlinkGTK のレンダリングエンジンを Chromium
 <strong>159.0.8154.58</strong> に更新しました。</p>
@@ -84,7 +117,7 @@ API</a> をご覧ください。</p>
 に渡すようにしました。小さな範囲が頻繁に変わるページ
 (アニメーションや時計など) で、アプリ側の処理が軽くなります</li>
 </ul>
-<h3 id="直したこと">直したこと</h3>
+<h3 id="直したこと-1">直したこと</h3>
 <ul>
 <li><strong>コンテンツ保護のコピー禁止・貼り付け禁止</strong>:
 <code>BLINK_CONTENT_POLICY_NO_COPY</code> を設定しても、文字を選択して
@@ -112,7 +145,7 @@ Ctrl+C を押すとコピーできていました。キー操作
 既定の起動では、描画のたびの診断の行などを端末に出さないようにしました。調査のために出したいときは
 <code>BLINKGTK_DIAG_VERBOSE=1</code> を指定してください</li>
 </ul>
-<h3 id="前の版から上げる方へ">前の版から上げる方へ</h3>
+<h3 id="前の版から上げる方へ-1">前の版から上げる方へ</h3>
 <ul>
 <li><strong>アプリを作り直す必要はありません</strong>。消えた関数や、引数・型が変わった関数はありません</li>
 <li><code>blink_web_view_set_frame_data()</code>

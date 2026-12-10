@@ -46,7 +46,7 @@
 <h1 id="blinkgtk-environment-variables-reference">BlinkGTK Environment
 Variables Reference</h1>
 <p><strong>Author</strong>: BlinkGTK Project<br />
-<strong>Last updated</strong>: 2026-11-18 (BlinkGTK 1.2.8-build1 /
+<strong>Last updated</strong>: 2026-11-18 (BlinkGTK 1.2.8-build2 /
 Chromium 159.0.8154.58)</p>
 <p>This document is Chapter 9 (Environment Variables) of the API
 Reference Manual. Every environment variable BlinkGTK reads is listed
@@ -186,9 +186,12 @@ being updated, during such a capture</td>
 limits Chromium's log to warnings and above, and also drops diagnostic
 lines that start with <code>[</code> / <code>2</code> limits Chromium's
 log to errors only, and also drops diagnostic lines that start with
-<code>[</code>. Raise it to reduce Chromium's log (standard error). Even
-at <code>2</code>, lines printed early during startup and lines that do
-not start with <code>[</code> remain. Chromium's
+<code>[</code>. Raise it to reduce Chromium's log (standard error).
+Measured on 1.2.8: at <code>2</code>, no BlinkGTK or Chromium lines were
+printed; only warnings from GTK and Mesa (the graphics driver) remained
+(about 1 KB on standard error after opening a page and stopping after 15
+seconds). Page <code>console</code> lines are controlled separately
+(<code>BLINKGTK_CONSOLE_STDOUT</code>). Chromium's
 <code>--log-level</code> has no effect in BlinkGTK</td>
 </tr>
 <tr>
