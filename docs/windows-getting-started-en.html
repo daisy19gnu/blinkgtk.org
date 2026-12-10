@@ -52,12 +52,21 @@ works at once (no administrator rights needed).<br />
 The API is nearly the same as the Linux version, so you can use the same
 code on both operating systems (the differences are collected in
 "Differences from the Linux version" below).</p>
-<p>This page describes <strong>v1.2.7-build1</strong> (Chromium
-158.0.8127.36). We built it on the Windows 11 build 26300 host and
-checked the public API, rendering, default and GPU display paths, window
-operations, sandbox API and typesetting features on 2026-11-20. The
-portable ZIP was also unpacked and run on its own, with no DLLs loaded
-from the build tree.</p>
+<p>This page describes <strong>v1.2.8-build2</strong> (Chromium
+159.0.8154.58). We built it on the Windows 11 build 26300 host on
+2026-12-10 and checked calls to 70 of the 163 public API entry points,
+rendering, default and GPU display paths, the sandbox API, typesetting
+features and input (mouse, keyboard, Japanese input, context menu,
+dropping onto a page from outside, touch and JIS keyboard keys), at 125%
+display scaling only. Except for the checks of the portable ZIP, the
+devel ZIP and the installer, these checks used the executable and
+libraries in the build directory, not the finished ZIP. The portable ZIP
+was also unpacked and run on its own, with no DLLs loaded from the build
+tree. <strong>This version has two known limits</strong> (the display
+after resizing the window on the GPU path, and warichu; see <a
+href="#the-experimental-gpu-path">The experimental GPU path</a> and <a
+href="#differences-from-the-linux-version">Differences from the Linux
+version</a>).</p>
 <p><strong>Contents</strong>: <a href="#who-it-is-for">Who it is for</a>
 / <a href="#run-it">Run it</a> / <a href="#using-the-installer">Using
 the installer</a> / <a href="#check-that-it-works">Check that it
@@ -172,7 +181,7 @@ it takes a long time and a lot of disk)</td>
 <h2 id="run-it">Run it</h2>
 <h3 id="1-download-and-unpack">1. Download and unpack</h3>
 <p>Get the ZIP files from the <a
-href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.7-build1-windows"><code>v1.2.7-build1-windows</code>
+href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build2-windows"><code>v1.2.8-build2-windows</code>
 release of blinkgtk-dist</a>.</p>
 <table>
 <thead>
@@ -183,16 +192,16 @@ release of blinkgtk-dist</a>.</p>
 </thead>
 <tbody>
 <tr>
-<td><code>blinkgtk-1.2.7-build1-windows-x64.zip</code></td>
+<td><code>blinkgtk-1.2.8-build2-windows-x64.zip</code></td>
 <td><strong>To run it</strong> (portable). Start with this one</td>
 </tr>
 <tr>
-<td><code>blinkgtk-devel-1.2.7-build1-windows-x64.zip</code></td>
+<td><code>blinkgtk-devel-1.2.8-build2-windows-x64.zip</code></td>
 <td><strong>To embed it</strong> (headers and libraries; see <a
 href="#embedding-it-in-your-app">Embedding it in your app</a>)</td>
 </tr>
 <tr>
-<td><code>blinkgtk-1.2.7-build1-windows-x64-setup.exe</code></td>
+<td><code>blinkgtk-1.2.8-build2-windows-x64-setup.exe</code></td>
 <td><strong>Installer</strong> (optional; use it instead of the ZIP).
 See <a href="#using-the-installer">Using the installer</a></td>
 </tr>
@@ -244,7 +253,7 @@ folder and <strong>double-click
 <p>To open a page of your choice, use a Command Prompt (search for "cmd"
 in the Start menu), move to the <code>bin</code> folder of the unpacked
 folder, and run:</p>
-<pre><code>cd /d &quot;C:\BlinkGTK\blinkgtk-1.2.7-build1-windows-x64\bin&quot;
+<pre><code>cd /d &quot;C:\BlinkGTK\blinkgtk-1.2.8-build2-windows-x64\bin&quot;
 blinkgtk_browser.exe https://example.com/</code></pre>
 <p>The <code>C:\BlinkGTK\...</code> on the first line is an example.
 <strong>Replace it with the actual path where you unpacked it</strong>
@@ -256,21 +265,23 @@ treats them as symbols and fails.</p>
 you need to embed BlinkGTK.</p>
 <h3 id="using-the-installer">Using the installer</h3>
 <p>Instead of the ZIP, you can install with
-<code>blinkgtk-1.2.7-build1-windows-x64-setup.exe</code> (342,516,356
+<code>blinkgtk-1.2.8-build2-windows-x64-setup.exe</code> (331,579,629
 bytes). It contains the same files as the portable ZIP. <strong>It
 installs for the current user, so no administrator rights are
 needed.</strong> The default location is
 <code>%LOCALAPPDATA%\Programs\BlinkGTK for Windows</code>, and the
-installer shows that at least 1.06 GB of free space is required.
+1.2.7-build1 installer showed that at least 1.06 GB of free space is
+required (we have not rechecked this display for 1.2.8-build2).
 <strong>This installer is not code-signed either.</strong></p>
-<p>The screens below were captured on 2026-11-22 by downloading and
-running the file with Edge on Windows 11 (build 26300). We have not
-checked other browsers. The screens are in Japanese because the check
-was done on a Japanese-language Windows.</p>
+<p>The screens below were captured on 2026-11-22 with the 1.2.7-build1
+installer (not recaptured for 1.2.8-build2) by downloading and running
+the file with Edge on Windows 11 (build 26300). We have not checked
+other browsers. The screens are in Japanese because the check was done
+on a Japanese-language Windows.</p>
 <p><strong>1. Download with the browser (Edge).</strong> The download
 list shows a warning that the file is not commonly downloaded.</p>
 <p><img src="figs/installer-edge-warning.png"
-alt="Edge&#39;s download list: &quot;blinkgtk-1.2.7-build1-windows-x64-setup.exe is not commonly downloaded. Make sure you trust it before opening.&quot; (in Japanese)" /></p>
+alt="Edge&#39;s download list: &quot;blinkgtk-1.2.7-build1-windows-x64-setup.exe (the 1.2.7-build1 installer) is not commonly downloaded. Make sure you trust it before opening.&quot; (in Japanese)" /></p>
 <p>Choose "..." for that file. The menu offers "Delete" and "Save".
 <strong>Choose "Save".</strong></p>
 <p><img src="figs/installer-edge-menu.png"
@@ -358,7 +369,7 @@ alt="blinkgtk_browser showing the Google home page" /></p></li>
 than the numbers on the site or in the documents.</p></li>
 </ul>
 <pre><code>&gt; blinkgtk_browser.exe --version
-BlinkGTK 1.2.7-build1 (Chromium 158.0.8127.36)</code></pre>
+BlinkGTK 1.2.8-build2 (Chromium 159.0.8154.58)</code></pre>
 <ul>
 <li>If nothing appears, the window stays white, or it exits at once, see
 <a href="#if-something-goes-wrong">If something goes wrong</a>.</li>
@@ -379,7 +390,7 @@ Pro</strong> (builds 26200 and 26300); we have not verified on Windows
 </tr>
 <tr>
 <td>Disk space</td>
-<td>About 1.4 GiB (ZIP 379 MiB + about 1,056 MiB unpacked; you need both
+<td>About 1.4 GiB (ZIP 374 MiB + about 1,023 MiB unpacked; you need both
 while unpacking)</td>
 </tr>
 <tr>
@@ -394,12 +405,12 @@ one)</td>
 </tr>
 </tbody>
 </table>
-<p>The GitHub Releases page shows the same ZIP as "379 MB". Tools that
-count in units of 1,000,000 bytes show 397 MB.</p>
+<p>The GitHub Releases page shows the same ZIP as "374 MB". Tools that
+count in units of 1,000,000 bytes show 392 MB.</p>
 <hr />
 <h2 id="embedding-it-in-your-app">Embedding it in your app</h2>
 <p>The devel ZIP
-(<code>blinkgtk-devel-1.2.7-build1-windows-x64.zip</code>) contains the
+(<code>blinkgtk-devel-1.2.8-build2-windows-x64.zip</code>) contains the
 public API headers, the import libraries and the GTK4 development
 files.</p>
 <ul>
@@ -458,12 +469,12 @@ done automatically, but calling it explicitly is still recommended). See
 "6. Shut down" at the end of the sample
 (<code>blinkgtk_browser-windows.c</code>) for where to call it.</li>
 </ol>
-<p>The public API has <strong>154 entry points</strong>. Of these 154,
+<p>The public API has <strong>163 entry points</strong>. Of these 163,
 the only difference from Linux is one entry point:
 <code>blink_web_view_attach_to_external_surface</code> (Wayland only) is
 not on Windows (<code>blink_gtk_sandbox_init()</code> above is
 Windows-only and is not counted in that number).<br />
-We have called 66 of them and confirmed they work. How they are counted,
+We have called 70 of them and confirmed they work. How they are counted,
 and how to list the ones not yet called, is in §0 of the bundled
 <code>docs\api-windows-notes-en.md</code>.</p>
 <hr />
@@ -478,6 +489,55 @@ with the headers and libraries from the new devel ZIP (compatibility
 with the previous <code>blinkgtk.dll</code> was not checked).</li>
 </ol>
 <p>Notes for each version:</p>
+<p><strong>From 1.2.7-build1 to 1.2.8-build2</strong> (the Windows
+version did not publish 1.2.8-build1, so this section includes the
+1.2.8-build1 changes):</p>
+<ul>
+<li><strong>Chromium is updated from 158.0.8127.36 to
+159.0.8154.58.</strong> For the shared changes, see the Linux
+1.2.8-build1 and 1.2.8-build2 release notes.</li>
+<li><strong>The public API grew from 154 to 163 entry points</strong> (3
+accessibility functions and 6 context menu functions). No existing
+function changed. The number of API calls we check went from 66 to 70.
+For the accessibility functions we checked that the state can be set and
+read back; we did not check reading by a screen reader. For the context
+menu we checked, with real right-clicks, the values of the getter
+functions, the setting that suppresses the menu, and adding items in the
+handler (at 125% display scaling).</li>
+<li><strong>Capture requests</strong>
+(<code>blink_web_view_capture_screenshot_async()</code>): each view now
+keeps its own pending capture (at most 16 per process). If you request a
+capture on a view before the previous one finishes, the previous request
+receives a failure (<code>success=FALSE</code>). If 16 are already
+pending, the new request fails immediately. This is included, but we
+have not tested overlapping requests on Windows. The Linux known issue
+about refusing capture and displaying with two or more views in EGL mode
+does not apply to Windows, which has no EGL display path.</li>
+<li><strong>At 125% display scaling, pages are now scaled to match the
+OS scaling</strong> (support for fractional scaling. In our measurement
+on 2026-12-01, a build before this support did not scale pages even at
+125%; we did not measure 1.2.7-build1 itself). In this version we
+checked that <code>devicePixelRatio</code> is 1.25 at 125% and that the
+click position error is 0. In our measurement on 2026-12-01, 150% was
+scaled in the same way, but we did not measure it in this version. We
+did not measure 200% in this version either.</li>
+<li><strong>Known limits (two):</strong> (1) On the experimental GPU
+path (<code>BLINKGTK_WIN_GPU_PATH=vulkan</code>) at 125% display
+scaling, the content does not fill the window after the window is
+resized (the 1.2.7-build1 package, which predates the support for
+fractional display scaling, passed the same check; this version is in
+the state after the page began to be scaled at 125%; the cause is not
+identified). The default path is not affected at 125%. (2) Warichu
+typesetting does not pass our check on Windows in this version (the
+cause is under investigation). A control page that does not use the
+warichu engine also fails the same check. The 1.2.7-build1 release
+listed one-line warichu among the checked items.</li>
+<li>We checked on one Windows 11 build 26300 machine (Intel Iris Xe) at
+125% display scaling. We did not check 150% and 200%, Windows 10 or
+other GPUs in this version. We also did not check touch long-press and
+pinch, JIS keyboard IME-switch keys and AltGr, or dragging out of a
+page.</li>
+</ul>
 <p><strong>From 1.2.6-build4 to 1.2.7-build1:</strong></p>
 <ul>
 <li><strong>Chromium is updated from 157.0.8103.38 to
@@ -682,7 +742,9 @@ experimental GPU path can be selected with an environment variable
 <tr>
 <td>Warichu (inline cutting notes) typesetting (one-line cases)</td>
 <td>Yes (from 1.2.4-build3)</td>
-<td>Yes (from 1.2.5-build1)</td>
+<td>Yes (from 1.2.5-build1). <strong>1.2.8-build2 does not pass our
+warichu check on Windows</strong> (the cause is under
+investigation)</td>
 </tr>
 <tr>
 <td>Japanese vertical text layout</td>
@@ -723,6 +785,12 @@ and driver are required.</strong></p>
 <li><strong>It is experimental and confirmed on one Intel Iris Xe
 machine only.</strong> Other GPUs and drivers are unconfirmed. It is off
 by default.</li>
+<li><strong>Known limit (1.2.8-build2):</strong> At 125% display
+scaling, if you choose this path and resize the window, corners other
+than the top left do not get the expected color and the content does not
+fill the window. The initial display is correct, and the default path
+(without this environment variable) is not affected at 125%. The cause
+is not identified. Other scaling was not checked.</li>
 <li>At the same frames per second, CPU use was 12–26% lower on a moving
 page and about 50% lower on a still page (relative to the usual path),
 and the GPU was used 5–14%. <strong>Each is a single 120-second
@@ -868,6 +936,18 @@ package/API/rendering/display/window-operation checks</td>
 <td>2026-11-22</td>
 <td>Added the installer (Inno Setup, not code-signed): the flow from
 downloading with Edge to uninstalling, and what we have not checked</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>Limited the bold sentence about start time to what we measured (line
+69)</td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>Updated for 1.2.8-build2 / Chromium 159.0.8154.58: version, file
+names and installer size, upgrade notes from 1.2.7-build1, capture
+handling, two known limits (resizing on the GPU path at 125%, and
+warichu), and what we have not checked</td>
 </tr>
 </tbody>
 </table>

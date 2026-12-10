@@ -51,12 +51,21 @@ ZIP を展開して <code>bin\blinkgtk_browser.exe</code>
 を実行すれば、すぐに動きます (管理者権限は要りません)。<br />
 Linux 版とほぼ同じ API で、同じコードを両方の OS で使えます
 (違いは、下の「Linux 版との違い」にまとめました)。</p>
-<p>この頁は <strong>v1.2.7-build1</strong> (Chromium 158.0.8127.36)
-の内容です。Windows 11 の build 26300 で、2026-11-20 にビルドし、公開
-API・描画・既定 / GPU の表示経路・ウィンドウ操作・サンドボックス
-API・組版機能を確認しました。portable ZIP
+<p>この頁は <strong>v1.2.8-build2</strong> (Chromium 159.0.8154.58)
+の内容です。Windows 11 の build 26300 で、2026-12-10 にビルドし、公開
+API 163 件のうち 70 件の呼び出し・描画・既定 / GPU
+の表示経路・サンドボックス API・組版機能・入力
+(マウス・キーボード・日本語入力・右クリックメニュー・外部から頁へのドロップ・タッチ・JIS
+配列) を確認しました (拡大率は 125%
+だけです)。ここまでの確認のうち、portable ZIP・devel
+ZIP・インストーラの確認を除くものは、完成した ZIP
+ではなくビルドディレクトリの exe とライブラリで行いました。portable ZIP
 は展開したものだけで起動・描画でき、ビルドツリー由来の DLL
-を読み込まないことも確かめています。</p>
+を読み込まないことも確かめています。<strong>この版には既知の制限が 2
+件あります</strong> (GPU
+経路でウィンドウの大きさを変えたあとの表示と、割注。<a
+href="#試験段階の-gpu-の経路">試験段階の GPU の経路</a>と <a
+href="#linux-版との違い">Linux 版との違い</a>を参照)。</p>
 <p><strong>目次</strong>: <a href="#どんな方向けか">どんな方向けか</a> /
 <a href="#動かす">動かす</a> / <a
 href="#インストーラを使う場合">インストーラを使う場合</a> / <a
@@ -166,8 +175,8 @@ Linux でも動く C と C++ の API、Electron は JavaScript
 <h2 id="動かす">動かす</h2>
 <h3 id="1-ダウンロードして展開する">1. ダウンロードして展開する</h3>
 <p><a
-href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.7-build1-windows">blinkgtk-dist
-の <code>v1.2.7-build1-windows</code> のリリース</a> から、ZIP
+href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build2-windows">blinkgtk-dist
+の <code>v1.2.8-build2-windows</code> のリリース</a> から、ZIP
 を取得します。</p>
 <table>
 <thead>
@@ -178,16 +187,16 @@ href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.7-build1-win
 </thead>
 <tbody>
 <tr>
-<td><code>blinkgtk-1.2.7-build1-windows-x64.zip</code></td>
+<td><code>blinkgtk-1.2.8-build2-windows-x64.zip</code></td>
 <td><strong>動かす用</strong> (portable)。まずこちら</td>
 </tr>
 <tr>
-<td><code>blinkgtk-devel-1.2.7-build1-windows-x64.zip</code></td>
+<td><code>blinkgtk-devel-1.2.8-build2-windows-x64.zip</code></td>
 <td><strong>組み込む用</strong> (ヘッダとライブラリ。<a
 href="#組み込む方">組み込む方</a>)</td>
 </tr>
 <tr>
-<td><code>blinkgtk-1.2.7-build1-windows-x64-setup.exe</code></td>
+<td><code>blinkgtk-1.2.8-build2-windows-x64-setup.exe</code></td>
 <td><strong>インストーラ</strong> (任意。ZIP のかわりに使えます)。<a
 href="#インストーラを使う場合">インストーラを使う場合</a></td>
 </tr>
@@ -230,7 +239,7 @@ Microsoft Defender が、新しく置かれたファイル (DLL が 598 件あ�
 に展開すると、初回も速くなります。Dev Drive では、Defender
 が「パフォーマンス
 モード」で動き、ファイルを開くときの検査を後で行うためです (Defender
-の保護は外れません)。当方の確認では (同じ機種)、窓が出るまで約 3
+の保護は外れません)。当方の確認では (同じ機種)、ウィンドウが出るまで約 3
 秒でした。Dev Drive の作り方は、<a
 href="https://learn.microsoft.com/ja-jp/windows/dev-drive/">Microsoft
 の説明</a>を参照してください。</p>
@@ -243,7 +252,7 @@ href="https://learn.microsoft.com/ja-jp/windows/dev-drive/">Microsoft
 <p>開きたいページを指定するときは、コマンドプロンプト
 (スタートメニューで「cmd」を検索) で、展開したフォルダの
 <code>bin</code> へ移ってから実行します。</p>
-<pre><code>cd /d &quot;C:\BlinkGTK\blinkgtk-1.2.7-build1-windows-x64\bin&quot;
+<pre><code>cd /d &quot;C:\BlinkGTK\blinkgtk-1.2.8-build2-windows-x64\bin&quot;
 blinkgtk_browser.exe https://example.com/</code></pre>
 <p>1 行目の <code>C:\BlinkGTK\...</code>
 は例です。<strong>自分が展開した先の実際のパスに置き換えてください</strong>
@@ -255,20 +264,22 @@ blinkgtk_browser.exe https://example.com/</code></pre>
 を組み込むのに必要なものだけを示す、最小のサンプルです。</p>
 <h3 id="インストーラを使う場合">インストーラを使う場合</h3>
 <p>ZIP のかわりに、インストーラ
-<code>blinkgtk-1.2.7-build1-windows-x64-setup.exe</code> (342,516,356
+<code>blinkgtk-1.2.8-build2-windows-x64-setup.exe</code> (331,579,629
 バイト) でも入れられます。中身は portable ZIP
 と同じものです。<strong>ユーザー単位で入るので、管理者権限は要りません。</strong>
 インストール先の既定は
 <code>%LOCALAPPDATA%\Programs\BlinkGTK for Windows</code>
-で、必要な空き領域は最低 1.06 GB
-と表示されます。<strong>このインストーラにもコード署名はありません。</strong></p>
-<p>次の画面は、Windows 11 (build 26300) の Edge
-で取得して実行したときのもので、2026-11-22
-に撮りました。他のブラウザでは確かめていません。</p>
+で、必要な空き領域は、1.2.7-build1 のインストーラでは最低 1.06 GB
+と表示されました (1.2.8-build2
+では、この表示を確かめ直していません)。<strong>このインストーラにもコード署名はありません。</strong></p>
+<p>次の画面は、Windows 11 (build 26300) の Edge で、1.2.7-build1
+のインストーラを取得して実行したときのもの (2026-11-22 に撮影)
+です。1.2.8-build2
+のインストーラでは、この画面を撮り直していません。他のブラウザでは確かめていません。</p>
 <p><strong>1. ブラウザで取得する (Edge)。</strong>
 ダウンロード欄に「一般的にダウンロードされていません」という警告が出ます。</p>
 <p><img src="figs/installer-edge-warning.png"
-alt="Edge のダウンロード欄。「blinkgtk-1.2.7-build1-windows-x64-setup.exe は一般的にダウンロードされていません。開く前に、信頼できることを確認してください。」と表示されている" /></p>
+alt="Edge のダウンロード欄。「blinkgtk-1.2.7-build1-windows-x64-setup.exe (1.2.7-build1 のインストーラ) は一般的にダウンロードされていません。開く前に、信頼できることを確認してください。」と表示されている" /></p>
 <p>そのファイルの「…」を選ぶと、メニューに「削除」と「保存」が出ます。<strong>「保存」を選びます。</strong></p>
 <p><img src="figs/installer-edge-menu.png"
 alt="「…」のメニュー。「削除」「保存」「このファイルは安全であることを報告する」「詳細情報」「ダウンロード リンクのコピー」が並ぶ" /></p>
@@ -308,7 +319,7 @@ alt="セットアップウィザードの完了。「BlinkGTK for Windows を起
 <p><em>完了。「BlinkGTK for Windows
 を起動」のチェックは、はじめから入っています。そのまま「完了」を選ぶと、<code>blinkgtk_browser.exe</code>
 が起動します。</em>
-このとき、ブラウザの窓の裏に、デバッグ出力のコンソールの窓が開くことがあります
+このとき、ブラウザのウィンドウの裏に、デバッグ出力のコンソールのウィンドウが開くことがあります
 (当方の確認では開きました)。</p>
 <p>インストールすると、スタートメニューに「BlinkGTK for
 Windows」のショートカットができます。</p>
@@ -346,7 +357,7 @@ alt="blinkgtk_browser が Google のトップページを表示している画�
 <li><p>手元のものの版は、実行ファイルが答えます。サイトや文書の数字ではなく、これを見てください。</p></li>
 </ul>
 <pre><code>&gt; blinkgtk_browser.exe --version
-BlinkGTK 1.2.7-build1 (Chromium 158.0.8127.36)</code></pre>
+BlinkGTK 1.2.8-build2 (Chromium 159.0.8154.58)</code></pre>
 <ul>
 <li>表示されない、白いまま、起動してすぐ終わる、などのときは、<a
 href="#困ったとき">困ったとき</a>へ。</li>
@@ -367,7 +378,7 @@ Pro</strong> (build 26200 と 26300) で、Windows 10
 </tr>
 <tr>
 <td>空き容量</td>
-<td>約 1.4 GiB (ZIP 379 MiB + 展開後 約 1,056
+<td>約 1.4 GiB (ZIP 374 MiB + 展開後 約 1,023
 MiB。展開中は両方必要)</td>
 </tr>
 <tr>
@@ -381,12 +392,12 @@ MiB。展開中は両方必要)</td>
 </tr>
 </tbody>
 </table>
-<p>GitHub の Releases の画面は、同じ ZIP を「379
-MB」と表示します。1,000,000 バイト単位で数えるツールでは 397 MB
+<p>GitHub の Releases の画面は、同じ ZIP を「374
+MB」と表示します。1,000,000 バイト単位で数えるツールでは 392 MB
 と出ます。</p>
 <hr />
 <h2 id="組み込む方">組み込む方</h2>
-<p>devel ZIP (<code>blinkgtk-devel-1.2.7-build1-windows-x64.zip</code>)
+<p>devel ZIP (<code>blinkgtk-devel-1.2.8-build2-windows-x64.zip</code>)
 に、公開 API のヘッダ、インポートライブラリ、GTK4
 の開発用ファイルが入っています。</p>
 <ul>
@@ -443,12 +454,12 @@ alt="Visual Studio Installer の「変更」の画面。左の一覧の「C++ �
 (<code>blinkgtk_browser-windows.c</code>) の末尾の「6.
 終了処理」にあります。</li>
 </ol>
-<p>公開 API は <strong>154 本</strong>です。この 154 本のうち、Linux
+<p>公開 API は <strong>163 本</strong>です。この 163 本のうち、Linux
 版との違いは 1 本だけで、Wayland 専用の
 <code>blink_web_view_attach_to_external_surface</code> が Windows
 にありません (上のサンドボックスの <code>blink_gtk_sandbox_init()</code>
 は Windows 専用で、この数に入りません)。<br />
-そのうち実際に呼んで通ることを確かめたのは 66
+そのうち実際に呼んで通ることを確かめたのは 70
 本です。数え方と、確かめていない API の一覧の出し方は、同梱の
 <code>docs\api-windows-notes-ja.md</code> の §0 にあります。</p>
 <hr />
@@ -462,6 +473,51 @@ alt="Visual Studio Installer の「変更」の画面。左の一覧の「C++ �
 <code>blinkgtk.dll</code> との互換は確かめていません)。</li>
 </ol>
 <p>版ごとの注意は、次のとおりです。</p>
+<p><strong>1.2.7-build1 から 1.2.8-build2 へ上げる場合</strong> (Windows
+版は 1.2.8-build1 を公開していないので、1.2.8-build1
+の内容もここに含みます):</p>
+<ul>
+<li><strong>Chromium を 158.0.8127.36 から 159.0.8154.58
+に更新しました。</strong> 共通の変更は、Linux 版の 1.2.8-build1・build2
+のリリースノートを参照してください。</li>
+<li><strong>公開 API が 154 件から 163 件に増えました</strong>
+(アクセシビリティの 3 関数と、右クリックメニューの 6
+関数)。既存の関数の変更はありません。呼び出しの検査は 66 件から 70
+件になりました。アクセシビリティの関数は、状態の設定と取得の往復を確認しました。スクリーンリーダーでの読み上げは確認していません。右クリックメニューは、取得関数の値・メニューを出さない設定・ハンドラでの項目の追加を、本物の右クリックで確認しました
+(拡大率 125%)。</li>
+<li><strong>撮影の要求</strong>
+(<code>blink_web_view_capture_screenshot_async()</code>):
+撮影の待ちをビューごとに持つようにしました (1 つのプロセスで最大 16
+件)。同じビューで前の撮影が終わる前に次を頼むと、前の要求に失敗
+(<code>success=FALSE</code>) が返ります。待ちが 16
+件で埋まっているときは、新しい要求がすぐ失敗で返ります。取り込み済みですが、Windows
+では、要求を重ねた試験はまだ行っていません。EGL で 2
+つ以上のビューを使うときの撮影の拒否と表示の件 (Linux の既知の問題)
+は、Windows には EGL の表示経路が無いため該当しません。</li>
+<li><strong>拡大率 125% で、頁が OS
+の拡大率に合わせて拡大されるようになりました</strong>
+(分数の拡大率への対応。2026-12-01 の測定では、対応前のビルドは 125%
+でも頁が拡大されませんでした。1.2.7-build1
+自体では測っていません)。この版では、125% で
+<code>devicePixelRatio</code> が 1.25 になること、クリック位置のずれが 0
+であることを確認しました。150% は、2026-12-01
+の測定では同様に拡大されましたが、この版では測っていません。200%
+も、この版では測っていません。</li>
+<li><strong>既知の制限 (2 件):</strong> (1) 試験段階の GPU の経路
+(<code>BLINKGTK_WIN_GPU_PATH=vulkan</code>) で、拡大率 125%
+のとき、ウィンドウの大きさを変えたあと内容がウィンドウいっぱいに広がりません
+(1.2.7-build1
+の配布物は、分数の拡大率への対応より前の版で、同じ検査を通っていました。この版は、125%
+で頁を拡大する動作に変わったあとの状態です。原因は特定していません)。既定の経路は
+125% では影響を受けません。(2) 割注の組みは、この版では Windows
+での検査を通っていません
+(原因は調査中)。割注のエンジンを使わない対照の頁も同じ検査を通りません。1.2.7-build1
+のリリースでは、1 行の割注を確認項目に挙げていました。</li>
+<li>確認は、Windows 11 build 26300 の 1 台 (Intel Iris Xe) で、拡大率
+125% で行いました。150% と 200%、Windows 10、他の GPU
+は、この版では確認していません。タッチの長押しとピンチ、JIS 配列の IME
+切り替えキーと AltGr、頁から外へのドラッグも確認していません。</li>
+</ul>
 <p><strong>1.2.6-build4 から 1.2.7-build1 へ上げる場合:</strong></p>
 <ul>
 <li><strong>Chromium を 157.0.8103.38 から 158.0.8127.36
@@ -470,8 +526,8 @@ alt="Visual Studio Installer の「変更」の画面。左の一覧の「C++ �
 件の呼び出しを確認)。</li>
 <li>前版で使えるようになった hanging punctuation と 1
 行の割注は引き続き使えます。組版機能の申告・実動作、既定 / GPU
-の表示経路、窓操作も確認しました。GPU 経路の確認は Intel Iris Xe の 1
-機種です。</li>
+の表示経路、ウィンドウ操作も確認しました。GPU 経路の確認は Intel Iris Xe
+の 1 機種です。</li>
 </ul>
 <p><strong>1.2.5-build5 から 1.2.6-build4 へ上げる場合:</strong></p>
 <ul>
@@ -541,7 +597,7 @@ build1 から build2 への注意を参照してください。</li>
 1.2.5-build1 までは、<code>blink_gtk_shutdown()</code>
 を呼ばないと、終了に 20 秒以上かかり、最後に異常終了しました。確認:
 呼ばない 1.2.5-build1 のサンプルを 1.2.5-build2 の DLL
-で動かし、<code>about:blank</code> を開いて窓を閉じると、約 1
+で動かし、<code>about:blank</code> を開いてウィンドウを閉じると、約 1
 秒で終了コード 0 で終わる (Intel Iris Xe の 1 機種、1
 回)。明示的に呼ぶ形は、引き続きすすめます
 (重ねて呼んでも安全です)。止めたいときは
@@ -660,7 +716,8 @@ href="#試験段階の-gpu-の経路">試験段階の GPU の経路</a>)。</li>
 <tr>
 <td>割注の組版 (1 行に収まるもの)</td>
 <td>あり (1.2.4-build3 から)</td>
-<td>あり (1.2.5-build1 から)</td>
+<td>あり (1.2.5-build1 から)。<strong>1.2.8-build2 は、Windows
+での割注の検査を通っていません</strong> (原因は調査中)</td>
 </tr>
 <tr>
 <td>日本語縦組みの版面</td>
@@ -700,13 +757,17 @@ cmd で環境変数を指定するときは、<code>set "NAME=値"</code>
 <li><strong>試験段階で、Intel Iris Xe の 1
 機種でのみ確認しています。</strong> 他の
 GPU・ドライバーでは未確認です。既定では無効です。</li>
+<li><strong>既知の制限 (1.2.8-build2)</strong>: 拡大率 125%
+の環境で、この経路を選んでウィンドウの大きさを変えると、左上以外の隅の色が期待と合わず、内容がウィンドウいっぱいに広がりません。初期表示は正常で、既定の経路
+(この環境変数なし) は 125%
+では影響を受けません。原因は特定していません。他の拡大率は確認していません。</li>
 <li>同じ枚数/秒で測ると、CPU の使用が動く頁で 12〜26%、静止した頁で約
 50% 少なく (従来の経路との相対)、GPU を 5〜14% 使いました。<strong>各 1
 回、120 秒の測定で、この経路を入れた時点のものです。</strong> 電力
 (ワット) は測っていません。</li>
 <li><strong>未確認</strong>: 画面の拡大率 (DPI)
-の変更と、複数の窓。静止した頁でも、毎秒約 60 回コピーします (GPU を約
-14% 使います)。</li>
+の変更と、複数のウィンドウ。静止した頁でも、毎秒約 60 回コピーします
+(GPU を約 14% 使います)。</li>
 <li>Vulkan が使えない場合 (標準の GTK を使う場合と、Vulkan
 のドライバーを存在しないファイルへ向けた疑似条件)
 でも、異常終了せず、表示は崩れませんでした。実際にドライバーが無い機械では確かめていません。</li>
@@ -837,6 +898,19 @@ ZIP・API・描画・表示・窓操作の確認結果を反映</td>
 <td>2026-11-22</td>
 <td>インストーラ (Inno Setup、署名なし) の説明と画面を追加した。Edge
 での取得からアンインストールまでの流れと、確かめていないことを書いた</td>
+</tr>
+<tr>
+<td>2026-11-27</td>
+<td>起動の時間の太字の一文を測定の範囲に限る形にし (69
+行目)、用語を「ウィンドウ」に置き換えた
+(インストーラの画面の引用「コンピューター」は実画面の文言なので、そのまま)</td>
+</tr>
+<tr>
+<td>2026-12-11</td>
+<td>1.2.8-build2 / Chromium 159.0.8154.58 に更新した:
+版数・ファイル名・インストーラの大きさ、1.2.7-build1
+から上げる手順、撮影の取り込み、既知の制限 2 件 (GPU 経路の 125%
+でのウィンドウの大きさの変更、割注)、確かめていないこと</td>
 </tr>
 </tbody>
 </table>
