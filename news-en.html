@@ -13,6 +13,9 @@
 <h2><a href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build2-windows">BlinkGTK for Windows v1.2.8-build2 released (Chromium 159.0.8154.58)</a></h2>
 <p><small>2026-12-11 · Release</small></p>
 <p>BlinkGTK for Windows is updated to Chromium 159.0.8154.58. The portable ZIP, devel ZIP and installer are available. With the experimental GPU path at 125% display scaling, content does not fill the window after resizing. Warichu does not pass our typesetting check on Windows in this build. Verification was on one Windows 11 build 26300 host.</p>
+<h2><a href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build3">v1.2.8-build3 released (fixes for multiple views on EGL)</a></h2>
+<p><small>2026-12-11 · Release</small></p>
+<p>With two or more views on EGL, each view now shows its own contents. Other views no longer stop when a view is closed or the render path is switched at run time. Captures with two or more views on EGL, which build2 returned as failures, now succeed with the requested view. You do not need to rebuild your application.</p>
 <h2><a href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build2">v1.2.8-build2 released (capture fixes)</a></h2>
 <p><small>2026-12-10 · Release</small></p>
 <p>When capture requests overlap, the earlier request now receives a failure. With two or more views on EGL, captures now fail. The window showing another view&#x27;s contents with two or more views on EGL will be fixed in the next build; until then use software mode (the default). You do not need to rebuild your application.</p>

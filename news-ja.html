@@ -13,6 +13,9 @@
 <h2><a href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build2-windows">BlinkGTK for Windows v1.2.8-build2 を公開しました (Chromium 159.0.8154.58)</a></h2>
 <p><small>2026-12-11 · リリース</small></p>
 <p>BlinkGTK for Windows を Chromium 159.0.8154.58 に更新しました。portable ZIP・devel ZIP・インストーラを公開しました。試験段階の GPU 経路では、拡大率 125% の環境でウィンドウの大きさを変えたあと内容が広がらないことを確認しています。割注はこの版では Windows での組版の検査を通っていません。確認環境は Windows 11 build 26300 の 1 台です。</p>
+<h2><a href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build3">v1.2.8-build3 を公開しました (EGL の複数ビューの修正)</a></h2>
+<p><small>2026-12-11 · リリース</small></p>
+<p>EGL で 2 つ以上のビューを使うとき、各ビューにそのビューの中身が出るように直しました。ビューを閉じたときや、実行中に描画経路を切り替えたときに他のビューが止まる問題も直しました。build2 で失敗にしていた EGL の複数ビューの撮影は、撮ろうとしたビューの画像で成功します。アプリを作り直す必要はありません。</p>
 <h2><a href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build2">v1.2.8-build2 を公開しました (撮影の修正)</a></h2>
 <p><small>2026-12-10 · リリース</small></p>
 <p>撮影の要求を重ねたとき、前の要求に失敗が届くように直しました。EGL で 2 つ以上のビューを使う間は撮影を失敗で返します。EGL で 2 つ以上のビューを使うと画面に別のビューの中身が出る問題は、次のビルドで直します。それまでは software (既定) でお使いください。アプリを作り直す必要はありません。</p>
