@@ -46,7 +46,7 @@
 <h1 id="blinkgtk-environment-variables-reference">BlinkGTK Environment
 Variables Reference</h1>
 <p><strong>Author</strong>: BlinkGTK Project<br />
-<strong>Last updated</strong>: 2026-11-18 (BlinkGTK 1.2.8-build3 /
+<strong>Last updated</strong>: 2026-11-18 (BlinkGTK 1.2.8-build4 /
 Chromium 159.0.8154.58)</p>
 <p>This document is Chapter 9 (Environment Variables) of the API
 Reference Manual. Every environment variable BlinkGTK reads is listed
@@ -461,6 +461,20 @@ Normal BlinkGTK use does not need it, so start-up is shorter. Use this
 if you want to avoid the wait the first time those features are
 used</td>
 <td>Shorter start-up (one fewer process started at launch)</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_BUNDLED_GTK=0</code></td>
+<td>In the tarball and the portable build, use the system GTK 4 instead
+of the bundled one. From the next release, the tarball and the portable
+build bundle a GTK 4 built without the file chooser search (tracker),
+printing (CUPS) and color management (colord) parts.
+<code>blinkgtk-run</code> and the portable <code>run.sh</code> use it
+only when the system GTK 4 is the same version (otherwise the system GTK
+4 is used automatically). Use this if your application needs those parts
+(search in the GTK file chooser, printing to a printer from the print
+dialog) or to narrow down a problem. The RPM and DEB packages do not
+bundle GTK</td>
+<td>Shorter startup (24 fewer libraries loaded at every start)</td>
 </tr>
 <tr>
 <td><code>BLINKGTK_COMMIT_AS_KEY=0</code></td>
