@@ -66,15 +66,18 @@ left open on the test desktop and appeared in the screenshots (we judged
 this from the desktop screenshot), and they passed when run again after
 that application was closed. We measured at 125% display scaling, and
 also ran 11 items (including 1 build-preparation item) at 150% and 200%
-on the final build: all passed at 150%, and at 200% two kinds of our
-checks (three runs) do not pass. Except for the checks of the portable
-ZIP, the devel ZIP and the installer, these checks used the executable
-and libraries in the build directory, not the finished ZIP. The portable
-ZIP was also unpacked and run on its own, with no DLLs loaded from the
-build tree. <strong>The known limit of this version is that two kinds of
-our checks (three runs) do not pass at 200% display scaling</strong>
-(see <a href="#upgrading-from-an-earlier-version">Upgrading from an
-earlier version</a>).</p>
+on the final build: all passed at 150%. At 200%, two kinds of our checks
+(three runs) did not pass in that measurement; on 2026-12-15 we found
+that both were errors in our checks and fixed them, and they pass at
+200%, 150% and 125% (the product code is unchanged). Except for the
+checks of the portable ZIP, the devel ZIP and the installer, these
+checks used the executable and libraries in the build directory, not the
+finished ZIP. The portable ZIP was also unpacked and run on its own,
+with no DLLs loaded from the build tree. <strong>The known limit of this
+version is that our Japanese input check at 200% display scaling can
+fail on the first run after the scaling is switched</strong> (see <a
+href="#upgrading-from-an-earlier-version">Upgrading from an earlier
+version</a>).</p>
 <p><strong>Contents</strong>: <a href="#who-it-is-for">Who it is for</a>
 / <a href="#run-it">Run it</a> / <a href="#using-the-installer">Using
 the installer</a> / <a href="#check-that-it-works">Check that it
@@ -320,7 +323,7 @@ alt="Setup language selection: Japanese, with OK and Cancel (in Japanese)" /></p
 <p><em>Language selection. Choose the language used during installation
 (Japanese or English).</em></p>
 <p><img src="figs/installer-destination.png"
-alt="Select destination: the default is C:\Users&lt;user&gt;\AppData\Local\Programs\BlinkGTK for Windows (in Japanese)" /></p>
+alt="Select destination: the default is C:\Users\&lt;user&gt;\AppData\Local\Programs\BlinkGTK for Windows (in Japanese)" /></p>
 <p><em>Select destination. Choose "Next" to keep it, or "Browse" to
 change it.</em></p>
 <p><img src="figs/installer-ready.png"
@@ -508,34 +511,43 @@ display scaling, the content did not fill the window after the window
 was resized.</strong> The capture area and the shared buffer
 (SharedImage) were sized in DIPs (logical pixels); they are now sized in
 physical pixels. The window-operation check passes on the GPU path at
-125% and 150%. At 200% the automatic check fails because its window-size
-assumption does not fit, so we only confirmed on screenshots that the
-content fills the window.</li>
+125% and 150%. At 200% the automatic check first failed because our
+check created windows that did not fit on the screen; after we fixed it,
+the re-measurement on 2026-12-15 passed on both the default path and the
+GPU path.</li>
 <li><strong>Warichu: the failure in 1.2.8-build2 came from our check,
 not from the warichu engine.</strong> The check compared positions in
 CSS pixels with a screenshot in physical pixels, so it measured the
 wrong place whenever the display scaling was not 100%. We fixed the
 check (its width tolerance now includes the rounding to physical
-pixels), and warichu passes all scenes at 125%, and at 100% as well. We
-did not measure it at 150% or 200%. The warichu engine is
-unchanged.</li>
+pixels), and warichu passes all scenes at 125%, and at 100% as well. It
+also passes at 150% and 200% (control and real scenes, measured on
+2026-12-15). The warichu engine is unchanged.</li>
 <li><strong>The Linux 1.2.8-build3 fixes for EGL and for switching the
 render path at run time do not apply to Windows.</strong> Windows has no
 EGL display path, and <code>blink_web_view_switch_render_path()</code>
 returns 0 because there is no render-path switch.</li>
-<li><strong>Known limit:</strong> at 200% display scaling, two kinds of
-our checks (three runs) do not pass (measured on the final build on
-2026-12-14): (a) the window-operation check (run on the default path and
-the GPU path; its window-size assumption does not fit 200%; in the
-screenshots of the previous build the content fills the window, and we
-did not keep screenshots from the final build) and (b) the context-menu
-check (we have not identified the cause). The Japanese input check gave
-different results at the same 200%: in the measurement on the previous
-build, Escape to cancel and Latin input after closing the IME failed,
-and in the measurement on the final build all items passed (one run
-each). We have not investigated the cause or how often it fails. At
-150%, 11 items (1 of them a build-preparation item) all passed on the
-final build. We measured warichu only at 100% and 125%.</li>
+<li><strong>Known limit:</strong> our Japanese input check at 200%
+display scaling can fail. Of 5 runs on the final build on 2026-12-15, 1
+failed, and the failure was the first Japanese input check we ran after
+switching to that scaling. At 150%, 1 of 5 failed (also the first run);
+at 125%, 0 of 5 (the first run also passed). We have not identified the
+cause (we suspect input started before the IME became active, but have
+not confirmed it). The two kinds of checks (three runs) that failed at
+200% in the 2026-12-14 measurement on the final build were both errors
+in our checks; we fixed them on 2026-12-15 and measured again (same
+build). (a) The window-operation check: at 200% the default and the
+fixed window sizes did not fit on the screen (the bottom was under the
+taskbar and the right side was off-screen), so the corners were captured
+as black and the check failed. We changed it to keep the window inside
+the work area and made the corner-check margins proportional to the
+scaling, and it passes on the default and GPU paths at 200%, 150% and
+125%. (b) The context-menu check: it assumed the page origin was at a
+fixed position, so at 200% the click on the input field missed. We
+changed it to measure the origin, and all items pass at 200%, 150% and
+125%. The product code is unchanged. At 150%, 11 items (1 of them a
+build-preparation item) all passed on the final build. Warichu passes at
+100%, 125%, 150% and 200%.</li>
 <li>We checked on one Windows 11 build 26300 machine (Intel Iris Xe). We
 did not check Windows 10 or other GPUs in this version. We also did not
 check touch long-press and pinch, JIS keyboard IME-switch keys and
@@ -573,8 +585,9 @@ on 2026-12-01, a build before this support did not scale pages even at
 checked that <code>devicePixelRatio</code> is 1.25 at 125% and that the
 click position error is 0. At 150%, 11 items including the
 display-scaling check (1 of them a build-preparation item) all passed on
-the final build. At 200%, two kinds of our checks (three runs) do not
-pass (see the section above).</li>
+the final build. At 200%, the two kinds of checks that failed in the
+2026-12-14 measurement were errors in our checks; they pass after the
+fix (see the section above).</li>
 <li><strong>The two known limits of this version (the window resize on
 the GPU path, and warichu) were resolved in 1.2.8-build3</strong> (see
 the section above).</li>
@@ -832,18 +845,18 @@ by default.</li>
 <li><strong>Display scaling checks</strong>: the window-operation checks
 (resize, minimize and restore, maximize) pass at 125% and 150%. (Up to
 1.2.8-build2, resizing the window at 125% left the content not filling
-it; this was fixed in 1.2.8-build3.) At 200% the automatic check fails
-because its window-size assumption does not fit, so we only confirmed on
-screenshots that the content fills the window.</li>
+it; this was fixed in 1.2.8-build3.) At 200% the automatic check first
+failed because our check created windows that did not fit on the screen;
+after we fixed it, the re-measurement on 2026-12-15 passed on both the
+default path and the GPU path.</li>
 <li>At the same frames per second, CPU use was 12–26% lower on a moving
 page and about 50% lower on a still page (relative to the usual path),
 and the GPU was used 5–14%. <strong>Each is a single 120-second
 measurement, taken when this path was introduced.</strong> We have not
 measured power (watts).</li>
 <li><strong>Not checked</strong>: what happens when the display scaling
-(DPI) is changed while the app is running, the automatic
-window-operation check passing at 200%, and multiple windows. Even on a
-still page it copies about 60 times a second (the GPU is used about
+(DPI) is changed while the app is running, and multiple windows. Even on
+a still page it copies about 60 times a second (the GPU is used about
 14%).</li>
 <li>When Vulkan is not available (with a standard GTK, and with a
 simulated condition that points the Vulkan driver to a file that does
@@ -1002,6 +1015,13 @@ the upgrade steps from 1.2.8-build2; resolution of the two known limits
 of build2 (window resize on the GPU path at 125%, warichu); results at
 150% and 200%; the known limit at 200%; time words added to earlier
 version numbers</td>
+</tr>
+<tr>
+<td>2026-12-15</td>
+<td>Corrected the known limit at 200% display scaling: the two kinds of
+checks that failed (window operations, context menu) were errors in our
+checks and pass after the fix. Added how often the Japanese input check
+fails, and the warichu results at 150% and 200%</td>
 </tr>
 </tbody>
 </table>
