@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>BlinkGTK Python (PyGObject) Tutorial — BlinkGTK</title>
+  <title>BlinkGTK Python (PyGObject) Tutorial — BlinkGTK (Linux)</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -91,7 +91,7 @@
 <meta name="description" content="Target version: BlinkGTK 1.2.5 or later Language: 日本語 | English">
 <link rel="canonical" href="https://blinkgtk.org/docs/tutorials/python-tutorial-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK Python (PyGObject) Tutorial — BlinkGTK">
+<meta property="og:title" content="BlinkGTK Python (PyGObject) Tutorial — BlinkGTK (Linux)">
 <meta property="og:description" content="Target version: BlinkGTK 1.2.5 or later Language: 日本語 | English">
 <meta property="og:url" content="https://blinkgtk.org/docs/tutorials/python-tutorial-en.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -107,7 +107,7 @@
   <a href="../index.html">Documentation</a> ·
   <a href="../../index.html">BlinkGTK</a> ·
   <span class="langsw"><a href="python-tutorial-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
-</div><div class="card doc">
+</div><div class="card doc"><p class="platbar" data-platform="linux">This page is for <strong>Linux</strong> (BlinkGTK). On Windows, see the <a href="../windows-getting-started-en.html">BlinkGTK for Windows documentation</a>. macOS documentation is in preparation.</p>
 <h1 id="blinkgtk-python-pygobject-tutorial">BlinkGTK Python (PyGObject)
 Tutorial</h1>
 <p><strong>Target version</strong>: BlinkGTK 1.2.5 or later<br />
@@ -775,17 +775,20 @@ JavaScript</a>)</td>
 </table>
 <hr />
 <h2 id="sample-code">Sample Code</h2>
-<p>Complete programs that were run and checked are in <a
-href="../examples/">examples</a>.</p>
+<p>Complete programs that you can save and run as they are:</p>
 <ul>
-<li><code>minimal_browser.py</code> — a minimal browser</li>
-<li><code>browser_with_signals.py</code> — a browser using the four
-signals, buttons, a URL entry and a progress bar</li>
-<li><code>complete_browser.py</code> — a browser that also switches
-settings</li>
+<li><a href="#minimal-browser">Minimal Browser</a> in this document —
+the smallest program that shows a page in a window</li>
+<li><a
+href="./events-tutorial-py-en.html#complete-browser-implementation">Complete
+Browser Implementation in the event-handling tutorial (Python)</a> — a
+browser that uses signals, buttons, a URL entry and setting
+switches</li>
 </ul>
-<div class="sourceCode" id="cb14"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">blinkgtk-run</span> python3 minimal_browser.py https://example.com/</span></code></pre></div>
+<p>The <code>examples/</code> directory of the distribution contains the
+C sample <code>blinkgtk_browser.c</code> (and the <code>Makefile</code>
+to build it). Python sample files are not included in the
+distribution.</p>
 <hr />
 <h2 id="summary">Summary</h2>
 <p>The key points for using BlinkGTK from Python:</p>

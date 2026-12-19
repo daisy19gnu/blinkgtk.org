@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Integrating BlinkGTK from an External Project —
-BlinkGTK</title>
+  <title>Integrating BlinkGTK from an External Project — BlinkGTK
+(Linux)</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -92,7 +92,7 @@ BlinkGTK</title>
 <meta name="description" content="A guide for developers who want to use BlinkGTK as the rendering engine in another project — a custom application, a 3D viewer, an EPUB reader, and so on.">
 <link rel="canonical" href="https://blinkgtk.org/docs/external-integration-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Integrating BlinkGTK from an External Project — BlinkGTK">
+<meta property="og:title" content="Integrating BlinkGTK from an External Project — BlinkGTK (Linux)">
 <meta property="og:description" content="A guide for developers who want to use BlinkGTK as the rendering engine in another project — a custom application, a 3D viewer, an EPUB reader, and so on.">
 <meta property="og:url" content="https://blinkgtk.org/docs/external-integration-en.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -108,7 +108,7 @@ BlinkGTK</title>
   <a href="index.html">Documentation</a> ·
   <a href="../index.html">BlinkGTK</a> ·
   <span class="langsw"><a href="external-integration-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
-</div><div class="card doc">
+</div><div class="card doc"><p class="platbar" data-platform="linux">This page is for <strong>Linux</strong> (BlinkGTK). On Windows, see the <a href="windows-getting-started-en.html">BlinkGTK for Windows documentation</a>. macOS documentation is in preparation.</p>
 <h1 id="integrating-blinkgtk-from-an-external-project">Integrating
 BlinkGTK from an External Project</h1>
 <p><strong>Version</strong>: 1.2.8-build4 (Chromium 159.0.8154.58)</p>
@@ -147,7 +147,8 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># → -I/usr/include/blinkgtk-0.1 -I/usr/include/gtk-4.0 ...</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg-config</span> <span class="at">--libs</span> blinkgtk-0.1</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># → -lblinkgtk -lgtk-4 -lglib-2.0 ...</span></span></code></pre></div>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># → -L.../blinkgtk-0.1 -L.../blinkgtk-0.1/chromium -lblinkgtk-0.1</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#   -lbase_allocator_partition_allocator_src_partition_alloc_allocator_shim -lgtk-4 ...</span></span></code></pre></div>
 <h3 id="23-building-a-minimal-application">2.3 Building a minimal
 application</h3>
 <div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// myapp.c</span></span>

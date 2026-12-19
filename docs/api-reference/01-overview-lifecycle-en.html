@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>BlinkGTK API Reference Manual — Chapter 1: Overview and
-Lifecycle — BlinkGTK</title>
+Lifecycle — BlinkGTK (Linux)</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -92,7 +92,7 @@ Lifecycle — BlinkGTK</title>
 <meta name="description" content="The meaning and behaviour of the API are defined by the public header blink_gtk/blink_gtk.h. Where this chapter and the header disagree, follow the header.">
 <link rel="canonical" href="https://blinkgtk.org/docs/api-reference/01-overview-lifecycle-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK API Reference Manual — Chapter 1: Overview and Lifecycle — BlinkGTK">
+<meta property="og:title" content="BlinkGTK API Reference Manual — Chapter 1: Overview and Lifecycle — BlinkGTK (Linux)">
 <meta property="og:description" content="The meaning and behaviour of the API are defined by the public header blink_gtk/blink_gtk.h. Where this chapter and the header disagree, follow the header.">
 <meta property="og:url" content="https://blinkgtk.org/docs/api-reference/01-overview-lifecycle-en.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -108,7 +108,7 @@ Lifecycle — BlinkGTK</title>
   <a href="../index.html">Documentation</a> ·
   <a href="../../index.html">BlinkGTK</a> ·
   <span class="langsw"><a href="01-overview-lifecycle-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
-</div><div class="card doc">
+</div><div class="card doc"><p class="platbar" data-platform="linux">This page is for <strong>Linux</strong> (BlinkGTK). On Windows, see the <a href="../windows-getting-started-en.html">BlinkGTK for Windows documentation</a>. macOS documentation is in preparation.</p>
 <h1
 id="blinkgtk-api-reference-manual--chapter-1-overview-and-lifecycle">BlinkGTK
 API Reference Manual — Chapter 1: Overview and Lifecycle</h1>
@@ -515,7 +515,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href=
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># The surest arrangement is to run it from the same directory as the runtime</span></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="co"># (the .so files and the Chromium resources)</span></span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> minimal-embedder <span class="st">&quot;</span><span class="va">$BLINKGTK_PKG</span><span class="st">/lib/chromium/&quot;</span></span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$BLINKGTK_PKG</span><span class="st">/lib/chromium/minimal-embedder&quot;</span> <span class="at">--no-sandbox</span> <span class="at">--no-zygote</span></span></code></pre></div>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$BLINKGTK_PKG</span><span class="st">/lib/chromium/minimal-embedder&quot;</span></span></code></pre></div>
 <p>The next section explains why <code>-Wl,-rpath,'$ORIGIN'</code> and
 "place it in<br />
 lib/chromium and launch from there".</p>
@@ -577,12 +577,15 @@ user<br />
 namespaces, some development environments — the child processes will not
 start<br />
 unless the argv you hand to <code>blink_gtk_init()</code> includes
-<code>--no-sandbox --no-zygote</code>. The EPUB reader's launch script
-always passes both. For the<br />
-equivalent through the environment, see <code>BLINKGTK_NO_SANDBOX</code>
-in Chapter 9. Use<br />
-it understanding the security implication (the sandbox is switched
-off).</p>
+<code>--no-sandbox --no-zygote</code>. Start without them, and add them
+only if the child processes do not<br />
+start. Where user namespaces are not available, BlinkGTK turns the
+sandbox<br />
+off automatically (the automatic check of
+<code>BLINKGTK_NO_SANDBOX</code> in Chapter 9).<br />
+Passing them removes the protection you have if a page is compromised,
+so do not<br />
+use them in an application that shows untrusted pages.</p>
 <h3
 id="d-software-is-the-recommended-gpu-mode-and-there-is-one-per-process">(d)
 Software is the recommended GPU mode, and there is one per process</h3>

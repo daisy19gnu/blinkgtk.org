@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>BlinkGTK C API Reference — BlinkGTK</title>
+  <title>BlinkGTK C API Reference — BlinkGTK (Linux)</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -91,7 +91,7 @@
 <meta name="description" content="How this page fits in (updated 2026-07-30)">
 <link rel="canonical" href="https://blinkgtk.org/docs/api-reference/c-api-reference-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK C API Reference — BlinkGTK">
+<meta property="og:title" content="BlinkGTK C API Reference — BlinkGTK (Linux)">
 <meta property="og:description" content="How this page fits in (updated 2026-07-30)">
 <meta property="og:url" content="https://blinkgtk.org/docs/api-reference/c-api-reference-en.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -107,7 +107,7 @@
   <a href="../index.html">Documentation</a> ·
   <a href="../../index.html">BlinkGTK</a> ·
   <span class="langsw"><a href="c-api-reference-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
-</div><div class="card doc">
+</div><div class="card doc"><p class="platbar" data-platform="linux">This page is for <strong>Linux</strong> (BlinkGTK). On Windows, see the <a href="../windows-getting-started-en.html">BlinkGTK for Windows documentation</a>. macOS documentation is in preparation.</p>
 <h1 id="blinkgtk-c-api-reference">BlinkGTK C API Reference</h1>
 <p><strong>Author</strong>: BlinkGTK Development Team<br />
 <strong>Date</strong>: 2026-03-07<br />
@@ -169,17 +169,23 @@ Read the warnings on stderr when something silently fails to happen.</p>
 <hr />
 <h2 id="type-definitions">Type Definitions</h2>
 <h3 id="blinkwebview">BlinkWebView</h3>
-<div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> GtkWidget BlinkWebView<span class="op">;</span></span></code></pre></div>
-<p>A typedef for GtkWidget. The central type in BlinkGTK, representing a
-web content display widget powered by the Blink rendering engine.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>G_DECLARE_FINAL_TYPE<span class="op">(</span>BlinkWebView<span class="op">,</span> blink_web_view<span class="op">,</span> BLINK<span class="op">,</span> WEB_VIEW<span class="op">,</span> GtkWidget<span class="op">)</span></span></code></pre></div>
+<p>A GObject type derived from GtkWidget. It is the central type in
+BlinkGTK: a widget that shows web pages with the Blink engine. Cast a
+<code>GtkWidget*</code> with <code>BLINK_WEB_VIEW()</code> to use it. It
+is not an alias (typedef) of <code>GtkWidget</code>.</p>
 <hr />
 <h3 id="blinkloadevent">BlinkLoadEvent</h3>
 <div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">enum</span> <span class="op">{</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  BLINK_LOAD_STARTED<span class="op">,</span>     <span class="co">/* A new load has started */</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  BLINK_LOAD_REDIRECTED<span class="op">,</span>  <span class="co">/* The load has been redirected */</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  BLINK_LOAD_COMMITTED<span class="op">,</span>   <span class="co">/* The load has been committed */</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  BLINK_LOAD_FINISHED     <span class="co">/* The load has finished */</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  BLINK_LOAD_STARTED    <span class="op">=</span> <span class="dv">0</span><span class="op">,</span>  <span class="co">/* load_uri() / load_html() was called */</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  BLINK_LOAD_COMMITTED  <span class="op">=</span> <span class="dv">1</span><span class="op">,</span>  <span class="co">/* the page to display was committed */</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  BLINK_LOAD_FINISHED   <span class="op">=</span> <span class="dv">2</span><span class="op">,</span>  <span class="co">/* the main frame finished loading */</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  BLINK_LOAD_REDIRECTED <span class="op">=</span> <span class="dv">3</span>   <span class="co">/* reserved; not emitted by the current version */</span></span>
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> BlinkLoadEvent<span class="op">;</span></span></code></pre></div>
+<p>Compare values by constant name. Older versions used a different
+order, so comparing numbers breaks. See the <a
+href="./signals-api-en.html">Signals API</a> for when each value is
+emitted.</p>
 <hr />
 <h3 id="blinkloaderror">BlinkLoadError</h3>
 <div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">enum</span> <span class="op">{</span></span>
@@ -247,9 +253,10 @@ rather than GTK's <code>g_application_run()</code>.</p>
 <h3 id="blink_gtk_shutdown">blink_gtk_shutdown()</h3>
 <div class="sourceCode" id="cb12"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> blink_gtk_shutdown<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span></code></pre></div>
 <p>Shuts down BlinkGTK. Call when the application is closing.</p>
-<p><strong>Note</strong>: From v1.1.0 onward, internally calls
-<code>_exit(0)</code> to avoid the DiscardableSharedMemoryManager
-DCHECK.</p>
+<p>It returns after the child processes have exited. With 1.2.8 we
+checked that calling it after <code>blink_gtk_application_run()</code>
+returns (the window was closed) leaves no process behind, including
+child processes.</p>
 <h3 id="blink_gtk_is_sandboxed">blink_gtk_is_sandboxed()</h3>
 <div class="sourceCode" id="cb13"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> blink_gtk_is_sandboxed<span class="op">(</span><span class="dt">void</span><span class="op">);</span></span></code></pre></div>
 <p>Returns whether the Chromium sandbox is <strong>actually
@@ -382,7 +389,7 @@ history item.</p>
 <div class="sourceCode" id="cb25"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> blink_web_view_load_html<span class="op">(</span>BlinkWebView<span class="op">*</span> web_view<span class="op">,</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>                              <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> html<span class="op">,</span></span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>                              <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> base_uri<span class="op">);</span></span></code></pre></div>
-<p><strong>Since v1.1.0</strong> — loads an HTML string directly.
+<p><strong>Since 1.0.0</strong> — loads an HTML string directly.
 Compatible with WebKitGTK's<br />
 <code>webkit_web_view_load_html()</code>.</p>
 <table>
@@ -564,7 +571,7 @@ id="blink_web_view_capture_screenshot_async">blink_web_view_capture_screenshot_a
 <span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>                                             <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> filename<span class="op">,</span></span>
 <span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>                                             BlinkScreenshotCallback callback<span class="op">,</span></span>
 <span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>                                             gpointer user_data<span class="op">);</span></span></code></pre></div>
-<p><strong>Since v1.1.0</strong> — the asynchronous form of<br />
+<p><strong>Since 1.0.0</strong> — the asynchronous form of<br />
 <code>blink_web_view_capture_screenshot()</code>. The callback runs on
 the GTK main thread<br />
 when the capture finishes.</p>
@@ -612,8 +619,8 @@ id="blink_web_view_inject_test_input">blink_web_view_inject_test_input()</h3>
 <div class="sourceCode" id="cb37"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> blink_web_view_inject_test_input<span class="op">(</span>BlinkWebView<span class="op">*</span> web_view<span class="op">,</span></span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>                                      <span class="dt">double</span> mouse_x<span class="op">,</span></span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>                                      <span class="dt">double</span> mouse_y<span class="op">);</span></span></code></pre></div>
-<p><strong>v1.1.0 and later</strong> — Injects test input events
-directly into the Renderer.</p>
+<p><strong>Since 1.0.0</strong> — Injects test input events directly
+into the Renderer.</p>
 <p>Sends a mouse click (left button Down/Up) and keyboard event ('A'
 Down/Up)<br />
 to the Renderer via <code>ForwardMouseEvent()</code> /

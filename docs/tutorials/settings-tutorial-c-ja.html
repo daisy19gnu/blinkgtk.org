@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>BlinkGTK Settings API チュートリアル（C言語） —
-BlinkGTK</title>
+  <title>BlinkGTK Settings API チュートリアル（C言語） — BlinkGTK (Linux
+版)</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -92,7 +92,7 @@ BlinkGTK</title>
 <meta name="description" content="BlinkGTK Settings APIを使用すると、ブラウザの動作を細かくカスタマイズできます。">
 <link rel="canonical" href="https://blinkgtk.org/docs/tutorials/settings-tutorial-c-ja.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK Settings API チュートリアル（C言語） — BlinkGTK">
+<meta property="og:title" content="BlinkGTK Settings API チュートリアル（C言語） — BlinkGTK (Linux 版)">
 <meta property="og:description" content="BlinkGTK Settings APIを使用すると、ブラウザの動作を細かくカスタマイズできます。">
 <meta property="og:url" content="https://blinkgtk.org/docs/tutorials/settings-tutorial-c-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -108,7 +108,7 @@ BlinkGTK</title>
   <a href="../index.html">Documentation</a> ·
   <a href="../../index.html">BlinkGTK</a> ·
   <span class="langsw"><strong>日本語</strong> / <a href="settings-tutorial-c-en.html" hreflang="en" lang="en">English</a></span>
-</div><div class="card doc">
+</div><div class="card doc"><p class="platbar" data-platform="linux">この頁は <strong>Linux 版</strong> (BlinkGTK) の説明です。Windows をお使いの方は <a href="../windows-getting-started-ja.html">BlinkGTK for Windows の文書</a>へ。macOS 版の文書は準備中です。</p>
 <h1 id="blinkgtk-settings-api-チュートリアルc言語">BlinkGTK Settings API
 チュートリアル（C言語）</h1>
 <p><strong>対象読者</strong>:
@@ -196,8 +196,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <h3 id="コンパイル方法">コンパイル方法</h3>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-o</span> example example.c <span class="dt">\</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">`</span><span class="ex">pkg-config</span> <span class="at">--cflags</span> <span class="at">--libs</span> gtk4<span class="kw">`</span> <span class="dt">\</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-lblinkgtk</span></span></code></pre></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">$(</span><span class="ex">pkg-config</span> <span class="at">--cflags</span> <span class="at">--libs</span> blinkgtk-0.1<span class="va">)</span></span></code></pre></div>
 <hr />
 <h2 id="javascript制御">JavaScript制御</h2>
 <h3 id="javascript無効化">JavaScript無効化</h3>

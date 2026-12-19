@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>Embedding BlinkGTK (linking and runtime requirements) —
-BlinkGTK</title>
+BlinkGTK (Linux)</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -92,7 +92,7 @@ BlinkGTK</title>
 <meta name="description" content="For: developers building their own application with BlinkGTK (C, Python, Rust, and so on) Last updated: 2026-07-29">
 <link rel="canonical" href="https://blinkgtk.org/docs/consumer-integration-guide-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Embedding BlinkGTK (linking and runtime requirements) — BlinkGTK">
+<meta property="og:title" content="Embedding BlinkGTK (linking and runtime requirements) — BlinkGTK (Linux)">
 <meta property="og:description" content="For: developers building their own application with BlinkGTK (C, Python, Rust, and so on) Last updated: 2026-07-29">
 <meta property="og:url" content="https://blinkgtk.org/docs/consumer-integration-guide-en.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -108,7 +108,7 @@ BlinkGTK</title>
   <a href="index.html">Documentation</a> ·
   <a href="../index.html">BlinkGTK</a> ·
   <span class="langsw"><a href="consumer-integration-guide-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
-</div><div class="card doc">
+</div><div class="card doc"><p class="platbar" data-platform="linux">This page is for <strong>Linux</strong> (BlinkGTK). On Windows, see the <a href="windows-getting-started-en.html">BlinkGTK for Windows documentation</a>. macOS documentation is in preparation.</p>
 <h1 id="embedding-blinkgtk-linking-and-runtime-requirements">Embedding
 BlinkGTK (linking and runtime requirements)</h1>
 <p><strong>For</strong>: developers building their own application with
@@ -175,7 +175,7 @@ loaded at process start. That component is the<br />
 up and <strong>page loads never<br />
 finish</strong>.</p>
 <h3 id="22-why-pkg-config-is-needed">2.2 Why pkg-config is needed</h3>
-<p>Writing just <code>-lblinkgtk</code> means the shim is loaded
+<p>Writing just <code>-lblinkgtk-0.1</code> means the shim is loaded
 <strong>indirectly</strong>, through <code>libblinkgtk.so</code>.<br />
 Indirect is too late for the interception to take hold.</p>
 <p>The shim has to be a <strong>direct dependency of the
@@ -290,12 +290,21 @@ the build metadata references pkg-config.</p>
 linking (when hardcoding in a Makefile, etc.)</h3>
 <p>If you hardcode the link line instead of using pkg-config,
 <strong>add the shim explicitly</strong> after<br />
-<code>-lblinkgtk</code>.</p>
-<pre class="make"><code>BLINKGTK_LIBS = -L$(BLINKGTK_LIBDIR) \
-                -lblinkgtk \
+<code>-lblinkgtk-0.1</code>.</p>
+<pre class="make"><code># BLINKGTK_LIBDIR: the directory containing libblinkgtk-0.1.so
+#   /usr/lib64/blinkgtk-0.1 for RPM and DEB, the unpacked lib for the tarball
+BLINKGTK_LIBS = -L$(BLINKGTK_LIBDIR) -L$(BLINKGTK_LIBDIR)/chromium \
+                -Wl,-rpath,$(BLINKGTK_LIBDIR) -Wl,-rpath,$(BLINKGTK_LIBDIR)/chromium \
+                -lblinkgtk-0.1 \
                 -lbase_allocator_partition_allocator_src_partition_alloc_allocator_shim</code></pre>
-<p>The shim library is bundled in the BlinkGTK library directory (e.g.
-the SDK's <code>lib/chromium/</code>).</p>
+<p>The shim and the Chromium libraries that
+<code>libblinkgtk-0.1.so</code> uses are under <code>chromium/</code>.
+The linker<br />
+does not search there with <code>-L</code> alone, so also pass
+<code>-Wl,-rpath</code> (without it, Chromium functions end up<br />
+as undefined references; checked with the 1.2.8 packages). The library
+name is <code>-lblinkgtk-0.1</code>;<br />
+<code>-lblinkgtk</code> works only with the RPM development package.</p>
 <h3 id="33-verification-check-the-needed-difference">3.3 Verification:
 check the NEEDED difference</h3>
 <p>After linking, verify that the executable lists the shim as a direct
@@ -670,11 +679,22 @@ FATAL:base/i18n/icu_util.cc: Check failed: result.</code></pre>
 <code>/usr/lib64/blinkgtk-0.1/chromium/</code>.</p>
 <p>The bundled <code>blinkgtk_browser</code> does exactly this; see
 <code>examples/blinkgtk_browser.c</code>.</p>
-<h3 id="72-sandbox-and-single-process">7.2 Sandbox and single
-process</h3>
-<p>During development, passing <code>--no-sandbox</code> in
-<code>argv</code> makes things easier. BlinkGTK runs in a<br />
-single-process configuration.</p>
+<h3 id="72-sandbox-and-processes">7.2 Sandbox and processes</h3>
+<p>Like Chromium, BlinkGTK runs in several processes (browser, renderer,
+GPU and others).</p>
+<p>The sandbox is on by default. Where user namespaces are not
+available<br />
+(<code>/proc/sys/user/max_user_namespaces</code> is <code>0</code> or
+cannot be read), BlinkGTK turns it off<br />
+automatically. Call <code>blink_gtk_is_sandboxed()</code> to find out
+whether it is on.</p>
+<p>Passing <code>--no-sandbox</code> in <code>argv</code> or setting
+<code>BLINKGTK_NO_SANDBOX=1</code> turns the sandbox off<br />
+unconditionally. That removes the protection you have if a page is
+compromised, so do not turn it<br />
+off in an application that shows untrusted pages. Start without it
+during development as well (our<br />
+1.2.8 tests all run without it).</p>
 <h3 id="73-thread-affinity">7.3 Thread affinity</h3>
 <p>The BlinkGTK / GTK APIs, including
 <code>blink_gtk_init(&amp;argc, &amp;argv)</code>, should as a rule be

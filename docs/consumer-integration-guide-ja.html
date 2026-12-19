@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>BlinkGTK 組み込みガイド (リンクと実行時の要件) —
-BlinkGTK</title>
+  <title>BlinkGTK 組み込みガイド (リンクと実行時の要件) — BlinkGTK
+(Linux 版)</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -92,7 +92,7 @@ BlinkGTK</title>
 <meta name="description" content="対象: BlinkGTK を使って自分のアプリを作る方 (C / Python / Rust など) 最終更新: 2026-07-29">
 <link rel="canonical" href="https://blinkgtk.org/docs/consumer-integration-guide-ja.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK 組み込みガイド (リンクと実行時の要件) — BlinkGTK">
+<meta property="og:title" content="BlinkGTK 組み込みガイド (リンクと実行時の要件) — BlinkGTK (Linux 版)">
 <meta property="og:description" content="対象: BlinkGTK を使って自分のアプリを作る方 (C / Python / Rust など) 最終更新: 2026-07-29">
 <meta property="og:url" content="https://blinkgtk.org/docs/consumer-integration-guide-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -108,7 +108,7 @@ BlinkGTK</title>
   <a href="index.html">Documentation</a> ·
   <a href="../index.html">BlinkGTK</a> ·
   <span class="langsw"><strong>日本語</strong> / <a href="consumer-integration-guide-en.html" hreflang="en" lang="en">English</a></span>
-</div><div class="card doc">
+</div><div class="card doc"><p class="platbar" data-platform="linux">この頁は <strong>Linux 版</strong> (BlinkGTK) の説明です。Windows をお使いの方は <a href="windows-getting-started-ja.html">BlinkGTK for Windows の文書</a>へ。macOS 版の文書は準備中です。</p>
 <h1 id="blinkgtk-組み込みガイド-リンクと実行時の要件">BlinkGTK
 組み込みガイド (リンクと実行時の要件)</h1>
 <p><strong>対象</strong>: BlinkGTK を使って自分のアプリを作る方 (C /
@@ -175,7 +175,7 @@ LDLIBS  += $(shell pkg-config --libs blinkgtk-0.1)</code></pre>
 <strong>ページの読み込みが最後まで進みません</strong>。</p>
 <h3 id="22-なぜ-pkg-config-が要るのか">2.2 なぜ pkg-config
 が要るのか</h3>
-<p><code>-lblinkgtk</code> だけを書くと、shim は
+<p><code>-lblinkgtk-0.1</code> だけを書くと、shim は
 <code>libblinkgtk.so</code>
 経由で<strong>間接的に</strong>読み込まれます。<br />
 間接だとタイミングが遅すぎて、横取りが間に合いません。</p>
@@ -288,15 +288,24 @@ pkg-config を参照していれば同様に shim が含まれます。</p>
 <h3 id="32-手動リンクmakefile-等でハードコードする場合">3.2
 手動リンク（Makefile 等でハードコードする場合）</h3>
 <p>pkg-config
-を使わずリンク行をハードコードする場合は、<code>-lblinkgtk</code> の後に
-shim を<strong>明示的に<br />
+を使わずリンク行をハードコードする場合は、<code>-lblinkgtk-0.1</code>
+の後に shim を<strong>明示的に<br />
 追加</strong>してください。</p>
-<pre class="make"><code>BLINKGTK_LIBS = -L$(BLINKGTK_LIBDIR) \
-                -lblinkgtk \
+<pre class="make"><code># BLINKGTK_LIBDIR: libblinkgtk-0.1.so のある場所
+#   RPM・DEB は /usr/lib64/blinkgtk-0.1、tarball は展開先の lib
+BLINKGTK_LIBS = -L$(BLINKGTK_LIBDIR) -L$(BLINKGTK_LIBDIR)/chromium \
+                -Wl,-rpath,$(BLINKGTK_LIBDIR) -Wl,-rpath,$(BLINKGTK_LIBDIR)/chromium \
+                -lblinkgtk-0.1 \
                 -lbase_allocator_partition_allocator_src_partition_alloc_allocator_shim</code></pre>
-<p>shim ライブラリは BlinkGTK のライブラリディレクトリ（SDK の
-<code>lib/chromium/</code> 等）に同梱<br />
-されています。</p>
+<p>shim と、<code>libblinkgtk-0.1.so</code> が使う Chromium
+のライブラリは <code>chromium/</code> の下にあります。<br />
+<code>-L</code>
+だけではリンカがそこを探さないので、<code>-Wl,-rpath</code> も付けます
+(付けないと Chromium の関数が<br />
+undefined reference になります。1.2.8
+の配布物で確かめました)。ライブラリの名前は<br />
+<code>-lblinkgtk-0.1</code> です。<code>-lblinkgtk</code> は RPM
+の開発用パッケージでしか通りません。</p>
 <h3 id="33-検証-needed-差分の確認">3.3 検証: NEEDED 差分の確認</h3>
 <p>リンク後、実行ファイルが shim を直接 NEEDED
 しているかを確認します。これは描画不具合の<br />
@@ -643,11 +652,21 @@ FATAL:base/i18n/icu_util.cc: Check failed: result.</code></pre>
 <p>同梱の <code>blinkgtk_browser</code>
 もこの方法を使っています。実際のコードは<br />
 <code>examples/blinkgtk_browser.c</code> を見てください。</p>
-<h3 id="72-サンドボックス単一プロセス">7.2
-サンドボックス・単一プロセス</h3>
-<p>開発時はサンドボックスを無効化する <code>--no-sandbox</code> を
-<code>argv</code> に渡すと取り回しが容易です。<br />
-BlinkGTK は単一プロセス構成で動作します。</p>
+<h3 id="72-サンドボックスとプロセス">7.2 サンドボックスとプロセス</h3>
+<p>BlinkGTK は Chromium と同じく、複数のプロセス
+(ブラウザ・レンダラ・GPU など) で動きます。</p>
+<p>サンドボックスは既定で有効です。user namespace が使えない環境<br />
+(<code>/proc/sys/user/max_user_namespaces</code> が <code>0</code>
+か読めない) では、BlinkGTK が自動で無効にします。<br />
+有効になったかは <code>blink_gtk_is_sandboxed()</code>
+で確かめられます。</p>
+<p><code>--no-sandbox</code> を <code>argv</code> に渡すか
+<code>BLINKGTK_NO_SANDBOX=1</code>
+を指定すると、サンドボックスを無条件で<br />
+無効にできます。ページが乗っ取られたときの保護がなくなるので、信頼できないページを表示する<br />
+アプリでは無効にしないでください。開発でも、まず付けずに起動してください
+(1.2.8 の手元の試験は<br />
+すべて付けずに動いています)。</p>
 <h3 id="73-スレッド-affinity">7.3 スレッド affinity</h3>
 <p><code>blink_gtk_init(&amp;argc, &amp;argv)</code> を含む BlinkGTK /
 GTK の API は、原則として<strong>メインスレッド（GTK メイン<br />

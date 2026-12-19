@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <title>BlinkGTK API リファレンスマニュアル — 第 1 章
-概観とライフサイクル — BlinkGTK</title>
+概観とライフサイクル — BlinkGTK (Linux 版)</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -92,7 +92,7 @@
 <meta name="description" content="API の意味と動作は、公開ヘッダ blink_gtk/blink_gtk.h の記述が定めるものに従う。この章と食い違う場合はヘッダの記述を優先する。">
 <link rel="canonical" href="https://blinkgtk.org/docs/api-reference/01-overview-lifecycle-ja.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK API リファレンスマニュアル — 第 1 章 概観とライフサイクル — BlinkGTK">
+<meta property="og:title" content="BlinkGTK API リファレンスマニュアル — 第 1 章 概観とライフサイクル — BlinkGTK (Linux 版)">
 <meta property="og:description" content="API の意味と動作は、公開ヘッダ blink_gtk/blink_gtk.h の記述が定めるものに従う。この章と食い違う場合はヘッダの記述を優先する。">
 <meta property="og:url" content="https://blinkgtk.org/docs/api-reference/01-overview-lifecycle-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -108,7 +108,7 @@
   <a href="../index.html">Documentation</a> ·
   <a href="../../index.html">BlinkGTK</a> ·
   <span class="langsw"><strong>日本語</strong> / <a href="01-overview-lifecycle-en.html" hreflang="en" lang="en">English</a></span>
-</div><div class="card doc">
+</div><div class="card doc"><p class="platbar" data-platform="linux">この頁は <strong>Linux 版</strong> (BlinkGTK) の説明です。Windows をお使いの方は <a href="../windows-getting-started-ja.html">BlinkGTK for Windows の文書</a>へ。macOS 版の文書は準備中です。</p>
 <h1
 id="blinkgtk-api-リファレンスマニュアル--第-1-章-概観とライフサイクル">BlinkGTK
 API リファレンスマニュアル — 第 1 章 概観とライフサイクル</h1>
@@ -480,7 +480,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href=
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a><span class="co"># 実行はランタイム(.so + chromium リソース)と同じディレクトリに置くのが確実</span></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> minimal-embedder <span class="st">&quot;</span><span class="va">$BLINKGTK_PKG</span><span class="st">/lib/chromium/&quot;</span></span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$BLINKGTK_PKG</span><span class="st">/lib/chromium/minimal-embedder&quot;</span> <span class="at">--no-sandbox</span> <span class="at">--no-zygote</span></span></code></pre></div>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="st">&quot;</span><span class="va">$BLINKGTK_PKG</span><span class="st">/lib/chromium/minimal-embedder&quot;</span></span></code></pre></div>
 <p><code>-Wl,-rpath,'$ORIGIN'</code> と「lib/chromium
 に置いて起動」の理由は次節。</p>
 <h2 id="15-実運用の落とし穴">1.5 実運用の落とし穴</h2>
@@ -529,11 +529,12 @@ RUNPATH / ライブラリ解決 — V8 snapshot mismatch で即座に異常終�
 制限、<br />
 一部の開発環境)では、<code>blink_gtk_init()</code> に渡す argv に
 <code>--no-sandbox --no-zygote</code><br />
-を含めないと子プロセスが起動できない。筆者の EPUB
-リーダーの起動スクリプトは常にこの<br />
-2 フラグ付きで起動している。環境変数での同等指定は第 9 章
-<code>BLINKGTK_NO_SANDBOX</code><br />
-を参照。セキュリティ上の含意(サンドボックス無効化)は理解の上で使うこと。</p>
+を含めないと子プロセスが起動できない。まずは付けずに起動し、子プロセスが起動しないときだけ<br />
+付ける。user namespace が使えない環境では、BlinkGTK
+が自動でサンドボックスを無効にする<br />
+(第 9 章 <code>BLINKGTK_NO_SANDBOX</code>
+の自動判定)。付けるとページが乗っ取られたときの保護がなくなるので、<br />
+信頼できないページを表示するアプリでは使わないこと。</p>
 <h3 id="d-gpu-モードは-software-推奨プロセス全体で-1-つ">(d) GPU
 モードは software 推奨・プロセス全体で 1 つ</h3>
 <p>EGL(ハードウェア GPU)経路は実験的であり、筆者の EPUB

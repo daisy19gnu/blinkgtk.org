@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>BlinkGTK Settings API Tutorial (C Language) — BlinkGTK</title>
+  <title>BlinkGTK Settings API Tutorial (C Language) — BlinkGTK
+(Linux)</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -91,7 +92,7 @@
 <meta name="description" content="Target Audience: C Programmers, GTK4 Beginners to Intermediate Last Updated: 2026-01-01 Language: English |">
 <link rel="canonical" href="https://blinkgtk.org/docs/tutorials/settings-tutorial-c-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK Settings API Tutorial (C Language) — BlinkGTK">
+<meta property="og:title" content="BlinkGTK Settings API Tutorial (C Language) — BlinkGTK (Linux)">
 <meta property="og:description" content="Target Audience: C Programmers, GTK4 Beginners to Intermediate Last Updated: 2026-01-01 Language: English |">
 <meta property="og:url" content="https://blinkgtk.org/docs/tutorials/settings-tutorial-c-en.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -107,7 +108,7 @@
   <a href="../index.html">Documentation</a> ·
   <a href="../../index.html">BlinkGTK</a> ·
   <span class="langsw"><a href="settings-tutorial-c-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
-</div><div class="card doc">
+</div><div class="card doc"><p class="platbar" data-platform="linux">This page is for <strong>Linux</strong> (BlinkGTK). On Windows, see the <a href="../windows-getting-started-en.html">BlinkGTK for Windows documentation</a>. macOS documentation is in preparation.</p>
 <h1 id="blinkgtk-settings-api-tutorial-c-language">BlinkGTK Settings API
 Tutorial (C Language)</h1>
 <p><strong>Target Audience</strong>: C Programmers, GTK4 Beginners to
@@ -196,8 +197,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <h3 id="compilation">Compilation</h3>
 <div class="sourceCode" id="cb3"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gcc</span> <span class="at">-o</span> example example.c <span class="dt">\</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">`</span><span class="ex">pkg-config</span> <span class="at">--cflags</span> <span class="at">--libs</span> gtk4<span class="kw">`</span> <span class="dt">\</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-lblinkgtk</span></span></code></pre></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="va">$(</span><span class="ex">pkg-config</span> <span class="at">--cflags</span> <span class="at">--libs</span> blinkgtk-0.1<span class="va">)</span></span></code></pre></div>
 <hr />
 <h2 id="javascript-control">JavaScript Control</h2>
 <h3 id="disabling-javascript">Disabling JavaScript</h3>
