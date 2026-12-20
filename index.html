@@ -288,6 +288,12 @@
 <pre class="code"><code>#include &lt;blink_gtk/blink_gtk.h&gt;
 #include &lt;gtk/gtk.h&gt;
 
+static gboolean on_close(GtkWindow *win, gpointer data)
+{
+    blink_gtk_quit_main_loop();   /* ウィンドウを閉じたら終わる / quit when the window closes */
+    return FALSE;
+}
+
 int main(int argc, char **argv)
 {
     blink_gtk_init(&amp;argc, &amp;argv);
@@ -296,10 +302,13 @@ int main(int argc, char **argv)
     GtkWidget *win  = gtk_window_new();
     GtkWidget *view = blink_web_view_new();
     gtk_window_set_child(GTK_WINDOW(win), view);
+    g_signal_connect(win, "close-request", G_CALLBACK(on_close), NULL);
     blink_web_view_load_uri(BLINK_WEB_VIEW(view), "https://example.com/");
     gtk_window_present(GTK_WINDOW(win));
 
-    return blink_gtk_run_main_loop();
+    int rc = blink_gtk_run_main_loop();
+    blink_gtk_shutdown();
+    return rc;
 }</code></pre>
         <p class="muted">ビルドは <code>pkg-config --cflags --libs blinkgtk-0.1</code> を通すだけ。リソース配置を含む完全な手順は
           <a href="docs/building-with-blinkgtk-ja.html">アプリのビルド</a>へ。
