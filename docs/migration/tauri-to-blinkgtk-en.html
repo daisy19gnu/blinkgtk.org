@@ -484,6 +484,137 @@ href="../api-reference/app-integration-api-en.html#using-typescript">"Using
 TypeScript" in the application integration API</a>.<br />
 We have not checked automatic reloading (HMR) from a development
 server.</p>
+<h2 id="slow-work-reporting-failure-and-which-page-to-trust">Slow work,
+reporting failure, and which page to trust</h2>
+<p>A real application needs three more things besides replacing
+<code>invoke</code>. They are shown as replacements for<br />
+<code>reply()</code> and <code>on_invoke()</code> in the example
+above.</p>
+<ul>
+<li><strong>Slow work</strong> (conversion, analysis and so on) goes to
+another thread with <code>g_task_run_in_thread()</code>. Do not<br />
+call GTK or BlinkGTK functions from that thread. Progress is handed back
+to the main thread with<br />
+<code>g_idle_add()</code> and sent from there</li>
+<li><strong>Failure</strong> goes back on the same
+<code>invoke-reply</code> channel with <code>ok: false</code>; the
+page's Promise is rejected.<br />
+The message travels inside a JSON string, so it arrives even if it
+contains a newline</li>
+<li><strong>Check which page is talking.</strong> Any script on the page
+can call <code>postMessage</code>, so use<br />
+<code>blink_web_view_get_uri()</code> to check that the view is showing
+your application page, and drop the request<br />
+otherwise</li>
+</ul>
+<div class="sourceCode" id="cb7"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> send_json<span class="op">(</span>BlinkWebView <span class="op">*</span>view<span class="op">,</span> <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>channel<span class="op">,</span> JsonBuilder <span class="op">*</span>b<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    JsonNode <span class="op">*</span>root <span class="op">=</span> json_builder_get_root<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>text <span class="op">=</span> json_to_string<span class="op">(</span>root<span class="op">,</span> FALSE<span class="op">);</span>       <span class="co">/* one line, no newlines */</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    blink_web_view_send_message_to_page<span class="op">(</span>view<span class="op">,</span> channel<span class="op">,</span> text<span class="op">);</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>text<span class="op">);</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    json_node_unref<span class="op">(</span>root<span class="op">);</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> reply<span class="op">(</span>BlinkWebView <span class="op">*</span>view<span class="op">,</span> gint64 id<span class="op">,</span> <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>value<span class="op">,</span> <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>error<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>    JsonBuilder <span class="op">*</span>b <span class="op">=</span> json_builder_new<span class="op">();</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>    json_builder_begin_object<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    json_builder_set_member_name<span class="op">(</span>b<span class="op">,</span> <span class="st">&quot;id&quot;</span><span class="op">);</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    json_builder_add_int_value<span class="op">(</span>b<span class="op">,</span> id<span class="op">);</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>    json_builder_set_member_name<span class="op">(</span>b<span class="op">,</span> <span class="st">&quot;ok&quot;</span><span class="op">);</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>    json_builder_add_boolean_value<span class="op">(</span>b<span class="op">,</span> error <span class="op">==</span> NULL<span class="op">);</span></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>    json_builder_set_member_name<span class="op">(</span>b<span class="op">,</span> error <span class="op">?</span> <span class="st">&quot;error&quot;</span> <span class="op">:</span> <span class="st">&quot;value&quot;</span><span class="op">);</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>    json_builder_add_string_value<span class="op">(</span>b<span class="op">,</span> error <span class="op">?</span> error <span class="op">:</span> value<span class="op">);</span>   <span class="co">/* JSON turns a newline into \n */</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    json_builder_end_object<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    send_json<span class="op">(</span>view<span class="op">,</span> <span class="st">&quot;invoke-reply&quot;</span><span class="op">,</span> b<span class="op">);</span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    g_object_unref<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> BlinkWebView <span class="op">*</span>view<span class="op">;</span> gint64 id<span class="op">;</span> <span class="dt">int</span> done<span class="op">,</span> total<span class="op">;</span> <span class="op">}</span> Progress<span class="op">;</span></span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> gboolean send_progress<span class="op">(</span>gpointer data<span class="op">)</span> <span class="op">{</span>      <span class="co">/* runs on the main thread */</span></span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>    Progress <span class="op">*</span>p <span class="op">=</span> data<span class="op">;</span></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>    JsonBuilder <span class="op">*</span>b <span class="op">=</span> json_builder_new<span class="op">();</span></span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>    json_builder_begin_object<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>    json_builder_set_member_name<span class="op">(</span>b<span class="op">,</span> <span class="st">&quot;id&quot;</span><span class="op">);</span>    json_builder_add_int_value<span class="op">(</span>b<span class="op">,</span> p<span class="op">-&gt;</span>id<span class="op">);</span></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    json_builder_set_member_name<span class="op">(</span>b<span class="op">,</span> <span class="st">&quot;done&quot;</span><span class="op">);</span>  json_builder_add_int_value<span class="op">(</span>b<span class="op">,</span> p<span class="op">-&gt;</span>done<span class="op">);</span></span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    json_builder_set_member_name<span class="op">(</span>b<span class="op">,</span> <span class="st">&quot;total&quot;</span><span class="op">);</span> json_builder_add_int_value<span class="op">(</span>b<span class="op">,</span> p<span class="op">-&gt;</span>total<span class="op">);</span></span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>    json_builder_end_object<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>    send_json<span class="op">(</span>p<span class="op">-&gt;</span>view<span class="op">,</span> <span class="st">&quot;invoke-progress&quot;</span><span class="op">,</span> b<span class="op">);</span></span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>    g_object_unref<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>    g_object_unref<span class="op">(</span>p<span class="op">-&gt;</span>view<span class="op">);</span></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>p<span class="op">);</span></span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> G_SOURCE_REMOVE<span class="op">;</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> gint64 id<span class="op">;</span> <span class="dt">int</span> steps<span class="op">;</span> <span class="op">}</span> SlowJob<span class="op">;</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> slow_worker<span class="op">(</span>GTask <span class="op">*</span>task<span class="op">,</span> gpointer source<span class="op">,</span> gpointer data<span class="op">,</span> GCancellable <span class="op">*</span>c<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    SlowJob <span class="op">*</span>job <span class="op">=</span> data<span class="op">;</span>                             <span class="co">/* worker thread: do not call GTK or BlinkGTK */</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;=</span> job<span class="op">-&gt;</span>steps<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>        g_usleep<span class="op">(</span><span class="dv">200</span> <span class="op">*</span> <span class="dv">1000</span><span class="op">);</span>                        <span class="co">/* stands in for the slow work */</span></span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>        Progress <span class="op">*</span>p <span class="op">=</span> g_new0<span class="op">(</span>Progress<span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>        p<span class="op">-&gt;</span>view <span class="op">=</span> g_object_ref<span class="op">(</span>source<span class="op">);</span> p<span class="op">-&gt;</span>id <span class="op">=</span> job<span class="op">-&gt;</span>id<span class="op">;</span> p<span class="op">-&gt;</span>done <span class="op">=</span> i<span class="op">;</span> p<span class="op">-&gt;</span>total <span class="op">=</span> job<span class="op">-&gt;</span>steps<span class="op">;</span></span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>        g_idle_add<span class="op">(</span>send_progress<span class="op">,</span> p<span class="op">);</span>                <span class="co">/* hand progress back to the main thread */</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>    g_task_return_pointer<span class="op">(</span>task<span class="op">,</span> g_strdup_printf<span class="op">(</span><span class="st">&quot;processed </span><span class="sc">%d</span><span class="st"> items&quot;</span><span class="op">,</span> job<span class="op">-&gt;</span>steps<span class="op">),</span> g_free<span class="op">);</span></span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> slow_done<span class="op">(</span>GObject <span class="op">*</span>source<span class="op">,</span> GAsyncResult <span class="op">*</span>res<span class="op">,</span> gpointer data<span class="op">)</span> <span class="op">{</span>   <span class="co">/* main thread */</span></span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>    SlowJob <span class="op">*</span>job <span class="op">=</span> g_task_get_task_data<span class="op">(</span>G_TASK<span class="op">(</span>res<span class="op">));</span></span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>    GError <span class="op">*</span>error <span class="op">=</span> NULL<span class="op">;</span></span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>text <span class="op">=</span> g_task_propagate_pointer<span class="op">(</span>G_TASK<span class="op">(</span>res<span class="op">),</span> <span class="op">&amp;</span>error<span class="op">);</span></span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>    reply<span class="op">(</span>BLINK_WEB_VIEW<span class="op">(</span>source<span class="op">),</span> job<span class="op">-&gt;</span>id<span class="op">,</span> text<span class="op">,</span> error <span class="op">?</span> error<span class="op">-&gt;</span>message <span class="op">:</span> NULL<span class="op">);</span></span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>text<span class="op">);</span></span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>    g_clear_error<span class="op">(&amp;</span>error<span class="op">);</span></span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> on_invoke<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>name<span class="op">,</span> <span class="dt">const</span> guint8 <span class="op">*</span>data<span class="op">,</span> gsize length<span class="op">,</span> gpointer user_data<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>    BlinkWebView <span class="op">*</span>view <span class="op">=</span> BLINK_WEB_VIEW<span class="op">(</span>user_data<span class="op">);</span></span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* accept requests only from the application page (app://localhost/) */</span></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>page <span class="op">=</span> blink_web_view_get_uri<span class="op">(</span>view<span class="op">);</span></span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>page <span class="op">||</span> <span class="op">!</span>g_str_has_prefix<span class="op">(</span>page<span class="op">,</span> <span class="st">&quot;app://localhost/&quot;</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>        g_warning<span class="op">(</span><span class="st">&quot;ignored a request from </span><span class="sc">%s</span><span class="st">&quot;</span><span class="op">,</span> page <span class="op">?</span> page <span class="op">:</span> <span class="st">&quot;(none)&quot;</span><span class="op">);</span></span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>    gsize n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>    guchar <span class="op">*</span>json <span class="op">=</span> g_base64_decode<span class="op">((</span><span class="dt">const</span> gchar <span class="op">*)</span>data<span class="op">,</span> <span class="op">&amp;</span>n<span class="op">);</span></span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>    JsonNode <span class="op">*</span>node <span class="op">=</span> json_from_string<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>json<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>json<span class="op">);</span></span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>node <span class="op">||</span> <span class="op">!</span>JSON_NODE_HOLDS_OBJECT<span class="op">(</span>node<span class="op">))</span> <span class="op">{</span> <span class="cf">if</span> <span class="op">(</span>node<span class="op">)</span> json_node_unref<span class="op">(</span>node<span class="op">);</span> <span class="cf">return</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a>    JsonObject <span class="op">*</span>req <span class="op">=</span> json_node_get_object<span class="op">(</span>node<span class="op">);</span></span>
+<span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>    gint64 id <span class="op">=</span> json_object_get_int_member<span class="op">(</span>req<span class="op">,</span> <span class="st">&quot;id&quot;</span><span class="op">);</span></span>
+<span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>cmd <span class="op">=</span> json_object_get_string_member<span class="op">(</span>req<span class="op">,</span> <span class="st">&quot;cmd&quot;</span><span class="op">);</span></span>
+<span id="cb7-78"><a href="#cb7-78" aria-hidden="true" tabindex="-1"></a>    JsonObject <span class="op">*</span>args <span class="op">=</span> json_object_get_object_member<span class="op">(</span>req<span class="op">,</span> <span class="st">&quot;args&quot;</span><span class="op">);</span></span>
+<span id="cb7-79"><a href="#cb7-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-80"><a href="#cb7-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>g_strcmp0<span class="op">(</span>cmd<span class="op">,</span> <span class="st">&quot;slow&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-81"><a href="#cb7-81" aria-hidden="true" tabindex="-1"></a>        SlowJob <span class="op">*</span>job <span class="op">=</span> g_new0<span class="op">(</span>SlowJob<span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb7-82"><a href="#cb7-82" aria-hidden="true" tabindex="-1"></a>        job<span class="op">-&gt;</span>id <span class="op">=</span> id<span class="op">;</span></span>
+<span id="cb7-83"><a href="#cb7-83" aria-hidden="true" tabindex="-1"></a>        job<span class="op">-&gt;</span>steps <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span>json_object_get_int_member_with_default<span class="op">(</span>args<span class="op">,</span> <span class="st">&quot;steps&quot;</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb7-84"><a href="#cb7-84" aria-hidden="true" tabindex="-1"></a>        GTask <span class="op">*</span>task <span class="op">=</span> g_task_new<span class="op">(</span>view<span class="op">,</span> NULL<span class="op">,</span> slow_done<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb7-85"><a href="#cb7-85" aria-hidden="true" tabindex="-1"></a>        g_task_set_task_data<span class="op">(</span>task<span class="op">,</span> job<span class="op">,</span> g_free<span class="op">);</span></span>
+<span id="cb7-86"><a href="#cb7-86" aria-hidden="true" tabindex="-1"></a>        g_task_run_in_thread<span class="op">(</span>task<span class="op">,</span> slow_worker<span class="op">);</span></span>
+<span id="cb7-87"><a href="#cb7-87" aria-hidden="true" tabindex="-1"></a>        g_object_unref<span class="op">(</span>task<span class="op">);</span></span>
+<span id="cb7-88"><a href="#cb7-88" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>g_strcmp0<span class="op">(</span>cmd<span class="op">,</span> <span class="st">&quot;fail&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-89"><a href="#cb7-89" aria-hidden="true" tabindex="-1"></a>        reply<span class="op">(</span>view<span class="op">,</span> id<span class="op">,</span> NULL<span class="op">,</span> <span class="st">&quot;it failed</span><span class="sc">\n</span><span class="st">(second line)&quot;</span><span class="op">);</span></span>
+<span id="cb7-90"><a href="#cb7-90" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb7-91"><a href="#cb7-91" aria-hidden="true" tabindex="-1"></a>        reply<span class="op">(</span>view<span class="op">,</span> id<span class="op">,</span> NULL<span class="op">,</span> <span class="st">&quot;unknown command&quot;</span><span class="op">);</span></span>
+<span id="cb7-92"><a href="#cb7-92" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-93"><a href="#cb7-93" aria-hidden="true" tabindex="-1"></a>    json_node_unref<span class="op">(</span>node<span class="op">);</span></span>
+<span id="cb7-94"><a href="#cb7-94" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>On the page, receive progress with
+<code>addMessageHandler('invoke-progress', ...)</code>.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">window</span><span class="op">.</span><span class="at">blinkgtk</span><span class="op">?.</span><span class="fu">addMessageHandler</span>(<span class="st">&#39;invoke-progress&#39;</span><span class="op">,</span> (data) <span class="kw">=&gt;</span> {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> p <span class="op">=</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(data) <span class="im">as</span> { id<span class="op">:</span> <span class="dt">number</span><span class="op">;</span> done<span class="op">:</span> <span class="dt">number</span><span class="op">;</span> total<span class="op">:</span> <span class="dt">number</span> }<span class="op">;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`</span><span class="sc">${</span>p<span class="op">.</span><span class="at">done</span><span class="sc">}</span><span class="vs"> / </span><span class="sc">${</span>p<span class="op">.</span><span class="at">total</span><span class="sc">}</span><span class="vs">`</span>)<span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span></code></pre></div>
+<p>We built this into a complete program and checked with 1.2.8 that
+three progress steps (1/3, 2/3, 3/3) and the<br />
+result arrive, that a failure message containing a newline arrives as a
+rejection, and that a request sent<br />
+from a page of another scheme, loaded from the C side, is dropped.</p>
+<p>Large data such as audio or images should not travel inside JSON. Let
+the page load it through a custom<br />
+scheme (the same way as <code>on_app_files()</code> above).</p>
 <h2 id="features-without-an-equivalent-and-other-differences">Features
 without an equivalent, and other differences</h2>
 <ul>
