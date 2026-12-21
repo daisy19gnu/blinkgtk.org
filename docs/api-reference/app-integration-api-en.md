@@ -341,7 +341,7 @@ A `window.blinkgtk` object is made available to JavaScript running in the page.
 
 ### Using TypeScript
 
-Type definitions for `window.blinkgtk` are available as [`blinkgtk.d.ts`](https://blinkgtk.org/docs/api-reference/blinkgtk.d.ts) (written against the 1.2.8 implementation and checked with TypeScript 5.9 `--strict`). Download it into your project and list it under `files` or `include` in `tsconfig.json`. Add the file to your project and the compiler reports wrong arguments, and reminds you that `window.blinkgtk` does not exist outside BlinkGTK (in an ordinary browser).
+Type definitions for `window.blinkgtk` are available as [`blinkgtk.d.ts`](https://blinkgtk.org/docs/api-reference/blinkgtk.d.ts) (written against the 1.2.8 implementation and checked with TypeScript 5.9 `--strict`). Download it into your project and list it under `files` or `include` in `tsconfig.json`. To read it in a browser, open [`blinkgtk.d.ts.txt`](https://blinkgtk.org/docs/api-reference/blinkgtk.d.ts.txt) (the same content). Add the file to your project and the compiler reports wrong arguments, and reminds you that `window.blinkgtk` does not exist outside BlinkGTK (in an ordinary browser).
 
 ```ts
 const bridge = window.blinkgtk;   // type is BlinkGtkBridge | undefined
