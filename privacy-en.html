@@ -89,12 +89,18 @@ deleted automatically.</p>
 
 <h2>About the library</h2>
 
-<p><strong>The BlinkGTK library itself sends nothing anywhere.</strong> No usage
-statistics, no automatic crash reports, no update checks. Network traffic happens
-only when your application asks it to load content.</p>
+<p><strong>The BlinkGTK library collects no usage statistics and sends no automatic crash
+reports.</strong> Network traffic happens only when your application asks it to load content,
+and when the update check below is turned on.</p>
 
-<p>This is a design commitment. If you want to confirm it, read the source — there
-is no path that sends anything outward.</p>
+<p><strong>Update check (from 1.2.4; off by default)</strong>: it runs only when the application
+calls <code>blink_gtk_set_update_check(TRUE)</code> or the user sets the environment variable
+<code>BLINKGTK_UPDATE_CHECK=1</code>. Five seconds after start-up (at most once a day) it reads
+the list of releases of the distribution repository from the GitHub API
+(<code>api.github.com</code>) and reports a newer version in the log. The request asks only for
+that list, carries no cookies, and its <code>User-Agent</code> contains only the BlinkGTK version.
+As with any connection, GitHub sees the IP address it comes from. If the user sets
+<code>BLINKGTK_UPDATE_CHECK=0</code>, the check stays off even when the application turned it on.</p>
 
 <h2>Contact</h2>
 
