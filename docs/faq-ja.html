@@ -280,9 +280,14 @@ Wayland<br />
 id="どのディストリビューションで動きますか">どのディストリビューションで動きますか</h3>
 <p>RPM (Fedora 系) と DEB (Debian / Ubuntu 系)、それに tarball
 を配布しています。<br />
-tarball
-は展開したその場で動くので、どのディストリビューションでもお試し<br />
-いただけます。</p>
+tarball は展開したその場で動きますが、<strong>glibc 2.44 以上</strong>
+(Fedora 45 相当以降) が要ります。<br />
+お使いの版は <code>ldd --version</code> の 1
+行目で確かめられます。これより古い glibc では<br />
+<code>GLIBC_x.xx not found</code> と出て起動しません。</p>
+<p>Windows 向けには BlinkGTK for Windows を別に配布しています<br />
+(<a href="./windows-getting-started-ja.html">はじめかた
+(Windows)</a>)。macOS 版は準備中で、まだ配布していません。</p>
 <p><a href="./INSTALL.html">インストール</a> に手順があります。</p>
 <h3 id="gpu-は必要ですか">GPU は必要ですか</h3>
 <p>必須ではありません。CPU

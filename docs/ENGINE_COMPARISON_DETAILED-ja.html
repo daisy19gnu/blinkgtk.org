@@ -161,7 +161,8 @@ BlinkGTK
 <td><strong>対応 OS</strong></td>
 <td>Linux / Windows / macOS</td>
 <td>Linux ほか</td>
-<td>Linux (Wayland)</td>
+<td>Linux (Wayland)、Windows (BlinkGTK for Windows)。macOS
+版は準備中</td>
 </tr>
 </tbody>
 </table>
@@ -175,11 +176,13 @@ BlinkGTK
 </ul>
 <p>BlinkGTK は「Chromium の描画」と「GTK
 ネイティブの扱いやすさ」を同時に取りに<br />
-いった、という位置にあります。逆に言えば、<strong>Linux/Wayland
-に絞る</strong>ことでそれを<br />
-成立させています。複数 OS に配りたいなら CEF、WebKit
-の描画で構わないなら<br />
-WebKitGTK のほうが素直です。</p>
+いった、という位置にあります。Linux では <strong>Wayland
+専用</strong>です (X11 では動きません)。<br />
+Windows 向けには BlinkGTK for Windows を配布しています。macOS
+版は準備中で、まだ<br />
+配布していません。今すぐ macOS にも配る必要があるなら CEF、WebKit
+の描画で構わない<br />
+なら WebKitGTK のほうが素直です。</p>
 <h2 id="組み込み方の違い">組み込み方の違い</h2>
 <p>同じ「ウィンドウに Web を出す」でも、書き方の重さが違います。</p>
 <p><strong>BlinkGTK</strong> — GTK
@@ -374,7 +377,11 @@ DevTools</strong> がそのまま使えます。WebKitGTK は Web Inspector
 </thead>
 <tbody>
 <tr>
-<td>Windows / macOS にも配る</td>
+<td>Linux と Windows に配る</td>
+<td>BlinkGTK (Windows は BlinkGTK for Windows) / CEF</td>
+</tr>
+<tr>
+<td>今すぐ macOS にも配る</td>
 <td>CEF</td>
 </tr>
 <tr>

@@ -166,7 +166,8 @@ most</h2>
 <td><strong>Operating systems</strong></td>
 <td>Linux / Windows / macOS</td>
 <td>Linux and others</td>
-<td>Linux (Wayland)</td>
+<td>Linux (Wayland), Windows (BlinkGTK for Windows). macOS version in
+preparation</td>
 </tr>
 </tbody>
 </table>
@@ -180,11 +181,13 @@ or BlinkGTK</li>
 </ul>
 <p>BlinkGTK sits where it does by going after Chromium's rendering and
 GTK-native<br />
-handling at the same time. The price is <strong>narrowing to
-Linux/Wayland</strong>. If you<br />
-ship to several operating systems, CEF is the straighter path; if
-WebKit's<br />
-rendering is fine for you, so is WebKitGTK.</p>
+handling at the same time. On Linux it is <strong>Wayland only</strong>
+(it does not run on X11).<br />
+For Windows, BlinkGTK for Windows is distributed. A macOS version is in
+preparation<br />
+and not yet available. If you must ship to macOS right now, CEF is the
+straighter<br />
+path; if WebKit's rendering is fine for you, so is WebKitGTK.</p>
 <h2 id="what-embedding-looks-like">What embedding looks like</h2>
 <p>The same "put the web in a window" differs in weight.</p>
 <p><strong>BlinkGTK</strong> — a GTK widget, so you just put it in the
@@ -379,7 +382,11 @@ readers, for instance — this can be the deciding factor.</p>
 </thead>
 <tbody>
 <tr>
-<td>You ship to Windows / macOS as well</td>
+<td>You ship to Linux and Windows</td>
+<td>BlinkGTK (BlinkGTK for Windows on Windows) / CEF</td>
+</tr>
+<tr>
+<td>You must ship to macOS now as well</td>
 <td>CEF</td>
 </tr>
 <tr>

@@ -40,6 +40,7 @@ The Japanese pages are canonical; the English pages follow them.
 
 | Page | Contents |
 |---|---|
+| [`01-overview-lifecycle-en.md`](./01-overview-lifecycle-en.md) | Overview and lifecycle (initialisation, main loop, shutdown) |
 | [`howto-index-en.md`](./howto-index-en.md) | How do I…? — find the function by goal |
 | [`navigation-api-en.md`](./navigation-api-en.md) | Loading URLs / HTML, history, reload |
 | [`signals-api-en.md`](./signals-api-en.md) | GObject signals (load-changed / title-changed / permission-request, ...) |
@@ -62,7 +63,6 @@ Every page comes as a Japanese (`-ja.md`) / English (`-en.md`) pair.
 
 | Chapter | Status |
 |---|---|
-| Overview and lifecycle | Planned |
 | GObject Introspection / language bindings (PyGObject / GJS / Vala) | Planned |
 | Versioning and compatibility (SONAME / API version / stability) | Planned |
 

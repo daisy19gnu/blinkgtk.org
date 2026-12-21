@@ -284,8 +284,16 @@ Wayland.</p>
 supported?</h3>
 <p>We ship RPM (Fedora family), DEB (Debian / Ubuntu family) and a
 tarball. The<br />
-tarball runs from wherever you unpack it, so you can try it on any
-distribution.</p>
+tarball runs from wherever you unpack it, but it needs <strong>glibc
+2.44 or later</strong><br />
+(Fedora 45 or an equivalent release). The first line of
+<code>ldd --version</code> shows yours.<br />
+With an older glibc it does not start and reports
+<code>GLIBC_x.xx not found</code>.</p>
+<p>For Windows, BlinkGTK for Windows is distributed separately<br />
+(<a href="./windows-getting-started-en.html">Getting started on
+Windows</a>). A macOS version is in<br />
+preparation and not yet available.</p>
 <p><a href="./INSTALL.html">Install</a> has the steps.</p>
 <h3 id="do-i-need-a-gpu">Do I need a GPU?</h3>
 <p>No. There is a CPU-only rendering path, and it works by default.</p>

@@ -40,6 +40,7 @@ BlinkGTK を GTK4 アプリケーションに組み込むための API リファ
 
 | ページ | 内容 |
 |---|---|
+| [`01-overview-lifecycle-ja.md`](./01-overview-lifecycle-ja.md) | 概観とライフサイクル (初期化・メインループ・終了) |
 | [`howto-index-ja.md`](./howto-index-ja.md) | 逆引き — 目的から関数を探す |
 | [`navigation-api-ja.md`](./navigation-api-ja.md) | URL / HTML の読み込み、履歴、リロード |
 | [`signals-api-ja.md`](./signals-api-ja.md) | GObject シグナル (load-changed / title-changed / permission-request 等) |
@@ -62,7 +63,6 @@ BlinkGTK を GTK4 アプリケーションに組み込むための API リファ
 
 | 章 | 状態 |
 |---|---|
-| 概観とライフサイクル | 起草予定 |
 | GObject Introspection / 言語バインディング (PyGObject / GJS / Vala) | 起草予定 |
 | バージョニングと互換性 (SONAME / API 版数 / 安定性) | 起草予定 |
 
