@@ -160,7 +160,8 @@ alt="blinkgtk_browser が Google のトップページを表示している画�
 <p>次は、頁から C の関数を呼んだ見本です。1 枚目は起動直後、2 枚目は C
 が <code>2 + 3</code> を計算して、頁に <code>5</code> を返したあとです
 (2 枚目は、ボタンを押す操作のかわりに、頁の中から呼び出す
-<code>--auto</code> で撮りました)。</p>
+<code>--auto</code> で撮りました。マウスでボタンを押す操作は、2026-12-22
+に別に確かめています。下の「確かめたこと」を見てください)。</p>
 <p><img src="figs/native-call-before.png"
 alt="見本の起動直後。ボタンと「答え: (まだ)」が出ている" /><br />
 <img src="figs/native-call-after.png"
@@ -752,12 +753,16 @@ VS」を開きます。<code>examples\build-example.bat</code> を
 [NATIVE] C received name=add data=2,3 -&gt; reply=5
 [NATIVE] page showed name=shown data=5</code></pre>
 <p><strong>確かめたこと</strong> (2026-12-21、Windows 11 build
-26300、v1.2.8-build3。devel ZIP を展開したものだけで、VS Build Tools
-2026 でビルドし、対話セッションで実行): 上の 2 行が出ること (2
-回)、画面に <code>5</code> が出ること
-(上の画面)。<strong>確かめていないこと</strong>:
-マウスでボタンを押す操作 (<code>--auto</code>
-は、頁の中の呼び出しで、ボタンを押したことにしています)、日本語以外の文字や長い文字列を渡したときの動作、他のコンピュータ。</p>
+26300、v1.2.8-build3。devel ZIP の展開先 (ZIP
+の全ファイルが同名で在ることを、ファイル名で照合) に、見本の 2
+ファイルを足して、VS Build Tools 2026 でビルドし、対話セッションで実行):
+上の 2 行が出ること (2 回)、画面に <code>5</code> が出ること
+(上の画面)。2026-12-22 には、<code>--auto</code>
+を付けずに起動し、マウスの左ボタンのクリックを 1
+回送ったところ、頁の答えが <code>(まだ)</code> から <code>5</code>
+に変わりました (画面を保存。マウスの入力の合成は
+<code>mouse_event</code>)。<strong>確かめていないこと</strong>:
+日本語以外の文字や長い文字列を渡したときの動作、他のコンピュータ。</p>
 <h2 id="使える言語">使える言語</h2>
 <table>
 <thead>
@@ -776,19 +781,22 @@ VS」を開きます。<code>examples\build-example.bat</code> を
 </tr>
 <tr>
 <td>Python</td>
-<td><strong>確認済み (2026-11-01 の前の版。1.2.8-build3
-では再実行していません)</strong></td>
+<td><strong>確認済み
+(2026-12-22、1.2.8-build3。同梱の例そのもの)</strong></td>
 <td><code>blinkgtk_host.exe python hello_python.py</code>。Python 3.12
-(python.org 版)、ctypes 経由、サンドボックス有効 (2026-11-01)</td>
+(python.org 版)、ctypes
+経由、サンドボックス有効。頁が表示されることを確認 (<a
+href="windows-test-results-ja.html">検査の結果</a>)</td>
 </tr>
 <tr>
 <td>.NET Framework 4.x</td>
-<td><strong>確認済み (同上)</strong></td>
+<td><strong>確認済み (検査の探針を 2026-12-22 に 1.2.8-build3
+で実行。同梱の例そのものは 2026-11-01 の前の版)</strong></td>
 <td><code>blinkgtk_host.exe netfx HelloHost.exe</code> (2026-11-01)</td>
 </tr>
 <tr>
 <td>.NET 6 以降</td>
-<td><strong>確認済み (.NET 8 だけ。同上)</strong></td>
+<td><strong>確認済み (.NET 8 だけ。上と同じ)</strong></td>
 <td><code>blinkgtk_host.exe dotnet HelloHost.dll</code>
 (2026-11-01)</td>
 </tr>
@@ -1229,6 +1237,11 @@ ZIP・API・描画・表示・窓操作の確認結果を反映</td>
 C の関数を呼ぶ見本、使える言語の表、Windows
 で使えない機能の一覧、関連の頁を足した。呼び出しの検査の件数を 69
 件に直した</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>見本のマウスのクリックと、同梱の Python の例を 1.2.8-build3
+で確かめた。見本のビルド場所の書き方を実際に合わせた</td>
 </tr>
 </tbody>
 </table>

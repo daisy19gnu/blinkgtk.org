@@ -95,10 +95,10 @@ vendor=intel、architecture=gen-12lp</td>
 画素を読み戻す確認に合格しました。</p>
 <p>読み方:</p>
 <ul>
-<li>既定の経路でも WebGL・WebGL2 は動きました。この機械では、WebGL
-のレンダラーが Microsoft Basic Render Driver (ソフトウェアの描画)
-で、100 万点では 1 フレームに 250 ms
-以上かかりました。この機械で既定の経路がソフトウェアになる原因は、調べていません。</li>
+<li>既定の経路でも WebGL・WebGL2
+は動きました。このコンピュータでは、WebGL のレンダラーが Microsoft Basic
+Render Driver (ソフトウェアの描画) で、100 万点では 1 フレームに 250 ms
+以上かかりました。このコンピュータで既定の経路がソフトウェアになる原因は、調べていません。</li>
 <li><code>BLINKGTK_WIN_GPU_PATH=vulkan</code> を付けると、WebGL・WebGL2
 のレンダラーは Intel Iris Xe、WebGPU の adapter は Intel (gen-12lp)
 として報告され、100 万点で 1 フレーム 16〜23 ms でした。測ったのは 100
@@ -106,8 +106,8 @@ vendor=intel、architecture=gen-12lp</td>
 種類だけで、点数を変えたときの傾向や、軽い描画での差は測っていません。</li>
 <li>WebGPU は、vulkan の経路でだけ動きました。既定の経路で adapter
 を取得できない原因は、調べていません。</li>
-<li>WebGPU の 16.4 ms は、表示の更新間隔 (この機械の設定は 59 Hz)
-に近い値です。描画のたびに次の更新を待つ測り方なので、WebGPU
+<li>WebGPU の 16.4 ms は、表示の更新間隔 (このコンピュータの設定は 59
+Hz) に近い値です。描画のたびに次の更新を待つ測り方なので、WebGPU
 の速さの上限とは読まないでください
 (更新の実際の間隔は測っていません)。WebGL・WebGL2 の 18〜23 ms
 は更新間隔を超えているので、この注意の対象ではありません。</li>

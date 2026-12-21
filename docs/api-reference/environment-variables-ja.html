@@ -99,7 +99,7 @@ API。後方互換を維持し、変更時はリリースノートで告知し�
 <td><code>1</code> = 無条件で無効化。<code>0</code> =
 無条件で有効のまま。<strong>未設定 = 自動判定</strong> —
 <code>/proc/sys/user/max_user_namespaces</code> を読み、<code>0</code>
-か読めなければ<strong>無効化されます</strong>。有効になったかは
+なら<strong>無効化されます</strong>。読めないときは、ユーザー名前空間を実際に作れるかを試し、作れなければ無効化されます。無効にしたときはログに警告が出ます。有効になったかは
 <code>blink_gtk_is_sandboxed()</code> で問い合わせられます</td>
 </tr>
 <tr>

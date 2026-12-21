@@ -248,8 +248,16 @@ automatically.</p>
 Fedora <code>dnf provides '*/libasound.so.2'</code> / Debian
 <code>apt-file search libasound.so.2</code>)。</p>
 <h2 id="4-検証">4. 検証</h2>
+<p>リリースに付いている
+<code>SHA256SUMS</code>・<code>SHA256SUMS.asc</code>・<code>BlinkGTK-GPG-KEY.asc</code>
+を、ダウンロードしたファイルと同じ<br />
+ディレクトリに置いて実行します。</p>
 <div class="sourceCode" id="cb10"><pre
-class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> SHA256SUMS <span class="at">--ignore-missing</span></span></code></pre></div>
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--import</span> BlinkGTK-GPG-KEY.asc</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--fingerprint</span> D3A03E93E8454347D52D43722F48F4B7539596DA   <span class="co"># 主鍵 D3A0 3E93 E845 4347 D52D  4372 2F48 F4B7 5395 96DA</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">gpg</span> <span class="at">--verify</span> SHA256SUMS.asc SHA256SUMS                        <span class="co"># 「正しい署名」/ &quot;Good signature&quot;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> SHA256SUMS <span class="at">--ignore-missing</span>                      <span class="co"># 手元のファイルが「完了」/ OK</span></span></code></pre></div>
+<p>署名やハッシュが合わないときは、終了コードが 1 になります。</p>
 <h2 id="5-動作確認">5. 動作確認</h2>
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ldconfig</span> <span class="at">-p</span> <span class="kw">|</span> <span class="fu">grep</span> blinkgtk                  <span class="co"># ライブラリ登録確認 (ルート展開時)</span></span>

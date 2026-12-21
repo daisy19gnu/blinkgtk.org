@@ -19,7 +19,7 @@ API リファレンスマニュアルの第 9 章 (環境変数) にあたる文
 |---|---|---|---|
 | `BLINKGTK_GPU_MODE` | `software` / `egl` / `swiftshader` | `software` | 描画モードの選択。`software` が推奨・既定。`egl` は GPU 経路(実験的)、`swiftshader` は software 相当 |
 | `BLINKGTK_HEADLESS` | `1` | 未設定 | headless 動作(実ディスプレイなし・CI 向け)。`--headless` 付与を制御 |
-| `BLINKGTK_NO_SANDBOX` | `1` / `0` | 未設定 | `1` = 無条件で無効化。`0` = 無条件で有効のまま。**未設定 = 自動判定** — `/proc/sys/user/max_user_namespaces` を読み、`0` か読めなければ**無効化されます**。有効になったかは `blink_gtk_is_sandboxed()` で問い合わせられます |
+| `BLINKGTK_NO_SANDBOX` | `1` / `0` | 未設定 | `1` = 無条件で無効化。`0` = 無条件で有効のまま。**未設定 = 自動判定** — `/proc/sys/user/max_user_namespaces` を読み、`0` なら**無効化されます**。読めないときは、ユーザー名前空間を実際に作れるかを試し、作れなければ無効化されます。無効にしたときはログに警告が出ます。有効になったかは `blink_gtk_is_sandboxed()` で問い合わせられます |
 | `BLINKGTK_EXTRA_SCHEMES` | カンマ区切り scheme 名 | 未設定 | 独自の URL スキーム (例: `ebook`) を、`https` などと同じ扱いの標準スキームとして登録します。独自スキームの読み込み処理 (custom scheme loader) と組み合わせて使います |
 | `BLINKGTK_SCROLL_SPEED` | — | — | **廃止**。設定しても何も変わりません。スクロール量は固定の係数で決まります (2026-09-15 実測)。該当コードは残っていますが、どの出荷物にも入っていません |
 | `BLINKGTK_DMABUF_PATH` | パス | 未設定 | egl モードの dmabuf デバイスパス指定 |

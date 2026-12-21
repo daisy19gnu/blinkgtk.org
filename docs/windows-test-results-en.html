@@ -99,7 +99,49 @@ experimental <code>BLINKGTK_WIN_GPU_PATH=vulkan</code>. The conditions
 and the table of results are on <a
 href="windows-gpu-webgl-webgpu-en.html">WebGL, WebGL2 and WebGPU
 measurements</a>.</p>
-<h2 id="4-what-we-did-not-check">4. What we did not check</h2>
+<h2 id="4-using-python-and-net-host-launcher">4. Using Python and .NET
+(host launcher)</h2>
+<p>On 2026-12-22 I copied the <code>bin\</code> of the published
+1.2.8-build3 ZIP to a separate folder (<code>blinkgtk.dll</code> and
+<code>blinkgtk_host.exe</code> were compared with the ZIP by SHA-256)
+and ran the bundled check (<code>blinkgtk-win-host-gate.sh</code>) in
+all modes. Windows 11 build 26300, Python 3.12.10, .NET 8.0.33, .NET
+Framework 4.x.</p>
+<table>
+<thead>
+<tr>
+<th>Launch</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blinkgtk_host.exe python</code></td>
+<td>Pass (main program is <code>blinkgtk_host.exe</code>,
+<code>blink_gtk_is_sandboxed()</code> returns 1, the page is
+displayed)</td>
+</tr>
+<tr>
+<td><code>blinkgtk_host.exe netfx</code></td>
+<td>Pass (same)</td>
+</tr>
+<tr>
+<td><code>blinkgtk_host.exe dotnet</code></td>
+<td>Pass (same; a .NET 8 probe)</td>
+</tr>
+</tbody>
+</table>
+<p>The bundled Python example
+(<code>examples\host-examples\hello_python.py</code>) was also run with
+<code>blinkgtk_host.exe python</code> from the same <code>bin\</code>,
+and the page (a local HTML file) was displayed (checked on screen,
+2026-12-22).</p>
+<p><code>blink_gtk_is_sandboxed()</code> returning 1 only shows that the
+sandbox was not turned off. It is not proof of enforcement (it returns
+the same value when <code>python.exe</code> is launched directly). The
+check also confirms that the page is displayed and, for Python, that no
+<code>--no-sandbox</code> appears in the child process arguments.</p>
+<h2 id="5-what-we-did-not-check">5. What we did not check</h2>
 <ul>
 <li>Windows 10, GPUs other than Intel Iris Xe, arm64.</li>
 <li>The SmartScreen screen on a clean Windows (we did not check the
@@ -122,6 +164,11 @@ keyboard and AltGr, dragging from a page to the outside.</li>
 <td>2026-12-22</td>
 <td>Moved the paragraph on test results out of "Getting started" into
 this page. Corrected the number of API calls checked to 69 (42%)</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Reran the Python and .NET host launches on 1.2.8-build3 and added
+them as section 4. "What we did not check" is now section 5</td>
 </tr>
 </tbody>
 </table>

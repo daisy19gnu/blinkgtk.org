@@ -167,7 +167,9 @@ alt="blinkgtk_browser showing the Google home page" /></p>
 picture is right after start; the second is after C computed
 <code>2 + 3</code> and returned <code>5</code> to the page (the second
 picture was taken with <code>--auto</code>, which makes the call from
-inside the page instead of pressing the button).</p>
+inside the page instead of pressing the button; pressing the button with
+the mouse was checked separately on 2026-12-22, see "What we checked"
+below).</p>
 <p><img src="figs/native-call-before.png"
 alt="The sample right after start: a button and &quot;answer: (not yet)&quot;" /><br />
 <img src="figs/native-call-after.png"
@@ -774,13 +776,16 @@ exits.</p>
 [NATIVE] C received name=add data=2,3 -&gt; reply=5
 [NATIVE] page showed name=shown data=5</code></pre>
 <p><strong>What we checked</strong> (2026-12-21, Windows 11 build 26300,
-v1.2.8-build3; built from the unpacked devel ZIP alone with VS Build
-Tools 2026, and run in an interactive session): the two lines above
-appear (twice), and <code>5</code> appears on the screen (the screenshot
-above). <strong>What we did not check</strong>: pressing the button with
-the mouse (<code>--auto</code> makes a call inside the page, as if the
-button was pressed), behavior with non-ASCII text or long strings, other
-machines.</p>
+v1.2.8-build3; built with VS Build Tools 2026 in the unpacked devel ZIP
+folder, after adding the two sample files (every file name in the ZIP
+was found in the folder; contents were not compared), and run in an
+interactive session): the two lines above appear (twice), and
+<code>5</code> appears on the screen (the screenshot above). On
+2026-12-22 we started it without <code>--auto</code> and sent one left
+mouse click (synthesized with <code>mouse_event</code>); the answer on
+the page changed from <code>(まだ)</code> to <code>5</code> (screenshot
+saved). <strong>What we did not check</strong>: behavior with non-ASCII
+text or long strings, other machines.</p>
 <h2 id="languages">Languages</h2>
 <table>
 <thead>
@@ -800,19 +805,22 @@ machines.</p>
 </tr>
 <tr>
 <td>Python</td>
-<td><strong>Confirmed (2026-11-01, on an earlier version; not rerun on
-1.2.8-build3)</strong></td>
+<td><strong>Confirmed (2026-12-22, 1.2.8-build3, the bundled example
+itself)</strong></td>
 <td><code>blinkgtk_host.exe python hello_python.py</code>. Python 3.12
-(python.org), through ctypes, sandbox on (2026-11-01)</td>
+(python.org), through ctypes, sandbox on. The page is displayed (see the
+<a href="windows-test-results-en.html">test results</a>)</td>
 </tr>
 <tr>
 <td>.NET Framework 4.x</td>
-<td><strong>Confirmed (same)</strong></td>
+<td><strong>Confirmed (the check probe ran on 1.2.8-build3 on
+2026-12-22; the bundled example itself on an earlier version,
+2026-11-01)</strong></td>
 <td><code>blinkgtk_host.exe netfx HelloHost.exe</code> (2026-11-01)</td>
 </tr>
 <tr>
 <td>.NET 6 or later</td>
-<td><strong>Confirmed (.NET 8 only; same)</strong></td>
+<td><strong>Confirmed (.NET 8 only; same as above)</strong></td>
 <td><code>blinkgtk_host.exe dotnet HelloHost.dll</code>
 (2026-11-01)</td>
 </tr>
@@ -1274,6 +1282,12 @@ results and the upgrade notes moved to separate pages. Added the sample
 that calls a C function from a page, the table of languages, the list of
 features not available on Windows, and the related pages. Corrected the
 number of API calls checked to 69</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Checked the sample with a real mouse click and the bundled Python
+example on 1.2.8-build3. Reworded where the sample was built to match
+what was done</td>
 </tr>
 </tbody>
 </table>

@@ -98,7 +98,51 @@ WebGL・WebGL2・WebGPU の測定</h2>
 で、WebGL・WebGL2・WebGPU を測りました。条件と結果の表は、<a
 href="windows-gpu-webgl-webgpu-ja.html">WebGL・WebGL2・WebGPU の測定</a>
 にあります。</p>
-<h2 id="4-確かめていないこと">4. 確かめていないこと</h2>
+<h2 id="4-python-と-net-から使う-ホスト起動用の実行ファイル">4. Python
+と .NET から使う (ホスト起動用の実行ファイル)</h2>
+<p>2026-12-22 に、公開した 1.2.8-build3 の ZIP の <code>bin\</code>
+(<code>blinkgtk.dll</code> と <code>blinkgtk_host.exe</code> は、ZIP
+と同じ内容であることを SHA-256 で照合)
+を、別のフォルダへコピーして、同梱の検査
+(<code>blinkgtk-win-host-gate.sh</code>)
+を全モードで実行しました。Windows 11 build 26300、Python 3.12.10、.NET
+8.0.33、.NET Framework 4.x です。</p>
+<table>
+<thead>
+<tr>
+<th>起動</th>
+<th>結果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blinkgtk_host.exe python</code></td>
+<td>合格 (主プログラムが
+<code>blinkgtk_host.exe</code>、<code>blink_gtk_is_sandboxed()</code> が
+1、頁が表示された)</td>
+</tr>
+<tr>
+<td><code>blinkgtk_host.exe netfx</code></td>
+<td>合格 (同上)</td>
+</tr>
+<tr>
+<td><code>blinkgtk_host.exe dotnet</code></td>
+<td>合格 (同上。.NET 8 の探針)</td>
+</tr>
+</tbody>
+</table>
+<p>同梱の Python の例
+(<code>examples\host-examples\hello_python.py</code>) も、同じ
+<code>bin\</code> の <code>blinkgtk_host.exe python</code> で動かし、頁
+(ローカルの HTML) が表示されることを画面で確認しました
+(2026-12-22)。</p>
+<p><code>blink_gtk_is_sandboxed()</code> が 1
+を返すのは「サンドボックスを無効にしていない」設定の表示で、強制の証明ではありません
+(同じ値を <code>python.exe</code>
+の直接起動でも返します)。この検査は、それに加えて、頁が表示されることと、Python
+の子プロセスの引数に <code>--no-sandbox</code>
+が無いことを見ています。</p>
+<h2 id="5-確かめていないこと">5. 確かめていないこと</h2>
 <ul>
 <li>Windows 10、Intel Iris Xe 以外の GPU、arm64。</li>
 <li>クリーンな Windows での SmartScreen の画面
@@ -121,6 +165,11 @@ AltGr、頁から外へのドラッグ。</li>
 <td>2026-12-22</td>
 <td>「はじめかた」から、検査の結果の段落を、この頁に分けた。呼び出しの検査の件数を
 69 件 (42%) に直した</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Python と .NET のホスト起動を、1.2.8-build3 で再測定して節 4
+に足した。「確かめていないこと」は節 5 になった</td>
 </tr>
 </tbody>
 </table>

@@ -19,7 +19,7 @@ The variables are divided into three groups. **Applications that embed BlinkGTK 
 |---|---|---|---|
 | `BLINKGTK_GPU_MODE` | `software` / `egl` / `swiftshader` | `software` | Rendering mode selection. `software` is recommended and default. `egl` is the GPU path (experimental); `swiftshader` is equivalent to software |
 | `BLINKGTK_HEADLESS` | `1` | unset | Headless operation (no real display; for CI). Controls `--headless` |
-| `BLINKGTK_NO_SANDBOX` | `1` / `0` | unset | `1` = always disable. `0` = always keep it enabled. **Unset = decided automatically** — `/proc/sys/user/max_user_namespaces` is read, and the sandbox is **disabled** if it is `0` or unreadable. Ask `blink_gtk_is_sandboxed()` for the result |
+| `BLINKGTK_NO_SANDBOX` | `1` / `0` | unset | `1` = always disable. `0` = always keep it enabled. **Unset = decided automatically** — `/proc/sys/user/max_user_namespaces` is read, and the sandbox is **disabled** if it is `0`. If it cannot be read, BlinkGTK tries to create a user namespace and disables the sandbox only if that fails. A warning is logged whenever the sandbox is disabled. Ask `blink_gtk_is_sandboxed()` for the result |
 | `BLINKGTK_EXTRA_SCHEMES` | comma-separated scheme names | unset | Registers your own URL schemes (e.g. `ebook`) as standard schemes, treated like `https`. Used together with the handler that loads your scheme (custom scheme loader) |
 | `BLINKGTK_SCROLL_SPEED` | — | — | **Deprecated.** Setting it has no effect. Scroll distance is decided by fixed coefficients (measured 2026-09-15). The code still exists but is not present in any shipped binary |
 | `BLINKGTK_DMABUF_PATH` | path | unset | dmabuf device path for egl mode |

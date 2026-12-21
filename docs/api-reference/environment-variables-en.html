@@ -105,8 +105,10 @@ default. <code>egl</code> is the GPU path (experimental);
 <td><code>1</code> = always disable. <code>0</code> = always keep it
 enabled. <strong>Unset = decided automatically</strong> —
 <code>/proc/sys/user/max_user_namespaces</code> is read, and the sandbox
-is <strong>disabled</strong> if it is <code>0</code> or unreadable. Ask
-<code>blink_gtk_is_sandboxed()</code> for the result</td>
+is <strong>disabled</strong> if it is <code>0</code>. If it cannot be
+read, BlinkGTK tries to create a user namespace and disables the sandbox
+only if that fails. A warning is logged whenever the sandbox is
+disabled. Ask <code>blink_gtk_is_sandboxed()</code> for the result</td>
 </tr>
 <tr>
 <td><code>BLINKGTK_EXTRA_SCHEMES</code></td>
