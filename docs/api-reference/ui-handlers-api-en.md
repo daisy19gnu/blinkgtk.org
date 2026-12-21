@@ -60,6 +60,7 @@ There is no call to ask whether a handler is currently registered.
    need them asynchronously.
 
 ### Defaults when no handler is set (measured)
+
 | Page request | Default behavior |
 |---|---|
 | `alert()` | Not shown; the script simply continues |
@@ -73,6 +74,7 @@ There is no call to ask whether a handler is currently registered.
 | Fullscreen request (`requestFullscreen()`) | **Treated as success** on the page side (the element expands within the view) but **the window is not fullscreened** — a half-way state; implementing the handler is recommended |
 
 ### Overview
+
 | Goal | API | Status |
 |---|---|---|
 | Own UI for alert / confirm / prompt | `blink_web_view_set_javascript_dialog_handler()` | works |
@@ -127,6 +129,7 @@ return `TRUE` from the handler, show the dialog, and call
 - Passing `NULL` as `callback` unregisters
 
 ### Behavior details
+
 | Aspect | Behavior |
 |---|---|
 | Thread | GTK main thread; opening GTK dialogs directly is fine |
@@ -251,6 +254,7 @@ blink_web_view_file_chooser_response(view, paths);
 - Calling it twice is safe: the second call is ignored
 
 ### Behavior details and cautions
+
 | Aspect | Behavior |
 |---|---|
 | Path validation | **None.** A nonexistent path still fires `change`; failure only surfaces when the page tries to read the file. Relative paths effectively don't work — always pass absolute paths |
@@ -316,6 +320,7 @@ with self-signed certificates. When showing arbitrary external sites, the
 default is the safe choice.
 
 ### Behavior details
+
 | Aspect | Behavior |
 |---|---|
 | Response model | **Synchronous only.** The decision is taken from the return value; there is no deferred-response API. The UI thread is stopped while your handler runs, so **you cannot show a dialog and ask the user** — use an instant policy check such as a host allowlist |
@@ -370,6 +375,7 @@ gboolean blink_web_view_is_fullscreen(BlinkWebView* web_view);
 ```
 
 ### Behavior details
+
 | Aspect | Behavior |
 |---|---|
 | Without a handler | The page's `requestFullscreen()` is **treated as success** (not rejected). The element fills the view, but **the GTK window is not fullscreened** — to avoid this half-way state, apps showing video etc. should implement the handler |
@@ -636,6 +642,7 @@ cc -o handlers-demo handlers-demo.c $(pkg-config --cflags --libs blinkgtk-0.1)
 ---
 
 ## Known limitations
+
 | Item | Status |
 |---|---|
 | Downloads | Not wired up in 1.2.3-build1 and earlier (cancelled without notice). Works since 1.2.3-build2 |
@@ -658,6 +665,7 @@ cc -o handlers-demo handlers-demo.c $(pkg-config --cflags --libs blinkgtk-0.1)
 - Cookies, User-Agent: [Settings API](./settings-api-en.md)
 
 ## Changelog
+
 | Version | Changes |
 |---|---|
 | 2026-11-22 | beforeunload now reaches the handler (builds after 1.2.7-build2). Updated the defaults table, behavior details and limitations |

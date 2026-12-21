@@ -93,6 +93,7 @@ void blink_web_view_set_javascript_enabled(BlinkWebView* web_view, gboolean enab
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `BlinkWebView*` | BlinkWebView widget |
@@ -136,6 +137,7 @@ gboolean blink_web_view_get_javascript_enabled(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `BlinkWebView*` | BlinkWebView widget |
@@ -167,6 +169,7 @@ void blink_web_view_set_user_agent(BlinkWebView* web_view, const char* user_agen
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `BlinkWebView*` | BlinkWebView widget |
@@ -216,6 +219,7 @@ gchar* blink_web_view_get_user_agent(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `BlinkWebView*` | BlinkWebView widget |
@@ -248,6 +252,7 @@ void blink_web_view_set_images_enabled(BlinkWebView* web_view, gboolean enabled)
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `BlinkWebView*` | BlinkWebView widget |
@@ -297,6 +302,7 @@ gboolean blink_web_view_get_images_enabled(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `BlinkWebView*` | BlinkWebView widget |
@@ -328,6 +334,7 @@ void blink_web_view_set_local_storage_enabled(BlinkWebView* web_view, gboolean e
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `BlinkWebView*` | BlinkWebView widget |
@@ -377,6 +384,7 @@ gboolean blink_web_view_get_local_storage_enabled(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `BlinkWebView*` | BlinkWebView widget |

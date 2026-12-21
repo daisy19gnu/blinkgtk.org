@@ -506,21 +506,11 @@ only)</li>
 <li><code>message-received</code> — messages from page JavaScript (two
 arguments: name, data)</li>
 <li><code>permission-request</code> — permission requests such as
-geolocation and notifications (default deny; respond synchronously
-inside the handler)</li>
+geolocation and notifications (default deny; answer inside the handler,
+or take a reference and answer later)</li>
 </ul>
 <p>See the <a href="api-reference/signals-api-en.html">Signals API
-reference</a> for exact firing conditions and pitfalls.<br />
-<code>blink_web_view_load_uri()</code> is called (it does not fire for
-in-page link<br />
-navigation or redirects; full navigation tracking is planned for a
-future version)</p>
-<ul>
-<li><code>new-window-requested</code> -- new window request
-(<code>target="_blank"</code> etc.)</li>
-<li><code>message-received</code> -- message from in-page
-JavaScript</li>
-</ul>
+reference</a> for exact firing conditions and pitfalls.</p>
 <p>In addition, the <code>uri</code> / <code>title</code> /
 <code>is-loading</code> / <code>zoom-level</code> properties emit<br />
 <code>notify::</code> signals when their values change (subscribe

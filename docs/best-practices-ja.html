@@ -88,11 +88,11 @@
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="docs.css" />
-<meta name="description" content="BlinkGTK を用いたアプリケーション開発で得られた実装パターンを集約した ベストプラクティス集です。本書は BlinkGTK 本体の API リファレンス (docs/04-user-guides/api-reference/) と併せて参照してください。">
+<meta name="description" content="BlinkGTK を用いたアプリケーション開発で得られた実装パターンを集約した ベストプラクティス集です。本書は BlinkGTK 本体の API リファレンス (API リファレンス) と併せて参照してください。">
 <link rel="canonical" href="https://blinkgtk.org/docs/best-practices-ja.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="BlinkGTK ベストプラクティス集 — BlinkGTK (Linux 版)">
-<meta property="og:description" content="BlinkGTK を用いたアプリケーション開発で得られた実装パターンを集約した ベストプラクティス集です。本書は BlinkGTK 本体の API リファレンス (docs/04-user-guides/api-reference/) と併せて参照してください。">
+<meta property="og:description" content="BlinkGTK を用いたアプリケーション開発で得られた実装パターンを集約した ベストプラクティス集です。本書は BlinkGTK 本体の API リファレンス (API リファレンス) と併せて参照してください。">
 <meta property="og:url" content="https://blinkgtk.org/docs/best-practices-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -111,14 +111,14 @@
 <h1 id="blinkgtk-ベストプラクティス集">BlinkGTK
 ベストプラクティス集</h1>
 <p><strong>作成者</strong>: BlinkGTK Project<br />
-<strong>最終更新</strong>: 2026-05-12<br />
+<strong>最終更新</strong>: 2026-12-21<br />
 <strong>対象</strong>: BlinkGTK を使ったアプリケーション開発者</p>
 <hr />
 <h2 id="はじめに">はじめに</h2>
 <p>BlinkGTK
 を用いたアプリケーション開発で得られた実装パターンを集約した<br />
 ベストプラクティス集です。本書は BlinkGTK 本体の API リファレンス<br />
-(<code>docs/04-user-guides/api-reference/</code>)
+(<a href="./api-reference/00-index-ja.html">API リファレンス</a>)
 と併せて参照してください。</p>
 <p>BlinkGTK を組み込んで電子書籍・読み上げ (EPUB / DAISY)
 のアプリを作っている方々からの提案を反映しています。</p>
@@ -262,68 +262,24 @@ assertion を<br />
 <hr />
 <h2 id="3-1-ディレクトリ完結ポータブルバンドル">3. 1
 ディレクトリ完結ポータブルバンドル</h2>
-<p>BlinkGTK ランタイム (約 617MB、513 個の .so + データファイル)
-を<br />
-含むアプリを、ユーザーが好きな場所に展開するだけで動くポータブル<br />
-バンドルにする方法です。</p>
-<h3 id="31-配布ディレクトリ構成">3.1 配布ディレクトリ構成</h3>
-<pre><code>my-app-X.Y.Z/
-├── bin/
-│   └── my-app                  (rpath = $ORIGIN/../lib)
-├── lib/
-│   ├── libblinkgtk.so
-│   ├── libblink_*.so (513 個)
-│   ├── icudtl.dat
-│   ├── content_shell.pak
-│   ├── snapshot_blob.bin
-│   └── v8_context_snapshot.bin
-├── share/my-app/
-│   └── resources/
-├── my-app.sh                   (起動ラッパー)
-├── README.txt
-└── VERSION</code></pre>
-<h3 id="32-バイナリ側の-rpath-設定-makefile">3.2 バイナリ側の rpath 設定
-(Makefile)</h3>
-<pre class="make"><code>BLINKGTK_LIBS = -L$(BLINKGTK_REAL_LIBDIR) \
-                -Wl,-rpath,&#39;$$ORIGIN/../lib&#39; \
-                -Wl,-rpath,$(BLINKGTK_REAL_LIBDIR) \
-                -Wl,-rpath-link,$(BLINKGTK_REAL_LIBDIR) \
-                -lblinkgtk</code></pre>
-<p><code>$ORIGIN/../lib</code>
-で<strong>バイナリ位置基準</strong>にライブラリを解決するため、<br />
-ユーザーがバンドルディレクトリを任意の場所に展開しても動作します。<br />
-絶対パス rpath はフォールバックとして残し、開発ビルド時の<br />
-<code>make run</code> でも動くようにしておくと開発体験が向上します。</p>
-<h3 id="33-起動ラッパー">3.3 起動ラッパー</h3>
-<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/sh</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="va">APP_DIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">dirname</span> <span class="st">&quot;</span><span class="va">$0</span><span class="st">&quot;</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span><span class="va">)</span><span class="st">&quot;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">LD_LIBRARY_PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$APP_DIR</span><span class="st">/lib:</span><span class="va">$LD_LIBRARY_PATH</span><span class="st">&quot;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GDK_BACKEND</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${GDK_BACKEND</span><span class="op">:-</span>wayland<span class="va">}</span><span class="st">&quot;</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">MYAPP_DATA_DIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$APP_DIR</span><span class="st">/share/my-app&quot;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$APP_DIR</span><span class="st">/share/my-app&quot;</span> <span class="kw">||</span> <span class="bu">exit</span> 1</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">exec</span> <span class="st">&quot;</span><span class="va">$APP_DIR</span><span class="st">/bin/my-app&quot;</span> <span class="st">&quot;</span><span class="va">$@</span><span class="st">&quot;</span></span></code></pre></div>
-<h3 id="34-リソースパス解決ヘルパー">3.4 リソースパス解決ヘルパー</h3>
-<div class="sourceCode" id="cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>gchar<span class="op">*</span> my_app_resolve_resource<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> relative<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> base <span class="op">=</span> g_getenv<span class="op">(</span><span class="st">&quot;MYAPP_DATA_DIR&quot;</span><span class="op">);</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>base <span class="op">&amp;&amp;</span> <span class="op">*</span>base<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> g_build_filename<span class="op">(</span>base<span class="op">,</span> relative<span class="op">,</span> NULL<span class="op">);</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> g_strdup<span class="op">(</span>relative<span class="op">);</span>  <span class="co">// 開発時は CWD 互換</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>開発ビルド (<code>make run</code>) では環境変数なしで CWD
-基準、バンドル起動<br />
-ではラッパーが <code>MYAPP_DATA_DIR</code> を設定してバンドル内<br />
-<code>share/my-app/resources/...</code>
-を参照、という二刀流が便利です。</p>
-<h3 id="35-配布サイズと検証">3.5 配布サイズと検証</h3>
-<p><code>tar.gz</code> 圧縮で 220MB 前後、展開後 650MB
-前後が一例です。</p>
-<div class="sourceCode" id="cb9"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> my-app-X.Y.Z-linux-x64.tar.gz</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-app-X.Y.Z/</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./my-app.sh</span></span></code></pre></div>
-<p>システム依存は GTK4 / GStreamer / libxml2 等 OS 標準のみで、<br />
-Fedora 44 で追加インストール不要で動作する事例が報告されています。</p>
+<p>BlinkGTK
+を含むアプリを、利用者が好きな場所に展開するだけで動く形で配る方法です。<br />
+配置 (どこに何を置くか)、リンクのしかた、動作環境の下限
+(glibc・GTK4・Wayland)、<br />
+確かめ方は <a
+href="./portable-app-guide-ja.html">ポータブルアプリの作り方</a>
+にまとめています。<br />
+この節に以前載せていた配置図と大きさの数字は古くなったので外しました。</p>
+<p>要点は次の 2 つです。</p>
+<ul>
+<li><strong>同梱するのは BlinkGTK と Chromium
+のランタイムだけ</strong>です。GTK4・glibc・GPU の<br />
+ドライバは利用者のシステムのものを使います。</li>
+<li><strong>ビルドは
+<code>pkg-config --cflags --libs blinkgtk-0.1</code>
+を通します。</strong> <code>-lblinkgtk</code> を<br />
+直書きすると、必要なライブラリが足りずに動かないことがあります。</li>
+</ul>
 <hr />
 <h2 id="4-共通原則-タイマーよりイベント駆動js-dom-操作より-c-api">4.
 共通原則: 「タイマーよりイベント駆動」「JS DOM 操作より C API」</h2>
@@ -382,7 +338,8 @@ API</strong></li>
 </tr>
 </tbody>
 </table>
-<p>詳細は <code>docs/04-user-guides/api-reference/</code> を参照。</p>
+<p>詳細は <a href="./api-reference/00-index-ja.html">API リファレンス</a>
+を参照。</p>
 <hr />
 <h2 id="6-今後の追加パターン">6. 今後の追加パターン</h2>
 <p>本書は BlinkGTK
@@ -397,11 +354,9 @@ API</strong></li>
 <hr />
 <h2 id="7-関連文書">7. 関連文書</h2>
 <ul>
-<li><code>docs/04-user-guides/api-reference/</code> (C API
-リファレンス)</li>
-<li><code>docs/04-user-guides/getting-started/</code> (導入ガイド)</li>
-<li><code>docs/04-user-guides/troubleshooting-ja.md</code>
-(トラブルシューティング)</li>
+<li><a href="./api-reference/00-index-ja.html">API リファレンス</a></li>
+<li><a href="./installation/INSTALLATION-ja.html">インストール</a></li>
+<li><a href="./troubleshooting-ja.html">困ったとき</a></li>
 </ul>
 <hr />
 <p><strong>提案元</strong>: BlinkGTK

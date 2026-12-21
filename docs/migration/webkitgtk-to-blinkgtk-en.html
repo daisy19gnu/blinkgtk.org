@@ -575,9 +575,15 @@ has that BlinkGTK does not (yet)</h2>
 <ul>
 <li><strong>WebExtensions</strong> (in-WebProcess extension
 mechanism)</li>
-<li><strong>Direct control equivalent to WebKitWebContext /
-WebKitNetworkSession</strong> —<br />
-proxy settings, cache control, custom data directories</li>
+<li><strong>From the direct control of WebKitWebContext /
+WebKitNetworkSession: proxy settings<br />
+and clearing the cache</strong> — there is no API for these. You can,
+however, choose where data is<br />
+kept (<code>--user-data-dir</code>, <code>BLINKGTK_PROFILE_DIR</code>,
+or per view <code>blink_web_view_new_with_profile()</code>),<br />
+and cookies are handled with <code>blink_web_view_get_cookies()</code>,
+<code>blink_web_view_set_cookie()</code> and<br />
+<code>blink_web_view_delete_all_cookies()</code></li>
 <li><strong>Printing</strong> — no print dialog. Writing a PDF file is
 available since 1.2.3-build2
 (<code>blink_web_view_print_to_pdf_with_options()</code>)</li>

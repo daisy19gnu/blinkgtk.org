@@ -45,6 +45,7 @@ void blink_web_view_go_back(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `GtkWidget*` | BlinkWebView widget |
@@ -92,6 +93,7 @@ void blink_web_view_go_forward(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `GtkWidget*` | BlinkWebView widget |
@@ -141,6 +143,7 @@ void blink_web_view_reload(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `GtkWidget*` | BlinkWebView widget |
@@ -200,6 +203,7 @@ void blink_web_view_stop(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `GtkWidget*` | BlinkWebView widget |
@@ -271,6 +275,7 @@ gboolean blink_web_view_can_go_back(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `GtkWidget*` | BlinkWebView widget |
@@ -336,6 +341,7 @@ gboolean blink_web_view_can_go_forward(BlinkWebView* web_view);
 ```
 
 **Parameters**:
+
 | Parameter | Type | Description |
 |-----------|---|------|
 | `web_view` | `GtkWidget*` | BlinkWebView widget |

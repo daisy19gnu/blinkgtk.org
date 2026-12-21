@@ -24,6 +24,7 @@ The overall wiring status was checked as of 1.2.0-build2 (2026-08-04); rows adde
 > match the implementation.
 
 ### Signal list (as implemented)
+
 | Signal | Extra arguments | When it fires | Use |
 |-----------|-----------|--------------|------|
 | `load-changed` | BlinkLoadEvent | Load state changes (see the table below) | Progress display, UI updates |
@@ -33,7 +34,7 @@ The overall wiring status was checked as of 1.2.0-build2 (2026-08-04); rows adde
 | `new-window-requested` | url | `window.open()` / `target="_blank"` | **Notification** of new-window requests (control them with `decide-navigation`, below) |
 | `decide-navigation` | BlinkNavigationDecision* → gboolean | Page-initiated navigations and new windows | **The application decides** where they open (v1.2.3-build2 and later, below) |
 | `message-received` | name, data (**two arguments**) | `postMessage` from page JS | JS-to-C bridge ([App Integration API](./app-integration-api-en.md)) |
-| `permission-request` | BlinkPermissionRequest* | Page requests a permission | Allow/deny geolocation, notifications, … (default deny, **synchronous response required**) |
+| `permission-request` | BlinkPermissionRequest* | Page requests a permission | Allow/deny geolocation, notifications, … (default deny; answer inside the handler, or take a reference and answer later, from 1.2.3-build2) |
 | `render-path-changed` | path_id, result, gate_ms, seq (**4 arguments**) | Render-path swap completed | Result of `switch_render_path()` (v1.2.0-build9+) |
 | `context-menu` | BlinkContextMenu* → gboolean | Just before the context menu is shown | Add items or replace the menu (1.2.8+, [Context Menu API](./context-menu-api-en.md)) |
 
@@ -98,6 +99,7 @@ typedef enum {
   name** (hard-coded numbers like `if (ev == 3)` will break)
 
 ### What each value actually means
+
 | Value | Actual firing condition |
 |---|---|
 | `STARTED` | Fires synchronously **when you call `blink_web_view_load_uri()` / `load_html()`** — and at no other time. Link clicks, `location.href`, `go_back()`/`go_forward()`/`reload()` and page-initiated navigations do **not** fire it (the biggest incompatibility with WebKitGTK) |
@@ -105,6 +107,7 @@ typedef enum {
 | `FINISHED` | **Main-frame onload completion.** Not fired for iframes, for pushState/fragment moves, or when back/forward restores from the back-forward cache |
 
 ### Firing patterns by operation (measured)
+
 | Operation | STARTED | COMMITTED | FINISHED | uri-changed |
 |---|---|---|---|---|
 | `load_uri()` (normal navigation) | ○ | ○ | ○ | ○ (sometimes twice, see below) |
@@ -205,6 +208,7 @@ Read the values inside the handler with `blink_web_view_get_uri()` /
 `blink_web_view_get_title()`.
 
 ### uri-changed behavior details
+
 | Aspect | Behavior |
 |---|---|
 | Firing points | ① synchronously inside `load_uri()`, ② on navigation commit. Not fired mid-redirect |
@@ -214,6 +218,7 @@ Read the values inside the handler with `blink_web_view_get_uri()` /
 | `load_html()` | Does not fire it |
 
 ### title-changed behavior details
+
 | Aspect | Behavior |
 |---|---|
 | Firing condition | When the page sets `<title>` or changes `document.title` (main frame only) |
@@ -522,6 +527,7 @@ if (seq == 0)
 ```
 
 ### Meaning of result
+
 | Value | Meaning | What your app should do |
 |---|---|---|
 | `"ok"` | The new path renders stably | Success. `get_render_path()` now returns the new path |
@@ -647,6 +653,7 @@ static void setup_signals(BlinkWebView *view, BrowserUI *ui) {
 ---
 
 ## Migrating from WebKitGTK
+
 | WebKitGTK | BlinkGTK | Notes |
 |---|---|---|
 | `load-changed` (STARTED) | `load-changed` (STARTED) | **Incompatible**: BlinkGTK's STARTED only fires when you call `load_uri()`/`load_html()` — never for link clicks. Don't key your spinner start on STARTED alone |
@@ -656,11 +663,12 @@ static void setup_signals(BlinkWebView *view, BrowserUI *ui) {
 | `notify::title` / `notify::uri` | **Work as-is** | The easiest migration path. The dedicated signals (title-changed / uri-changed) carry no arguments — that's the only trap |
 | `create` (new window) | `decide-navigation` + `blink_navigation_decision_create_view()` | v1.2.3-build2 and later: returns a new view and keeps `window.opener`. Earlier versions only notify (`new-window-requested`) |
 | `decide-policy` (NAVIGATION_ACTION / NEW_WINDOW_ACTION) | `decide-navigation` | v1.2.3-build2 and later. Answers: use / ignore / open_external / open_in_view / create_view |
-| `permission-request` | `permission-request` | Synchronous response required (no deferred answers as in WebKitGTK) |
+| `permission-request` | `permission-request` | Answer inside the handler, or take a reference with `blink_permission_request_ref()` and answer later (from 1.2.3-build2; usable like WebKitGTK's deferred answer) |
 
 ---
 
 ## Known limitations
+
 | Item | Status |
 |---|---|
 | Redirect detection | Not possible (`BLINK_LOAD_REDIRECTED` is reserved) |
@@ -676,6 +684,7 @@ static void setup_signals(BlinkWebView *view, BrowserUI *ui) {
 - Navigation operations (`go_back` etc.): [Navigation API](./navigation-api-en.md)
 
 ## Changelog
+
 | Version | Changes |
 |---|---|
 | v1.1.0 (2026-07-30) | Complete revision based on measured engine behavior. **Corrected the title-changed / uri-changed signatures (no arguments — the old signatures caused crashes)**. Documented that BLINK_LOAD_REDIRECTED never fires, that STARTED fires only on API calls, the real load-failed conditions (non-committed failures only / -3 most frequent), the per-operation firing table, emission ordering, the silent cases (downloads, 204) with spinner countermeasures, and that new-window-requested is notification-only |

@@ -282,6 +282,17 @@ not mistaken for Linux ones. When the network is unavailable it says
 nothing and does not delay startup</td>
 </tr>
 <tr>
+<td><code>BLINKGTK_PROFILE_DIR</code></td>
+<td>absolute path</td>
+<td>unset (<code>~/.blink_gtk/</code>)</td>
+<td><strong>From v1.2.1-build2.</strong> Where the profile (cookies,
+localStorage, cache and so on) is kept. The start-up argument
+<code>--user-data-dir=&lt;directory&gt;</code> takes precedence. A
+relative path is not accepted; the default location is used. To separate
+views inside one process, use
+<code>blink_web_view_new_with_profile()</code></td>
+</tr>
+<tr>
 <td><code>BLINKGTK_SUBPROCESS_PATH</code></td>
 <td>Path to an executable, or <code>0</code></td>
 <td>Unset (automatic)</td>
@@ -643,8 +654,7 @@ selecting T2 on a scale-1 display; on by default since 1.2.4) /
 <td><code>BLINKGTK_GX_LOG</code> (one line per event when the EGL
 rendering result is handed to the screen:
 <code>BJGX &lt;event&gt; t=&lt;ms&gt; buf=&lt;wl_buffer wire id&gt; submit=&lt;n&gt;</code>)
-/ <code>BLINKGTK_PROFILE_DIR</code> /
-<code>BLINKGTK_RESIZE_FIT</code></td>
+/ <code>BLINKGTK_RESIZE_FIT</code></td>
 </tr>
 </tbody>
 </table>

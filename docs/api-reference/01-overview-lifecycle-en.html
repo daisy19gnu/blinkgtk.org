@@ -555,21 +555,31 @@ explicitly at launch.</li>
 RUNPATH, so<br />
 if you intend to move or swap packages, building your own is the safe
 route.</p>
-<h3 id="b-the-profile-at-blink_gtk-is-shared-by-every-instance">(b) The
-profile at <code>~/.blink_gtk/</code> is shared by every instance</h3>
-<p>In measurements, passing <code>--user-data-dir</code> does not
-separate profiles;<br />
-<code>~/.blink_gtk/</code> is shared by every BlinkGTK process belonging
-to the same user.<br />
-Furthermore, persistence to disk (localStorage and the like) happens
-only on a<br />
-clean exit path such as SIGTERM — with SIGKILL or <code>_exit()</code>
-it is lost. If a test<br />
-dirties the state, the practical remedy is to delete the relevant data
-under<br />
-<code>~/.blink_gtk/</code> by hand. If running several applications at
-once or separating<br />
-profiles is a requirement, design around this behaviour.</p>
+<h3
+id="b-unless-you-say-otherwise-every-process-shares-the-profile-at-blink_gtk">(b)
+Unless you say otherwise, every process shares the profile at
+<code>~/.blink_gtk/</code></h3>
+<p>If nothing is specified, the profile (cookies, localStorage, cache
+and so on) lives in<br />
+<code>~/.blink_gtk/</code> and every BlinkGTK process of the same user
+shares it. To give a process its<br />
+own profile, give an <strong>absolute path</strong> in one of these ways
+(from v1.2.1-build2). A relative<br />
+path is not accepted; the default location is used instead.</p>
+<ol type="1">
+<li>The start-up argument <code>--user-data-dir=&lt;directory&gt;</code>
+(the same as Chromium; it wins)</li>
+<li>The environment variable
+<code>BLINKGTK_PROFILE_DIR=&lt;directory&gt;</code></li>
+</ol>
+<p>To separate views inside one process, use
+<code>blink_web_view_new_with_profile()</code><br />
+(<a href="./signals-api-en.html">Signals API, "Separate profile / cache
+per view"</a>).</p>
+<p>Writing to disk (localStorage and so on) happens on a clean exit
+(SIGTERM and the like).<br />
+If the process ends with SIGKILL or <code>_exit()</code>, data may be
+lost.</p>
 <h3 id="c-some-environments-need---no-sandbox---no-zygote">(c) Some
 environments need <code>--no-sandbox --no-zygote</code></h3>
 <p>Where the Chromium sandbox cannot be set up — containers, restricted

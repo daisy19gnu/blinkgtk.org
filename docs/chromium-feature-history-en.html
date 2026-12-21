@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Chromium 147 → 154 — What BlinkGTK Gained — BlinkGTK
+  <title>Chromium 147 → 159 — What BlinkGTK Gained — BlinkGTK
 (Linux)</title>
   <style>
     code{white-space: pre-wrap;}
@@ -27,7 +27,7 @@
 <meta name="description" content="BlinkGTK embeds Chromium&#x27;s rendering engine, Blink, as-is. When Chromium gains a new web capability, moving BlinkGTK to a newer base gives you that capability d">
 <link rel="canonical" href="https://blinkgtk.org/docs/chromium-feature-history-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Chromium 147 → 154 — What BlinkGTK Gained — BlinkGTK (Linux)">
+<meta property="og:title" content="Chromium 147 → 159 — What BlinkGTK Gained — BlinkGTK (Linux)">
 <meta property="og:description" content="BlinkGTK embeds Chromium&#x27;s rendering engine, Blink, as-is. When Chromium gains a new web capability, moving BlinkGTK to a newer base gives you that capability d">
 <meta property="og:url" content="https://blinkgtk.org/docs/chromium-feature-history-en.html">
 <meta property="og:site_name" content="BlinkGTK">
@@ -44,7 +44,7 @@
   <a href="../index.html">BlinkGTK</a> ·
   <span class="langsw"><a href="chromium-feature-history-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
 </div><div class="card doc"><p class="platbar" data-platform="linux">This page is for <strong>Linux</strong> (BlinkGTK). On Windows, see the <a href="windows-getting-started-en.html">BlinkGTK for Windows documentation</a>. macOS documentation is in preparation.</p>
-<h1 id="chromium-147--154--what-blinkgtk-gained">Chromium 147 → 154 —
+<h1 id="chromium-147--159--what-blinkgtk-gained">Chromium 147 → 159 —
 What BlinkGTK Gained</h1>
 <p>Version: 1.2.8-build4 / Language: English | <a
 href="chromium-feature-history-ja.html">日本語</a></p>
@@ -52,8 +52,8 @@ href="chromium-feature-history-ja.html">日本語</a></p>
 Chromium gains a new<br />
 web capability, <strong>moving BlinkGTK to a newer base gives you that
 capability directly</strong>.<br />
-This document walks through what changed across Chromium 147, 148, 149,
-150, 151, 152, 153 and 154 —<br />
+This document walks through what changed across Chromium 147 through 159
+—<br />
 the versions BlinkGTK has been built on — from the side of what you can
 actually do.</p>
 <p>It is not a digest of specifications. We diffed the engine source
@@ -120,8 +120,24 @@ With a container exactly eight characters wide holding "eight characters
 hanging would keep it on one line — but both <code>none</code> and
 <code>allow-end</code> produce <strong>two lines</strong>.</p>
 <p>So <code>CSS.supports('hanging-punctuation', ...)</code> is not a
-usable feature check here.<br />
-Design your pages as if the feature does not exist yet.</p>
+usable feature check here.</p>
+<p><strong>From BlinkGTK 1.2.4 (Chromium 155) things are
+different.</strong> Upstream Chromium kept it in<br />
+development, but BlinkGTK turned on hanging at the line end
+(<code>hanging-punctuation: allow-end</code>)<br />
+<strong>by default</strong> with its own implementation. In 1.2.8 we
+checked, by glyph positions, that a<br />
+period hangs one character past the line end, while punctuation that
+fits, line-breaking rules<br />
+(kinsoku) and elements with an inline border or padding are left alone.
+To find out whether it is<br />
+available, use
+<code>blink_gtk_has_typesetting_feature("hanging-punctuation:allow-end")</code>
+rather than<br />
+<code>CSS.supports()</code>. With BlinkGTK 1.2.3 and earlier, design
+your pages as if the feature does not<br />
+exist. The chapters for 149 to 154 below describe the state at that
+time.</p>
 <hr />
 <h2 id="the-shape-of-it">The shape of it</h2>
 <p>Across eight versions, the engine's feature flags went from 1,103 to
@@ -1462,11 +1478,13 @@ emphasis mark<br />
 implementation was reorganised. If you are building a vertical-writing
 reader, a<br />
 151-based BlinkGTK is distinctly worth having.</p>
-<p>Second, <strong>hanging punctuation has not arrived</strong>. The
-property was provided in 149, but the<br />
-implementation is still in development as of 154. Full JLReq conformance
-needs this one<br />
-move, and BlinkGTK continues to track it.</p>
+<p>Second, <strong>hanging punctuation has not arrived from
+upstream</strong>. The property was provided in<br />
+149, but the implementation was still in development as of 154. So from
+BlinkGTK 1.2.4<br />
+(Chromium 155) we turned on hanging at the line end
+(<code>allow-end</code>) by default with our own<br />
+implementation (this table shows upstream Chromium).</p>
 <p>The last row is a feature upstream Chromium does not have —
 fragmentation for multi-column<br />
 layout in vertical writing mode, which BlinkGTK adds itself. Receiving
@@ -1551,10 +1569,11 @@ All 42 points of the<br />
 band sweep and all 13 variants match the 153 values; that measurement is
 the basis for<br />
 "vertical line breaking matches 153".</p>
-<p>The prose above matches these measurements. We say hanging
-punctuation is unusable<br />
-because it is off <strong>in the actual build</strong>, not merely by
-upstream declaration.</p>
+<p>The prose above matches these measurements. We said hanging
+punctuation was unusable as of<br />
+151 because it was off <strong>in the actual build</strong>, not merely
+by upstream declaration. From BlinkGTK<br />
+1.2.4 it is on (see "How to read this document" at the top).</p>
 <p>For each version we parsed these two files into a feature-name →
 state map and diffed<br />
 adjacent versions. Every count quoted above — newly-default, added,

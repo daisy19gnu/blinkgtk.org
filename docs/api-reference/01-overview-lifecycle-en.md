@@ -348,15 +348,21 @@ it:
 Sample binaries as distributed may have a build-time path baked into RUNPATH, so
 if you intend to move or swap packages, building your own is the safe route.
 
-### (b) The profile at `~/.blink_gtk/` is shared by every instance
+### (b) Unless you say otherwise, every process shares the profile at `~/.blink_gtk/`
 
-In measurements, passing `--user-data-dir` does not separate profiles;
-`~/.blink_gtk/` is shared by every BlinkGTK process belonging to the same user.
-Furthermore, persistence to disk (localStorage and the like) happens only on a
-clean exit path such as SIGTERM — with SIGKILL or `_exit()` it is lost. If a test
-dirties the state, the practical remedy is to delete the relevant data under
-`~/.blink_gtk/` by hand. If running several applications at once or separating
-profiles is a requirement, design around this behaviour.
+If nothing is specified, the profile (cookies, localStorage, cache and so on) lives in
+`~/.blink_gtk/` and every BlinkGTK process of the same user shares it. To give a process its
+own profile, give an **absolute path** in one of these ways (from v1.2.1-build2). A relative
+path is not accepted; the default location is used instead.
+
+1. The start-up argument `--user-data-dir=<directory>` (the same as Chromium; it wins)
+2. The environment variable `BLINKGTK_PROFILE_DIR=<directory>`
+
+To separate views inside one process, use `blink_web_view_new_with_profile()`
+([Signals API, "Separate profile / cache per view"](./signals-api-en.md)).
+
+Writing to disk (localStorage and so on) happens on a clean exit (SIGTERM and the like).
+If the process ends with SIGKILL or `_exit()`, data may be lost.
 
 ### (c) Some environments need `--no-sandbox --no-zygote`
 

@@ -266,6 +266,17 @@ API、<code>api.github.com</code>)
 (起動は待たせません)</td>
 </tr>
 <tr>
+<td><code>BLINKGTK_PROFILE_DIR</code></td>
+<td>絶対パス</td>
+<td>未設定 (<code>~/.blink_gtk/</code>)</td>
+<td><strong>v1.2.1-build2 から。</strong> プロファイル
+(Cookie・localStorage・キャッシュなど) の置き場。起動の引数
+<code>--user-data-dir=&lt;ディレクトリ&gt;</code>
+があればそちらが優先します。相対パスは受け付けず、既定の場所を使います。1
+つのプロセスの中でビューごとに分けるには
+<code>blink_web_view_new_with_profile()</code></td>
+</tr>
+<tr>
 <td><code>BLINKGTK_SUBPROCESS_PATH</code></td>
 <td>実行ファイルのパス、または <code>0</code></td>
 <td>未設定 (自動)</td>
@@ -606,8 +617,7 @@ renderer とブラウザのメモリが増え続けます</strong> (1.2.3
 <td><code>BLINKGTK_GX_LOG</code> (EGL の描画結果を画面へ渡す処理を、1 行
 1
 事象で出す診断ログ。<code>BJGX &lt;事象&gt; t=&lt;ms&gt; buf=&lt;wl_buffer の wire id&gt; submit=&lt;通番&gt;</code>
-形式) / <code>BLINKGTK_PROFILE_DIR</code> /
-<code>BLINKGTK_RESIZE_FIT</code></td>
+形式) / <code>BLINKGTK_RESIZE_FIT</code></td>
 </tr>
 </tbody>
 </table>

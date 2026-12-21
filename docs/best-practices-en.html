@@ -88,11 +88,11 @@
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="docs.css" />
-<meta name="description" content="This document collects implementation patterns learned from building applications on BlinkGTK. Read it alongside the BlinkGTK API reference (docs/04-user-guides">
+<meta name="description" content="This document collects implementation patterns learned from building applications on BlinkGTK. Read it alongside the BlinkGTK API reference (API reference).">
 <link rel="canonical" href="https://blinkgtk.org/docs/best-practices-en.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="BlinkGTK Best Practices — BlinkGTK (Linux)">
-<meta property="og:description" content="This document collects implementation patterns learned from building applications on BlinkGTK. Read it alongside the BlinkGTK API reference (docs/04-user-guides">
+<meta property="og:description" content="This document collects implementation patterns learned from building applications on BlinkGTK. Read it alongside the BlinkGTK API reference (API reference).">
 <meta property="og:url" content="https://blinkgtk.org/docs/best-practices-en.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -110,15 +110,15 @@
 </div><div class="card doc"><p class="platbar" data-platform="linux">This page is for <strong>Linux</strong> (BlinkGTK). On Windows, see the <a href="windows-getting-started-en.html">BlinkGTK for Windows documentation</a>. macOS documentation is in preparation.</p>
 <h1 id="blinkgtk-best-practices">BlinkGTK Best Practices</h1>
 <p><strong>Author</strong>: BlinkGTK Project<br />
-<strong>Last updated</strong>: 2026-05-12<br />
+<strong>Last updated</strong>: 2026-12-21<br />
 <strong>Audience</strong>: application developers building on
 BlinkGTK</p>
 <hr />
 <h2 id="introduction">Introduction</h2>
 <p>This document collects implementation patterns learned from building
 applications on BlinkGTK. Read it<br />
-alongside the BlinkGTK API reference
-(<code>docs/04-user-guides/api-reference/</code>).</p>
+alongside the BlinkGTK API reference (<a
+href="./api-reference/00-index-en.html">API reference</a>).</p>
 <p>It incorporates suggestions from developers who build e-book and
 read-aloud (EPUB / DAISY) applications on BlinkGTK.</p>
 <hr />
@@ -266,70 +266,27 @@ such as EPUB and DAISY.</p>
 <hr />
 <h2 id="3-self-contained-portable-bundles">3. Self-contained portable
 bundles</h2>
-<p>How to ship an application that includes the BlinkGTK runtime
-(roughly 617 MB: 513 <code>.so</code> files plus data<br />
-files) as a portable bundle that runs wherever the user unpacks it.</p>
-<h3 id="31-distribution-layout">3.1 Distribution layout</h3>
-<pre><code>my-app-X.Y.Z/
-├── bin/
-│   └── my-app                  (rpath = $ORIGIN/../lib)
-├── lib/
-│   ├── libblinkgtk.so
-│   ├── libblink_*.so (513 files)
-│   ├── icudtl.dat
-│   ├── content_shell.pak
-│   ├── snapshot_blob.bin
-│   └── v8_context_snapshot.bin
-├── share/my-app/
-│   └── resources/
-├── my-app.sh                   (launcher wrapper)
-├── README.txt
-└── VERSION</code></pre>
-<h3 id="32-rpath-settings-for-the-binary-makefile">3.2 rpath settings
-for the binary (Makefile)</h3>
-<pre class="make"><code>BLINKGTK_LIBS = -L$(BLINKGTK_REAL_LIBDIR) \
-                -Wl,-rpath,&#39;$$ORIGIN/../lib&#39; \
-                -Wl,-rpath,$(BLINKGTK_REAL_LIBDIR) \
-                -Wl,-rpath-link,$(BLINKGTK_REAL_LIBDIR) \
-                -lblinkgtk</code></pre>
-<p><code>$ORIGIN/../lib</code> resolves libraries <strong>relative to
-the binary's own location</strong>, so the bundle works no<br />
-matter where the user unpacks it. Keeping the absolute-path rpath as a
-fallback lets <code>make run</code> work<br />
-during development, which improves the developer experience.</p>
-<h3 id="33-launcher-wrapper">3.3 Launcher wrapper</h3>
-<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/sh</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="va">APP_DIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$(</span><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">dirname</span> <span class="st">&quot;</span><span class="va">$0</span><span class="st">&quot;</span><span class="va">)</span><span class="st">&quot;</span> <span class="kw">&amp;&amp;</span> <span class="bu">pwd</span><span class="va">)</span><span class="st">&quot;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">LD_LIBRARY_PATH</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$APP_DIR</span><span class="st">/lib:</span><span class="va">$LD_LIBRARY_PATH</span><span class="st">&quot;</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">GDK_BACKEND</span><span class="op">=</span><span class="st">&quot;</span><span class="va">${GDK_BACKEND</span><span class="op">:-</span>wayland<span class="va">}</span><span class="st">&quot;</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">MYAPP_DATA_DIR</span><span class="op">=</span><span class="st">&quot;</span><span class="va">$APP_DIR</span><span class="st">/share/my-app&quot;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">&quot;</span><span class="va">$APP_DIR</span><span class="st">/share/my-app&quot;</span> <span class="kw">||</span> <span class="bu">exit</span> 1</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">exec</span> <span class="st">&quot;</span><span class="va">$APP_DIR</span><span class="st">/bin/my-app&quot;</span> <span class="st">&quot;</span><span class="va">$@</span><span class="st">&quot;</span></span></code></pre></div>
-<h3 id="34-resource-path-resolution-helper">3.4 Resource-path resolution
-helper</h3>
-<div class="sourceCode" id="cb8"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>gchar<span class="op">*</span> my_app_resolve_resource<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> relative<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> base <span class="op">=</span> g_getenv<span class="op">(</span><span class="st">&quot;MYAPP_DATA_DIR&quot;</span><span class="op">);</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>base <span class="op">&amp;&amp;</span> <span class="op">*</span>base<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> g_build_filename<span class="op">(</span>base<span class="op">,</span> relative<span class="op">,</span> NULL<span class="op">);</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> g_strdup<span class="op">(</span>relative<span class="op">);</span>  <span class="co">// fall back to CWD during development</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>Having both paths is convenient: development builds
-(<code>make run</code>) work relative to the CWD with no<br />
-environment variable, while the bundle launcher sets
-<code>MYAPP_DATA_DIR</code> so the app reads<br />
-<code>share/my-app/resources/...</code> from inside the bundle.</p>
-<h3 id="35-distribution-size-and-verification">3.5 Distribution size and
-verification</h3>
-<p>As one data point: about 220 MB compressed as <code>tar.gz</code>,
-about 650 MB unpacked.</p>
-<div class="sourceCode" id="cb9"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tar</span> <span class="at">-xzf</span> my-app-X.Y.Z-linux-x64.tar.gz</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> my-app-X.Y.Z/</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./my-app.sh</span></span></code></pre></div>
-<p>System dependencies are limited to OS-standard components such as
-GTK4, GStreamer, and libxml2; running<br />
-on Fedora 44 with no additional installation has been reported.</p>
+<p>This is how to ship an application that includes BlinkGTK so that it
+runs wherever the user<br />
+unpacks it. The layout (what goes where), how to link, the minimum
+environment (glibc, GTK4,<br />
+Wayland) and how to check it are in <a
+href="./portable-app-guide-en.html">Building a portable
+application</a>.<br />
+The layout diagram and size figures that used to be in this section were
+out of date and have<br />
+been removed.</p>
+<p>Two points matter most:</p>
+<ul>
+<li><strong>Only BlinkGTK and the Chromium runtime are bundled.</strong>
+GTK4, glibc and the GPU drivers come<br />
+from the user's system.</li>
+<li><strong>Build through
+<code>pkg-config --cflags --libs blinkgtk-0.1</code>.</strong> Writing
+<code>-lblinkgtk</code> by hand can<br />
+leave out libraries that are needed, and the application may not
+run.</li>
+</ul>
 <hr />
 <h2
 id="4-common-principles-events-over-timers-c-api-over-js-dom-manipulation">4.
@@ -390,7 +347,8 @@ API. Using them keeps application code short and stable.</p>
 </tr>
 </tbody>
 </table>
-<p>See <code>docs/04-user-guides/api-reference/</code> for details.</p>
+<p>See the <a href="./api-reference/00-index-en.html">API reference</a>
+for details.</p>
 <hr />
 <h2 id="6-patterns-to-be-added">6. Patterns to be added</h2>
 <p>This document continuously incorporates suggestions from developers
@@ -407,12 +365,9 @@ Go)</li>
 <hr />
 <h2 id="7-related-documents">7. Related documents</h2>
 <ul>
-<li><code>docs/04-user-guides/api-reference/</code> (C API
-reference)</li>
-<li><code>docs/04-user-guides/getting-started/</code> (getting started
-guide)</li>
-<li><code>docs/04-user-guides/troubleshooting-en.md</code>
-(troubleshooting)</li>
+<li><a href="./api-reference/00-index-en.html">API reference</a></li>
+<li><a href="./installation/INSTALLATION-en.html">Installation</a></li>
+<li><a href="./troubleshooting-en.html">Troubleshooting</a></li>
 </ul>
 <hr />
 <p><strong>Suggested by</strong>: developers who build applications on

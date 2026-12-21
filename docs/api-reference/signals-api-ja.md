@@ -23,6 +23,7 @@ BlinkWebView が発する **GObject シグナル 8 本**のリファレンスで
 > なります。本ページのシグネチャが実装どおりの正です。
 
 ### シグナル一覧 (実装どおり)
+
 | シグナル名 | 追加引数 | 発火タイミング | 用途 |
 |-----------|-----------|--------------|------|
 | `load-changed` | BlinkLoadEvent | ロード状態変化 (下記の表に注意) | プログレス表示、UI更新 |
@@ -32,7 +33,7 @@ BlinkWebView が発する **GObject シグナル 8 本**のリファレンスで
 | `new-window-requested` | url | `window.open()` / `target="_blank"` | 新規ウィンドウ要求の**通知** (制御は `decide-navigation` で、下記) |
 | `decide-navigation` | BlinkNavigationDecision* → gboolean | ページ発の移動・新しいウィンドウ | 行き先を**アプリが決める** (v1.2.3-build2 以降、下記) |
 | `message-received` | name, data (**2 引数**) | ページ JS からの `postMessage` | JS→C 連携 ([アプリ連携 API](./app-integration-api-ja.md)) |
-| `permission-request` | BlinkPermissionRequest* | ページが権限を要求 | 位置情報・通知等の許可判断 (既定は拒否・**同期応答必須**) |
+| `permission-request` | BlinkPermissionRequest* | ページが権限を要求 | 位置情報・通知等の許可判断 (既定は拒否。ハンドラの中で答えるか、参照を取って後から答える。1.2.3-build2 から) |
 | `render-path-changed` | path_id, result, gate_ms, seq (**4 引数**) | 描画経路スワップ完了 | `switch_render_path()` の結果通知 (v1.2.0-build9 以降) |
 | `context-menu` | BlinkContextMenu* → gboolean | 右クリックメニューを出す直前 | 項目を足す・自前のメニューに替える (1.2.8 以降、[右クリックメニュー API](./context-menu-api-ja.md)) |
 
@@ -96,6 +97,7 @@ typedef enum {
   (数値直書きの `if (ev == 3)` などは壊れます)
 
 ### 各値の実際の意味
+
 | 値 | 実際の発火条件 |
 |---|---|
 | `STARTED` | **`blink_web_view_load_uri()` / `load_html()` を呼んだとき**に同期発火。**それ以外では来ません** — リンククリック・`location.href`・`go_back()`/`go_forward()`/`reload()`・ページ側起点の遷移では発火しない (WebKitGTK との最大の非互換点) |
@@ -103,6 +105,7 @@ typedef enum {
 | `FINISHED` | **メインフレームの onload 完了**。iframe では来ない。pushState / fragment では来ない。履歴の戻る/進むがキャッシュ復元 (BFCache) だった場合も来ない |
 
 ### 操作別の発火パターン (実測)
+
 | 操作 | STARTED | COMMITTED | FINISHED | uri-changed |
 |---|---|---|---|---|
 | `load_uri()` (通常遷移) | ○ | ○ | ○ | ○ (2 回のことあり、下記) |
@@ -207,6 +210,7 @@ void user_function(BlinkWebView* web_view, gpointer user_data);
 で取得します。
 
 ### uri-changed の動作の詳細
+
 | 観点 | 動作 |
 |---|---|
 | 発火点 | ①`load_uri()` 呼び出し時 (同期) ②ナビゲーションのコミット時。redirect の途中経過では来ません |
@@ -216,6 +220,7 @@ void user_function(BlinkWebView* web_view, gpointer user_data);
 | `load_html()` | 発火しません |
 
 ### title-changed の動作の詳細
+
 | 観点 | 動作 |
 |---|---|
 | 発火条件 | ページの `<title>` 設定時・`document.title` の動的変更時 (メインフレームのみ) |
@@ -518,6 +523,7 @@ if (seq == 0)
 ```
 
 ### result の意味
+
 | 値 | 意味 | アプリの扱い |
 |---|---|---|
 | `"ok"` | 新経路で安定して描画している | 成功。`get_render_path()` も新経路を返す |
@@ -641,6 +647,7 @@ static void setup_signals(BlinkWebView *view, BrowserUI *ui) {
 ---
 
 ## WebKitGTK からの移行
+
 | WebKitGTK | BlinkGTK | 注意 |
 |---|---|---|
 | `load-changed` (STARTED) | `load-changed` (STARTED) | **非互換**: BlinkGTK の STARTED は `load_uri()`/`load_html()` を呼んだときだけ。リンククリック等では来ません — スピナー開始は STARTED に依存しない設計に |
@@ -650,11 +657,12 @@ static void setup_signals(BlinkWebView *view, BrowserUI *ui) {
 | `notify::title` / `notify::uri` | **そのまま使えます** | 移行はこれが最も簡単。専用シグナル (title-changed / uri-changed) は引数なしの点だけ注意 |
 | `create` (新規ウィンドウ) | `decide-navigation` + `blink_navigation_decision_create_view()` | v1.2.3-build2 以降。新しいビューを返し、`window.opener` を保つ。それより前は通知のみ (`new-window-requested`) |
 | `decide-policy` (NAVIGATION_ACTION / NEW_WINDOW_ACTION) | `decide-navigation` | v1.2.3-build2 以降。答えは use / ignore / open_external / open_in_view / create_view |
-| `permission-request` | `permission-request` | 同期応答必須 (WebKitGTK のような遅延応答は不可) |
+| `permission-request` | `permission-request` | ハンドラの中で答えるか、`blink_permission_request_ref()` で参照を取って後から答える (1.2.3-build2 から。WebKitGTK の遅延応答と同じ使い方ができる) |
 
 ---
 
 ## 制限事項まとめ
+
 | 項目 | 現状 |
 |---|---|
 | リダイレクトの検知 | 不可 (`BLINK_LOAD_REDIRECTED` は予約値) |
@@ -670,6 +678,7 @@ static void setup_signals(BlinkWebView *view, BrowserUI *ui) {
 - ナビゲーション操作 (`go_back` 等): [Navigation API](./navigation-api-ja.md)
 
 ## 変更履歴
+
 | バージョン | 変更 |
 |---|---|
 | v1.1.0 (2026-07-30) | エンジン実装の実測に基づき全面改訂。**title-changed / uri-changed のシグネチャを訂正 (引数なし — 旧版はクラッシュを招く誤記)**。BLINK_LOAD_REDIRECTED が発火しない事実、STARTED が API 呼び出し時のみの事実、load-failed の実発火条件 (コミットされない失敗のみ / -3 が最頻)、操作別発火パターン表、発火順序、無音ケース (ダウンロード・204) とスピナー対策、new-window-requested が通知専用である事実を明記 |

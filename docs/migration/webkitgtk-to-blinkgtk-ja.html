@@ -564,8 +564,14 @@ BlinkGTK に (まだ) 無いもの</h2>
 <ul>
 <li><strong>WebExtensions</strong> (WebProcess 内拡張の仕組み)</li>
 <li><strong>WebKitWebContext / WebKitNetworkSession
-相当の直接操作</strong> — プロキシ設定、<br />
-キャッシュ制御、独自のデータディレクトリ指定など</li>
+相当の直接操作のうち、プロキシ設定と<br />
+キャッシュの消去</strong> — API
+で行う手段はありません。なお、データの置き場は指定できます<br />
+(<code>--user-data-dir</code>・<code>BLINKGTK_PROFILE_DIR</code>、ビューごとなら
+<code>blink_web_view_new_with_profile()</code>)。<br />
+Cookie は
+<code>blink_web_view_get_cookies()</code>・<code>blink_web_view_set_cookie()</code>・<br />
+<code>blink_web_view_delete_all_cookies()</code> で扱えます</li>
 <li><strong>印刷</strong> — 印刷ダイアログは無い。PDF
 ファイルへの書き出しは 1.2.3-build2 から
 (<code>blink_web_view_print_to_pdf_with_options()</code>)</li>

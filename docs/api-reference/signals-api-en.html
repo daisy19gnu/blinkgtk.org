@@ -201,8 +201,9 @@ Integration API</a>)</td>
 <td><code>permission-request</code></td>
 <td>BlinkPermissionRequest*</td>
 <td>Page requests a permission</td>
-<td>Allow/deny geolocation, notifications, … (default deny,
-<strong>synchronous response required</strong>)</td>
+<td>Allow/deny geolocation, notifications, … (default deny; answer
+inside the handler, or take a reference and answer later, from
+1.2.3-build2)</td>
 </tr>
 <tr>
 <td><code>render-path-changed</code></td>
@@ -1361,8 +1362,9 @@ open_in_view / create_view</td>
 <tr>
 <td><code>permission-request</code></td>
 <td><code>permission-request</code></td>
-<td>Synchronous response required (no deferred answers as in
-WebKitGTK)</td>
+<td>Answer inside the handler, or take a reference with
+<code>blink_permission_request_ref()</code> and answer later (from
+1.2.3-build2; usable like WebKitGTK's deferred answer)</td>
 </tr>
 </tbody>
 </table>

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Chromium 147 → 154 — BlinkGTK に何が増えたか — BlinkGTK (Linux
+  <title>Chromium 147 → 159 — BlinkGTK に何が増えたか — BlinkGTK (Linux
 版)</title>
   <style>
     code{white-space: pre-wrap;}
@@ -24,11 +24,11 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="docs.css" />
-<meta name="description" content="BlinkGTK は Chromium のレンダリングエンジン Blink をそのまま載せています。つまり Chromium が新しい版で獲得した Web の能力は、BlinkGTK を新しい版に上げるとそのまま 手に入ります。この文書は、BlinkGTK がベースにしてきた Chromium 147・148・149・">
+<meta name="description" content="BlinkGTK は Chromium のレンダリングエンジン Blink をそのまま載せています。つまり Chromium が新しい版で獲得した Web の能力は、BlinkGTK を新しい版に上げるとそのまま 手に入ります。この文書は、BlinkGTK がベースにしてきた Chromium 147 から 159 ま">
 <link rel="canonical" href="https://blinkgtk.org/docs/chromium-feature-history-ja.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Chromium 147 → 154 — BlinkGTK に何が増えたか — BlinkGTK (Linux 版)">
-<meta property="og:description" content="BlinkGTK は Chromium のレンダリングエンジン Blink をそのまま載せています。つまり Chromium が新しい版で獲得した Web の能力は、BlinkGTK を新しい版に上げるとそのまま 手に入ります。この文書は、BlinkGTK がベースにしてきた Chromium 147・148・149・">
+<meta property="og:title" content="Chromium 147 → 159 — BlinkGTK に何が増えたか — BlinkGTK (Linux 版)">
+<meta property="og:description" content="BlinkGTK は Chromium のレンダリングエンジン Blink をそのまま載せています。つまり Chromium が新しい版で獲得した Web の能力は、BlinkGTK を新しい版に上げるとそのまま 手に入ります。この文書は、BlinkGTK がベースにしてきた Chromium 147 から 159 ま">
 <meta property="og:url" content="https://blinkgtk.org/docs/chromium-feature-history-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -44,7 +44,7 @@
   <a href="../index.html">BlinkGTK</a> ·
   <span class="langsw"><strong>日本語</strong> / <a href="chromium-feature-history-en.html" hreflang="en" lang="en">English</a></span>
 </div><div class="card doc"><p class="platbar" data-platform="linux">この頁は <strong>Linux 版</strong> (BlinkGTK) の説明です。Windows をお使いの方は <a href="windows-getting-started-ja.html">BlinkGTK for Windows の文書</a>へ。macOS 版の文書は準備中です。</p>
-<h1 id="chromium-147--154--blinkgtk-に何が増えたか">Chromium 147 → 154 —
+<h1 id="chromium-147--159--blinkgtk-に何が増えたか">Chromium 147 → 159 —
 BlinkGTK に何が増えたか</h1>
 <p>バージョン: 1.2.8-build4 / 言語: 日本語 | <a
 href="chromium-feature-history-en.html">English</a></p>
@@ -53,7 +53,7 @@ href="chromium-feature-history-en.html">English</a></p>
 <strong>Chromium が新しい版で獲得した Web の能力は、BlinkGTK
 を新しい版に上げるとそのまま<br />
 手に入ります</strong>。この文書は、BlinkGTK がベースにしてきた Chromium
-147・148・149・150・151・152・153・154<br />
+147 から 159 まで<br />
 の間で何が変わったのかを、実際にできるようになったことの側から辿ったものです。</p>
 <p>仕様書の抜粋ではありません。エンジンのソースツリーそのものを版ごとに突き合わせて<br />
 差分を取り、そこから読者に関係するものを選んでいます(取得方法は末尾に書きます)。</p>
@@ -114,8 +114,21 @@ href="chromium-feature-history-en.html">English</a></p>
 1 行に収まるはずのところ、<code>none</code> でも <code>allow-end</code>
 でも <strong>2 行のまま</strong>でした。</p>
 <p>つまり <code>CSS.supports('hanging-punctuation', ...)</code>
-を機能検出に使うと外します。<br />
-現時点では「使えない」前提で版面を組んでください。</p>
+を機能検出に使うと外します。</p>
+<p><strong>BlinkGTK 1.2.4 (Chromium 155) からは事情が違います。</strong>
+上流の Chromium では開発中の<br />
+ままでしたが、BlinkGTK は行末のぶら下げ
+(<code>hanging-punctuation: allow-end</code>) を当方の実装で<br />
+<strong>既定で有効</strong>にしました。1.2.8 でも、句読点が行末で 1
+字外へぶら下がり、収まる句読点・<br />
+禁則・border や padding
+のある要素は動かないことを、字の位置で確かめています。<br />
+使えるかどうかは <code>CSS.supports()</code> ではなく<br />
+<code>blink_gtk_has_typesetting_feature("hanging-punctuation:allow-end")</code>
+で確かめてください。<br />
+1.2.3 までの BlinkGTK では「使えない」前提で版面を組んでください。以下の
+149〜154 の<br />
+章は、その時点の状態を書いたものです。</p>
 <hr />
 <h2 id="全体像">全体像</h2>
 <p>8 つの版で、エンジンが持つ機能フラグは 1,103 → 1,222
@@ -1398,11 +1411,13 @@ id="158--159--webtransport-の機能が既定に入りprotected-audience-が取�
 <code>ruby-overhang</code>
 が既定になり、圏点の実装が整理されました。縦組みリーダーを作るなら、<br />
 151 ベースの BlinkGTK は明確に価値があります。</p>
-<p>ふたつ、<strong>ぶら下げ組版はまだ届いていません</strong>。プロパティは
+<p>ふたつ、<strong>ぶら下げ組版は上流からは届いていません</strong>。プロパティは
 149 で用意されましたが、<br />
-実装は 154 でも開発中のままです。JLReq
-の完全準拠にはこの一手が要ります。<br />
-BlinkGTK はここを継続課題として追っています。</p>
+実装は 154 でも開発中のままでした。そこで BlinkGTK は 1.2.4 (Chromium
+155) から、<br />
+行末のぶら下げ (<code>allow-end</code>)
+を当方の実装で既定で有効にしています (この表は上流の<br />
+Chromium の状態です)。</p>
 <p>最後の行の「縦組み多段の分割」は上流 Chromium にはない、BlinkGTK
 が独自に足している<br />
 機能です(縦組みで段組みを使ったときの分割処理)。Chromium
@@ -1484,8 +1499,11 @@ BlinkGTK はここを継続課題として追っています。</p>
 点と設定を変えた<br />
 13 通りが、153 の値とすべて一致しています。<br />
 「縦組みの行分割は 153 と同じ」と書いたのは、この実測によります。</p>
-<p>本文の記述はこの実測と一致しています。ぶら下げが使えないと書いたのは、<br />
-上流の宣言だけでなく<strong>実際のビルドでも無効</strong>だからです。</p>
+<p>本文の記述はこの実測と一致しています。151
+の時点でぶら下げが使えないと書いたのは、<br />
+上流の宣言だけでなく<strong>実際のビルドでも無効</strong>だったからです。BlinkGTK
+1.2.4 からは<br />
+有効にしています (冒頭の「この文書の読み方」)。</p>
 <p>各版のツリーからこの 2 ファイルを解析して「機能名 →
 状態」の対応表を作り、<br />
 隣り合う版どうしで差を取っています。本文で挙げた件数(既定で有効になった数、<br />

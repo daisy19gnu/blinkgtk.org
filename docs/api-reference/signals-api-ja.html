@@ -196,7 +196,8 @@ API</a>)</td>
 <td>BlinkPermissionRequest*</td>
 <td>ページが権限を要求</td>
 <td>位置情報・通知等の許可判断
-(既定は拒否・<strong>同期応答必須</strong>)</td>
+(既定は拒否。ハンドラの中で答えるか、参照を取って後から答える。1.2.3-build2
+から)</td>
 </tr>
 <tr>
 <td><code>render-path-changed</code></td>
@@ -1326,7 +1327,9 @@ open_in_view / create_view</td>
 <tr>
 <td><code>permission-request</code></td>
 <td><code>permission-request</code></td>
-<td>同期応答必須 (WebKitGTK のような遅延応答は不可)</td>
+<td>ハンドラの中で答えるか、<code>blink_permission_request_ref()</code>
+で参照を取って後から答える (1.2.3-build2 から。WebKitGTK
+の遅延応答と同じ使い方ができる)</td>
 </tr>
 </tbody>
 </table>

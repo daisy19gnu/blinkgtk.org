@@ -58,6 +58,7 @@ blink_web_view_set_fullscreen_handler(BLINK_WEB_VIEW(view), NULL, NULL);
    ください。
 
 ### ハンドラ未設定時の既定動作 (実測)
+
 | ページの要求 | ハンドラ未設定時の既定動作 |
 |---|---|
 | `alert()` | 表示されず、スクリプトはそのまま続行 |
@@ -71,6 +72,7 @@ blink_web_view_set_fullscreen_handler(BLINK_WEB_VIEW(view), NULL, NULL);
 | 全画面要求 (`requestFullscreen()`) | ページ側は**成功扱い** (要素はビュー内で拡大) だが、**ウィンドウは全画面化されない**中途半端な状態になる — ハンドラの実装を推奨 |
 
 ### 一覧
+
 | したいこと | API | 状態 |
 |---|---|---|
 | alert / confirm / prompt を自前 UI で | `blink_web_view_set_javascript_dialog_handler()` | 動作 |
@@ -125,6 +127,7 @@ void blink_web_view_set_javascript_dialog_handler(
 - `callback` に `NULL` を渡すと解除です
 
 ### 動作の詳細
+
 | 観点 | 動作 |
 |---|---|
 | スレッド | GTK メインスレッド。GTK ダイアログを直接開いてよい |
@@ -247,6 +250,7 @@ blink_web_view_file_chooser_response(view, paths);
 - 二重に呼んだ場合、2 回目は無視されます (安全)
 
 ### 動作の詳細と注意
+
 | 観点 | 動作 |
 |---|---|
 | パスの検証 | **一切行われません**。存在しないパスでも `change` イベントは発火し、ページが読み取ろうとした時点で初めて失敗します。相対パスは事実上機能しません — 必ず絶対パスを渡してください |
@@ -311,6 +315,7 @@ void blink_web_view_set_certificate_error_handler(
 外部の任意サイトを表示する用途では、既定のままが安全です。
 
 ### 動作の詳細
+
 | 観点 | 動作 |
 |---|---|
 | 応答方式 | **同期のみ**。ハンドラの戻り値で即決定され、後から応答する API はありません。ハンドラ実行中は UI スレッドが止まるため、**ダイアログを出してユーザーに聞く実装はできません** — 許可リスト等の即時判定にしてください |
@@ -365,6 +370,7 @@ gboolean blink_web_view_is_fullscreen(BlinkWebView* web_view);
 ```
 
 ### 動作の詳細
+
 | 観点 | 動作 |
 |---|---|
 | ハンドラ未設定時 | ページ側の `requestFullscreen()` は**成功扱い**になります (拒否されません)。要素はビュー内いっぱいに広がりますが、**GTK ウィンドウは全画面化されません** — この中途半端な状態を避けるため、動画等を扱うアプリではハンドラの実装を推奨します |
@@ -632,6 +638,7 @@ cc -o handlers-demo handlers-demo.c $(pkg-config --cflags --libs blinkgtk-0.1)
 ---
 
 ## 制限事項まとめ
+
 | 項目 | 現状 |
 |---|---|
 | ダウンロード | 1.2.3-build1 までは未配線 (無通知でキャンセル)。1.2.3-build2 から動作 |
@@ -652,6 +659,7 @@ cc -o handlers-demo handlers-demo.c $(pkg-config --cflags --libs blinkgtk-0.1)
 - Cookie・User-Agent: [Settings API](./settings-api-ja.md)
 
 ## 変更履歴
+
 | バージョン | 変更 |
 |---|---|
 | 2026-11-22 | beforeunload がハンドラに届くようにした (1.2.7-build2 の後の版)。既定動作表・動作の詳細・制限事項を更新 |

@@ -321,14 +321,21 @@ cp minimal-embedder "$BLINKGTK_PKG/lib/chromium/"
 配布されたサンプルバイナリは RUNPATH がビルド時パスに焼き込まれていることが
 あるため、パッケージを移動・差し替えて使う場合は自前ビルドが安全である。
 
-### (b) プロファイルは `~/.blink_gtk/` を全インスタンスで共有
+### (b) プロファイルの置き場は、指定しなければ `~/.blink_gtk/` を全プロセスで共有
 
-実測では、`--user-data-dir` を渡してもプロファイルは分離されず、
-`~/.blink_gtk/` が同一ユーザーの全 BlinkGTK プロセスで共有される。さらに
-ディスクへの永続化(localStorage 等)は SIGTERM などの正常終了経路でのみ
-行われ、SIGKILL や `_exit()` では失われる。テストで状態を汚した場合は
-`~/.blink_gtk/` 配下の該当データを手で消す運用になる。複数アプリの同時運用や
-プロファイル分離が要件なら、この挙動を前提に設計すること。
+何も指定しないと、プロファイル (Cookie・localStorage・キャッシュなど) の置き場は
+`~/.blink_gtk/` で、同じユーザーのすべての BlinkGTK のプロセスが共有します。
+プロセスごとに分けるには、次のどちらかで**絶対パス**を指定します (v1.2.1-build2 から)。
+相対パスは受け付けず、既定の場所を使います。
+
+1. 起動の引数 `--user-data-dir=<ディレクトリ>` (Chromium と同じ指定。こちらが優先)
+2. 環境変数 `BLINKGTK_PROFILE_DIR=<ディレクトリ>`
+
+1 つのプロセスの中でビューごとに分けるには `blink_web_view_new_with_profile()` を使います
+([Signals API の「view ごとに profile / cache を分ける」](./signals-api-ja.md))。
+
+ディスクへの書き込み (localStorage など) は、正常に終わるとき (SIGTERM など) に
+行われます。SIGKILL や `_exit()` で終わると失われることがあります。
 
 ### (c) `--no-sandbox --no-zygote` が必要な環境がある
 

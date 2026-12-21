@@ -510,19 +510,30 @@ RUNPATH / ライブラリ解決 — V8 snapshot mismatch で即座に異常終�
 <p>配布されたサンプルバイナリは RUNPATH
 がビルド時パスに焼き込まれていることが<br />
 あるため、パッケージを移動・差し替えて使う場合は自前ビルドが安全である。</p>
-<h3 id="b-プロファイルは-blink_gtk-を全インスタンスで共有">(b)
-プロファイルは <code>~/.blink_gtk/</code> を全インスタンスで共有</h3>
-<p>実測では、<code>--user-data-dir</code>
-を渡してもプロファイルは分離されず、<br />
-<code>~/.blink_gtk/</code> が同一ユーザーの全 BlinkGTK
-プロセスで共有される。さらに<br />
-ディスクへの永続化(localStorage 等)は SIGTERM
-などの正常終了経路でのみ<br />
-行われ、SIGKILL や <code>_exit()</code>
-では失われる。テストで状態を汚した場合は<br />
-<code>~/.blink_gtk/</code>
-配下の該当データを手で消す運用になる。複数アプリの同時運用や<br />
-プロファイル分離が要件なら、この挙動を前提に設計すること。</p>
+<h3
+id="b-プロファイルの置き場は指定しなければ-blink_gtk-を全プロセスで共有">(b)
+プロファイルの置き場は、指定しなければ <code>~/.blink_gtk/</code>
+を全プロセスで共有</h3>
+<p>何も指定しないと、プロファイル (Cookie・localStorage・キャッシュなど)
+の置き場は<br />
+<code>~/.blink_gtk/</code> で、同じユーザーのすべての BlinkGTK
+のプロセスが共有します。<br />
+プロセスごとに分けるには、次のどちらかで<strong>絶対パス</strong>を指定します
+(v1.2.1-build2 から)。<br />
+相対パスは受け付けず、既定の場所を使います。</p>
+<ol type="1">
+<li>起動の引数 <code>--user-data-dir=&lt;ディレクトリ&gt;</code>
+(Chromium と同じ指定。こちらが優先)</li>
+<li>環境変数 <code>BLINKGTK_PROFILE_DIR=&lt;ディレクトリ&gt;</code></li>
+</ol>
+<p>1 つのプロセスの中でビューごとに分けるには
+<code>blink_web_view_new_with_profile()</code> を使います<br />
+(<a href="./signals-api-ja.html">Signals API の「view ごとに profile /
+cache を分ける」</a>)。</p>
+<p>ディスクへの書き込み (localStorage など) は、正常に終わるとき
+(SIGTERM など) に<br />
+行われます。SIGKILL や <code>_exit()</code>
+で終わると失われることがあります。</p>
 <h3 id="c---no-sandbox---no-zygote-が必要な環境がある">(c)
 <code>--no-sandbox --no-zygote</code> が必要な環境がある</h3>
 <p>Chromium サンドボックスが構成できない環境(コンテナ、user namespace
