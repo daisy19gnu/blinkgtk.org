@@ -467,7 +467,7 @@ g_signal_connect(view, "download-started", G_CALLBACK(on_started), NULL);
 
 The engine keeps the `BlinkDownload` alive until it ends. Take a reference with `g_object_ref()` to use it afterwards.
 
-**What has been verified** (`release/scripts/check-download.sh`, with a local HTTP server):
+**What has been verified** (automated test, with a local HTTP server):
 
 - Returning a path creates a file there with matching content (compared by sha256); no partial file remains
 - `NULL` saves into the XDG download directory

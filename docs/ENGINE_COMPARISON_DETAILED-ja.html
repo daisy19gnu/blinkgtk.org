@@ -270,32 +270,64 @@ href="tutorials/python-tutorial-ja.html">Python
 のチュートリアル</a> にあります。</p>
 <h2 id="配布物の大きさ">配布物の大きさ</h2>
 <p>Chromium
-を抱える以上、<strong>小さくはありません</strong>。2026-10-14 に
-BlinkGTK 1.2.4-build4 の<br />
-tarball で実測した値です (1 MB = 1,000,000 バイト)。</p>
+を抱える以上、<strong>小さくはありません</strong>。2026-12-21 に
+BlinkGTK 1.2.8-build4 (Linux) と<br />
+BlinkGTK for Windows 1.2.8-build3 の配布物で測った値です (1 MB =
+1,000,000 バイト)。<br />
+大きさを書くのはこの節だけにして、ほかの頁からはここを案内しています。</p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>実測</th>
+<th>Linux</th>
+<th>大きさ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>tarball (tar.gz)</td>
-<td>約 229 MB</td>
+<td>約 243 MB</td>
 </tr>
 <tr>
-<td>展開後</td>
-<td>約 755 MB</td>
+<td>tarball の展開後</td>
+<td>約 758 MB</td>
 </tr>
 <tr>
 <td>共有ライブラリ</td>
-<td>516 本 (シンボリックリンクを除く) / 合計 約 722 MB</td>
+<td>513 本 (シンボリックリンクを除く) / 合計 約 729 MB</td>
 </tr>
 <tr>
 <td><code>libblinkgtk-0.1.so</code> 単体</td>
-<td>約 11 MB</td>
+<td>約 10 MB</td>
+</tr>
+<tr>
+<td>RPM (<code>blinkgtk-bin</code>)</td>
+<td>ファイル 約 158 MB、インストール後 約 671 MB</td>
+</tr>
+<tr>
+<td>DEB (<code>libblinkgtk-0.1-0</code>)</td>
+<td>ファイル 約 127 MB</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Windows (BlinkGTK for Windows)</th>
+<th>大きさ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>インストーラ (<code>setup.exe</code>)</td>
+<td>約 332 MB</td>
+</tr>
+<tr>
+<td>ZIP</td>
+<td>約 392 MB</td>
+</tr>
+<tr>
+<td>開発用 ZIP (ヘッダとライブラリ)</td>
+<td>約 14 MB</td>
 </tr>
 </tbody>
 </table>
@@ -306,8 +338,8 @@ CEF も同じ桁になります。</p>
 <p>メモリも同様で、Chromium がプロセスを分けて動くため <strong>WebView 1
 つあたり<br />
 数百 MB</strong> を見込む必要があります。</p>
-<p>配布形態は RPM (Fedora) / DEB (Debian・Ubuntu) / tarball
-を用意しています。<br />
+<p>配布形態は、Linux が RPM (Fedora)・DEB
+(Debian・Ubuntu)・tarball、Windows がインストーラと ZIP です。<br />
 tarball は展開したその場で動きます。</p>
 <h2 id="api-でできること">API でできること</h2>
 <p>主要な機能はおおむね揃っています。BlinkGTK

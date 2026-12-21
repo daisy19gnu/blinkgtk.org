@@ -274,31 +274,63 @@ href="tutorials/python-tutorial-en.html">Python
 tutorial</a> explains the steps.</p>
 <h2 id="how-big-it-is">How big it is</h2>
 <p>Carrying Chromium, it is <strong>not small</strong>. Measured on
-2026-10-14 with the<br />
-BlinkGTK 1.2.4-build4 tarball (1 MB = 1,000,000 bytes):</p>
+2026-12-21 with the BlinkGTK 1.2.8-build4 (Linux)<br />
+and BlinkGTK for Windows 1.2.8-build3 distributions (1 MB = 1,000,000
+bytes). Sizes are written only<br />
+in this section; other pages point here.</p>
 <table>
 <thead>
 <tr>
-<th></th>
-<th>Measured</th>
+<th>Linux</th>
+<th>Size</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>tarball (tar.gz)</td>
-<td>about 229 MB</td>
+<td>about 243 MB</td>
 </tr>
 <tr>
-<td>Unpacked</td>
-<td>about 755 MB</td>
+<td>tarball, unpacked</td>
+<td>about 758 MB</td>
 </tr>
 <tr>
 <td>Shared libraries</td>
-<td>516 files (excluding symbolic links), about 722 MB</td>
+<td>513 files (excluding symbolic links), about 729 MB</td>
 </tr>
 <tr>
 <td><code>libblinkgtk-0.1.so</code> alone</td>
-<td>about 11 MB</td>
+<td>about 10 MB</td>
+</tr>
+<tr>
+<td>RPM (<code>blinkgtk-bin</code>)</td>
+<td>about 158 MB as a file, about 671 MB installed</td>
+</tr>
+<tr>
+<td>DEB (<code>libblinkgtk-0.1-0</code>)</td>
+<td>about 127 MB as a file</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Windows (BlinkGTK for Windows)</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Installer (<code>setup.exe</code>)</td>
+<td>about 332 MB</td>
+</tr>
+<tr>
+<td>ZIP</td>
+<td>about 392 MB</td>
+</tr>
+<tr>
+<td>Development ZIP (headers and libraries)</td>
+<td>about 14 MB</td>
 </tr>
 </tbody>
 </table>
@@ -309,9 +341,9 @@ Chromium-based, CEF lands in the same order of magnitude.</p>
 <p>Memory is the same story: Chromium spreads its work over several
 processes, so<br />
 budget <strong>a few hundred MB per WebView</strong>.</p>
-<p>We ship RPM (Fedora), DEB (Debian / Ubuntu) and a tarball. The
-tarball runs from<br />
-wherever you unpack it.</p>
+<p>On Linux we ship RPM (Fedora), DEB (Debian / Ubuntu) and a tarball;
+on Windows, an installer and a ZIP.<br />
+The tarball runs from wherever you unpack it.</p>
 <h2 id="what-the-api-can-do">What the API can do</h2>
 <p>The major capabilities are all there. For BlinkGTK, the entry points
 are:</p>

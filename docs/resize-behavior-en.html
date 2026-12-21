@@ -264,12 +264,9 @@ calls, so<br />
 there is no performance penalty.</p>
 <hr />
 <h2 id="5-regression-detection">5. Regression Detection</h2>
-<p>BlinkGTK release builds are automatically verified by<br />
-<code>release/scripts/check-resize-follow.sh</code>:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> release/scripts/check-resize-follow.sh <span class="at">--tarball</span> blinkgtk-<span class="pp">*</span>.tar.gz</span></code></pre></div>
-<p>This confirms that a window resize from 1280x800 to 1600x1000
-triggers both<br />
+<p>Before each release, an automated test checks the following on the
+distributed packages.</p>
+<p>A window resize from 1280x800 to 1600x1000 must trigger both<br />
 the <code>size_allocate</code> vfunc and the Chromium view's bounds
 update. Failure to follow is a<br />
 release blocker.</p>

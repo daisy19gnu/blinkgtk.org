@@ -462,7 +462,7 @@ g_signal_connect(view, "download-started", G_CALLBACK(on_started), NULL);
 
 `BlinkDownload` は、終わるまではエンジンが保持します。終わった後も使うなら `g_object_ref()` してください。
 
-**確かめた範囲** (`release/scripts/check-download.sh`、手元の HTTP サーバで):
+**確かめた範囲** (自動の試験、手元の HTTP サーバで):
 
 - パスを返すと、そこに中身が一致するファイルができる (sha256 で照合)。途中のファイルは残らない
 - `NULL` で XDG の Download ディレクトリに保存される

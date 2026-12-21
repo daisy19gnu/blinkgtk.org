@@ -752,8 +752,7 @@ WebView を対象 URL へナビゲートし始めています</strong>。</p>
 始めたページのオリジン。分からなければ <code>NULL</code></li>
 </ul>
 <h3 id="確かめた範囲">確かめた範囲</h3>
-<p><code>release/scripts/check-navigation-decision.sh</code>
-で、次を確かめています (software 経路)。</p>
+<p>自動の試験で、次を確かめています (software 経路)。</p>
 <ul>
 <li>ハンドラ無しは v1.2.3-build1 までと同じ動作</li>
 <li><code>ignore</code>
@@ -1022,9 +1021,8 @@ deny の前に
 </table>
 <p><strong><code>"unknown"</code> が返るのは、Chromium
 側に新しい種別が増えて BlinkGTK が<br />
-追随していない場合だけです。</strong> その状態は<br />
-<code>release/scripts/check-permission-type-names.sh</code>
-が検出します。</p>
+追随していない場合だけです。</strong>
+その状態は、リリースの前の自動の試験が検出します。</p>
 <h4 id="カメラとマイク-v123-build2-以降">カメラとマイク (v1.2.3-build2
 以降)</h4>
 <p>ページが <code>getUserMedia({audio: true, video: true})</code>

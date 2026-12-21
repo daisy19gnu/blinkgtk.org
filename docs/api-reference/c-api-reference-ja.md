@@ -1129,30 +1129,41 @@ BLINKGTK_GPU_MODE=egl ./blinkgtk_browser
 *最終更新: 2026-03-25*
 
 <!-- FUNCTION-INDEX:BEGIN -->
-<!-- generated: python3 release/scripts/gen-api-function-index.py で再生成 -->
+<!-- ヘッダから自動で生成した索引。手で編集しない -->
 ## 全関数索引
 
-ヘッダ `blink_gtk.h` の公開関数のうち、利用者が使う 86 種の一覧です (2026-08-16 実測、ヘッダと突合)。詳細ページがあるものはリンクし、
+ヘッダ `blink_gtk.h` の公開関数の完全な一覧です (全 163 種、ヘッダから機械生成)。詳細ページがあるものはリンクし、
 本ページで説明しているものは「本ページ」と記します。
 
 | 関数 | 詳細 |
 |---|---|
-| `blink_web_view_new_container()` | [blink-web-view-ja.md](./blink-web-view-ja.md) (既存のアプリ向け。新しいアプリは `blink_web_view_new()`) |
-| `blink_gtk_init()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
-| `blink_gtk_run_main_loop()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
-| `blink_gtk_quit_main_loop()` | 本ページ |
-| `blink_gtk_shutdown()` | 本ページ |
-| `blink_gtk_set_devtools_locale()` | [devtools-api-ja.md](./devtools-api-ja.md) |
-| `blink_gtk_get_devtools_locale()` | [devtools-api-ja.md](./devtools-api-ja.md) |
-| `blink_gtk_set_icu_data_path()` | 本ページ |
-| `blink_gtk_set_resources_path()` | 本ページ |
-| `blink_web_view_new()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
-| `blink_web_view_new_with_gpu_mode()` | [settings-api-ja.md](./settings-api-ja.md) |
-| `blink_web_view_get_gpu_mode()` | [settings-api-ja.md](./settings-api-ja.md) |
-| `blink_web_view_load_uri()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
-| `blink_web_view_load_html()` | [signals-api-ja.md](./signals-api-ja.md) |
-| `blink_web_view_get_uri()` | 本ページ |
-| `blink_web_view_get_title()` | 本ページ |
+| `blink_web_view_get_type()` | [blink-web-view-ja.md](./blink-web-view-ja.md) |
+| `blink_web_view_new_container()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_load_event_get_type()` | 内部・実験的 (doc 対象外) |
+| `blink_load_error_get_type()` | 内部・実験的 (doc 対象外) |
+| `blink_gpu_mode_get_type()` | 内部・実験的 (doc 対象外) |
+| `blink_gtk_init()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_sandbox_init()` | 内部・実験的 (doc 対象外) |
+| `blink_gtk_init_with_sandbox()` | 内部・実験的 (doc 対象外) |
+| `blink_gtk_run_main_loop()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_quit_main_loop()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_application_run()` | 本ページ |
+| `blink_gtk_shutdown()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_set_devtools_locale()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_get_devtools_locale()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_set_icu_data_path()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_set_resources_path()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_web_view_new()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_web_view_new_with_profile()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_set_gpu_mode()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_web_view_new_with_gpu_mode()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_web_view_get_gpu_mode()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_web_view_load_uri()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_web_view_attach_to_external_surface()` | 内部・実験的 (doc 対象外) |
+| `blink_web_view_load_html()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_web_view_set_gl_widget()` | 内部・実験的 (doc 対象外) |
+| `blink_web_view_get_uri()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_web_view_get_title()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
 | `blink_web_view_go_back()` | [navigation-api-ja.md](./navigation-api-ja.md) |
 | `blink_web_view_go_forward()` | [navigation-api-ja.md](./navigation-api-ja.md) |
 | `blink_web_view_reload()` | [navigation-api-ja.md](./navigation-api-ja.md) |
@@ -1160,35 +1171,36 @@ BLINKGTK_GPU_MODE=egl ./blinkgtk_browser
 | `blink_web_view_can_go_back()` | [navigation-api-ja.md](./navigation-api-ja.md) |
 | `blink_web_view_can_go_forward()` | [navigation-api-ja.md](./navigation-api-ja.md) |
 | `blink_web_view_get_estimated_load_progress()` | 本ページ |
-| `blink_web_view_is_loading()` | 本ページ |
-| `blink_web_view_capture_screenshot()` | 本ページ |
-| `blink_web_view_capture_screenshot_async()` | 本ページ |
+| `blink_web_view_is_loading()` | [blink-web-view-ja.md](./blink-web-view-ja.md) |
+| `blink_web_view_capture_screenshot()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_web_view_capture_screenshot_async()` | [environment-variables-ja.md](./environment-variables-ja.md) |
 | `blink_web_view_inject_test_input()` | 本ページ |
+| `blink_content_policy_get_type()` | 内部・実験的 (doc 対象外) |
 | `blink_web_view_set_content_policy()` | [settings-api-ja.md](./settings-api-ja.md) |
 | `blink_web_view_get_content_policy()` | [settings-api-ja.md](./settings-api-ja.md) |
 | `blink_web_view_execute_javascript()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
 | `blink_web_view_set_canvas_size()` | 本ページ |
-| `blink_web_view_set_zoom_level()` | [page-search-zoom-ja.md](./page-search-zoom-ja.md) |
+| `blink_web_view_set_zoom_level()` | [blink-web-view-ja.md](./blink-web-view-ja.md) |
 | `blink_web_view_get_zoom_level()` | [page-search-zoom-ja.md](./page-search-zoom-ja.md) |
-| `blink_gtk_set_accessibility_enabled()` | [accessibility-api-ja.md](./accessibility-api-ja.md) |
-| `blink_gtk_get_accessibility_enabled()` | [accessibility-api-ja.md](./accessibility-api-ja.md) |
-| `blink_web_view_get_accessibility_enabled()` | [accessibility-api-ja.md](./accessibility-api-ja.md) |
 | `blink_web_view_set_javascript_dialog_handler()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
 | `blink_web_view_set_file_chooser_handler()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
-| `blink_context_menu_get_menu()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
-| `blink_context_menu_get_context()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
-| `blink_context_menu_get_link_uri()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
-| `blink_context_menu_get_image_uri()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
-| `blink_context_menu_get_selected_text()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
-| `blink_context_menu_get_position()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
 | `blink_web_view_file_chooser_response()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_gtk_register_scheme()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
 | `blink_web_view_set_download_handler()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_download_get_type()` | 内部・実験的 (doc 対象外) |
+| `blink_download_get_uri()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_download_get_destination()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_download_get_received_bytes()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_download_get_total_bytes()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_download_get_state()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_download_get_error_message()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_download_cancel()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
 | `blink_web_view_set_certificate_error_handler()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
 | `blink_web_view_set_javascript_enabled()` | [navigation-api-ja.md](./navigation-api-ja.md) |
 | `blink_web_view_set_images_enabled()` | [settings-api-ja.md](./settings-api-ja.md) |
 | `blink_web_view_set_local_storage_enabled()` | [settings-api-ja.md](./settings-api-ja.md) |
 | `blink_web_view_set_default_font_size()` | [page-search-zoom-ja.md](./page-search-zoom-ja.md) |
-| `blink_web_view_set_default_encoding()` | 本ページ |
+| `blink_web_view_set_default_encoding()` | [settings-api-ja.md](./settings-api-ja.md) |
 | `blink_web_view_get_javascript_enabled()` | [settings-api-ja.md](./settings-api-ja.md) |
 | `blink_web_view_get_images_enabled()` | [settings-api-ja.md](./settings-api-ja.md) |
 | `blink_web_view_get_local_storage_enabled()` | [settings-api-ja.md](./settings-api-ja.md) |
@@ -1214,6 +1226,18 @@ BLINKGTK_GPU_MODE=egl ./blinkgtk_browser
 | `blink_web_view_get_permission_state()` | [signals-api-ja.md](./signals-api-ja.md) |
 | `blink_web_view_set_permission_state()` | [signals-api-ja.md](./signals-api-ja.md) |
 | `blink_web_view_clear_permission_states()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_get_decision_type()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_get_uri()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_get_disposition()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_is_user_gesture()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_get_initiator_origin()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_use()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_ignore()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_open_external()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_open_in_view()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_create_view()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_ref()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_navigation_decision_unref()` | [signals-api-ja.md](./signals-api-ja.md) |
 | `blink_web_view_set_cookie()` | 本ページ |
 | `blink_web_view_set_user_agent()` | [settings-api-ja.md](./settings-api-ja.md) |
 | `blink_web_view_get_user_agent()` | [settings-api-ja.md](./settings-api-ja.md) |
@@ -1221,36 +1245,59 @@ BLINKGTK_GPU_MODE=egl ./blinkgtk_browser
 | `blink_web_view_auth_response()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
 | `blink_web_view_auth_is_retry()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
 | `blink_web_view_register_custom_scheme()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
-| `blink_web_view_register_custom_scheme_full()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
+| `blink_web_view_register_custom_scheme_full()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
 | `blink_web_view_inject_user_script()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
 | `blink_web_view_inject_user_stylesheet()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
+| `blink_presentation_policy_get_type()` | 内部・実験的 (doc 対象外) |
+| `blink_web_view_set_presentation_policy()` | 本ページ |
 | `blink_web_view_remove_all_user_scripts()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
-| `blink_web_view_print_to_pdf()` | 本ページ (1.2.3-build2 から PDF を書き出す) |
-| `blink_web_view_print_to_pdf_with_options()` | 本ページ (1.2.3-build2 以降) |
-| `blink_pdf_options_new()` ほか `blink_pdf_options_*` | 本ページ (1.2.3-build2 以降) |
-| `blink_web_view_set_fullscreen_handler()` | 本ページ |
-| `blink_web_view_exit_fullscreen()` | 本ページ |
-| `blink_web_view_is_fullscreen()` | 本ページ |
+| `blink_web_view_print_to_pdf()` | 本ページ |
+| `blink_pdf_options_get_type()` | 内部・実験的 (doc 対象外) |
+| `blink_pdf_options_new()` | 本ページ |
+| `blink_pdf_options_free()` | 本ページ |
+| `blink_pdf_options_set_landscape()` | 本ページ |
+| `blink_pdf_options_set_print_background()` | 本ページ |
+| `blink_pdf_options_set_paper_size()` | 本ページ |
+| `blink_pdf_options_set_margins()` | 本ページ |
+| `blink_pdf_options_set_page_ranges()` | 本ページ |
+| `blink_pdf_options_set_prefer_css_page_size()` | 本ページ |
+| `blink_web_view_print_to_pdf_with_options()` | 本ページ |
+| `blink_web_view_set_fullscreen_handler()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_web_view_exit_fullscreen()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
+| `blink_web_view_is_fullscreen()` | [ui-handlers-api-ja.md](./ui-handlers-api-ja.md) |
 | `blink_web_view_open_devtools()` | [devtools-api-ja.md](./devtools-api-ja.md) |
 | `blink_web_view_close_devtools()` | [devtools-api-ja.md](./devtools-api-ja.md) |
 | `blink_web_view_get_devtools_url()` | [devtools-api-ja.md](./devtools-api-ja.md) |
-| `blink_web_view_register_message_handler()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
+| `blink_web_view_queue_draw()` | 内部・実験的 (doc 対象外) |
+| `blink_web_view_set_frame_data()` | 内部・実験的 (doc 対象外) |
+| `blink_web_view_register_message_handler()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
 | `blink_web_view_unregister_message_handler()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
 | `blink_web_view_send_message_to_page()` | [app-integration-api-ja.md](./app-integration-api-ja.md) |
-| `blink_gtk_get_version()` | 本ページ |
-| `blink_gtk_get_chromium_version()` | 本ページ |
-| `blink_gtk_get_build()` | 本ページ (v1.2.2 以降) |
-| `blink_gtk_get_version_full()` | 本ページ (v1.2.2 以降) |
-| `blink_gtk_trace_mark()` | 本ページ (v1.2.3 以降) |
-| `blink_gtk_set_update_check()` | 本ページ (v1.2.4 以降) |
-| `blink_gtk_has_typesetting_feature()` | 本ページ (v1.2.4 以降) |
-| `blink_gtk_application_run()` | [アプリ統合ガイド](../consumer-integration-guide-ja.md) (v1.2.0-build9 以降) |
-| `blink_web_view_set_presentation_policy()` | [環境変数リファレンス](./environment-variables-ja.md) の「提示ポリシー」 (v1.2.0-build9 以降) |
-| `blink_web_view_switch_render_path()` | [signals-api-ja.md](./signals-api-ja.md) の render-path-changed (v1.2.0-build9 以降) |
-| `blink_web_view_get_render_path()` | 同上 (v1.2.0-build9 以降) |
+| `blink_gtk_get_version()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_get_chromium_version()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_get_build()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_get_version_full()` | [01-overview-lifecycle-ja.md](./01-overview-lifecycle-ja.md) |
+| `blink_gtk_set_update_check()` | [environment-variables-ja.md](./environment-variables-ja.md) |
+| `blink_gtk_has_typesetting_feature()` | 本ページ |
+| `blink_gtk_get_profile_path()` | [signals-api-ja.md](./signals-api-ja.md) |
+| `blink_gtk_get_profile_source()` | 本ページ |
+| `blink_gtk_get_im_module()` | [environment-variables-ja.md](./environment-variables-ja.md) |
+| `blink_gtk_trace_mark()` | 本ページ |
+| `blink_gtk_is_sandboxed()` | [environment-variables-ja.md](./environment-variables-ja.md) |
+| `blink_web_view_switch_render_path()` | [render-path-handoff-ja.md](./render-path-handoff-ja.md) |
+| `blink_web_view_get_render_path()` | [render-path-handoff-ja.md](./render-path-handoff-ja.md) |
 | `blink_web_view_export_handoff_meta()` | [render-path-handoff-ja.md](./render-path-handoff-ja.md) |
 | `blink_web_view_import_handoff_meta()` | [render-path-handoff-ja.md](./render-path-handoff-ja.md) |
 | `blink_handoff_meta_serialize()` | [render-path-handoff-ja.md](./render-path-handoff-ja.md) |
 | `blink_handoff_meta_deserialize()` | [render-path-handoff-ja.md](./render-path-handoff-ja.md) |
 | `blink_handoff_meta_free()` | [render-path-handoff-ja.md](./render-path-handoff-ja.md) |
+| `blink_gtk_set_accessibility_enabled()` | [accessibility-api-ja.md](./accessibility-api-ja.md) |
+| `blink_gtk_get_accessibility_enabled()` | [accessibility-api-ja.md](./accessibility-api-ja.md) |
+| `blink_web_view_get_accessibility_enabled()` | [accessibility-api-ja.md](./accessibility-api-ja.md) |
+| `blink_context_menu_get_menu()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
+| `blink_context_menu_get_context()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
+| `blink_context_menu_get_link_uri()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
+| `blink_context_menu_get_image_uri()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
+| `blink_context_menu_get_selected_text()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
+| `blink_context_menu_get_position()` | [context-menu-api-ja.md](./context-menu-api-ja.md) |
 <!-- FUNCTION-INDEX:END -->

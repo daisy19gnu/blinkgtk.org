@@ -323,7 +323,7 @@ g_signal_connect(view, "decide-navigation", G_CALLBACK(on_decide), NULL);
 
 ### What has been verified
 
-`release/scripts/check-navigation-decision.sh` verifies the following (software path).
+An automated test verifies the following (software path).
 
 - With no handler, the behaviour is the same as up to v1.2.3-build1
 - `ignore` stops both a new window and a link in the same view
@@ -446,8 +446,7 @@ Input and devices:
 | `"web-app-installation"` | Install as an application |
 
 **`"unknown"` is returned only when Chromium gained a kind that BlinkGTK has
-not caught up with yet.** `release/scripts/check-permission-type-names.sh`
-detects that state.
+not caught up with yet.** An automated test run before each release detects that state.
 
 #### Camera and microphone (v1.2.3-build2 and later)
 

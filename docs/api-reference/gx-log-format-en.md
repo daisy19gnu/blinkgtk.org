@@ -72,6 +72,5 @@ as "nothing was displayed" when in fact everything was.
 
 ## This table is generated from the implementation
 
-The table above is produced by `release/scripts/gen-gx-log-format.sh` from the
-format strings in the source. A hand-copied table drifts from the code, so it is
+The table above is generated from the format strings in the source. A hand-copied table drifts from the code, so it is
 a generated artifact.

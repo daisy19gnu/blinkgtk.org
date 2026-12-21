@@ -822,6 +822,20 @@ upstream Chromium</li>
 <span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>  <span class="co">/* apply hanging-punctuation: allow-end to the text */</span></span>
 <span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <hr />
+<h2 id="deprecated-api">Deprecated API</h2>
+<p>These still work, but <strong>do not use them in new code</strong>.
+They produce a warning at compile time.</p>
+<h3 id="blink_web_view_load_url">blink_web_view_load_url()</h3>
+<p>Use <code>blink_web_view_load_uri()</code> instead. It is marked
+<code>G_DEPRECATED_FOR(blink_web_view_load_uri)</code>.</p>
+<h3 id="blink_web_view_get_url">blink_web_view_get_url()</h3>
+<p>Use <code>blink_web_view_get_uri()</code> instead. It is marked
+<code>G_DEPRECATED_FOR(blink_web_view_get_uri)</code>.<br />
+The caller frees the return value with <code>g_free()</code> (the return
+value of <code>get_uri()</code> is not freed).</p>
+<p>Existing code does not need to be rewritten in a hurry. If a removal
+is ever planned, it will be<br />
+announced in the release notes beforehand.</p>
 <h2 id="complete-sample-program">Complete Sample Program</h2>
 <div class="sourceCode" id="cb47"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;blink_gtk/blink_gtk.h&gt;</span></span>
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;gtk/gtk.h&gt;</span></span>
@@ -1072,84 +1086,13 @@ id="blink_web_view_delete_all_cookies">blink_web_view_delete_all_cookies()</h3>
 <hr />
 <!-- FUNCTION-INDEX:BEGIN -->
 
-<!-- generated: regenerate with python3 release/scripts/gen-api-function-index.py -->
+<!-- generated from the header; do not edit by hand -->
 
-<h2 id="pdf-output">PDF output</h2>
-<p>Writes the current page to a PDF file (since 1.2.3-build2).</p>
-<div class="sourceCode" id="cb57"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> on_pdf<span class="op">(</span>gboolean ok<span class="op">,</span> <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> path<span class="op">,</span> <span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> error<span class="op">,</span> gpointer data<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>ok<span class="op">)</span> g_print<span class="op">(</span><span class="st">&quot;written: </span><span class="sc">%s\n</span><span class="st">&quot;</span><span class="op">,</span> path<span class="op">);</span></span>
-<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span>    g_print<span class="op">(</span><span class="st">&quot;could not write: </span><span class="sc">%s\n</span><span class="st">&quot;</span><span class="op">,</span> error <span class="op">?</span> error <span class="op">:</span> <span class="st">&quot;(no reason)&quot;</span><span class="op">);</span></span>
-<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> save_as_a4<span class="op">(</span>BlinkWebView<span class="op">*</span> view<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>  BlinkPdfOptions<span class="op">*</span> o <span class="op">=</span> blink_pdf_options_new<span class="op">();</span></span>
-<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>  blink_pdf_options_set_paper_size<span class="op">(</span>o<span class="op">,</span> <span class="fl">8.27</span><span class="op">,</span> <span class="fl">11.69</span><span class="op">);</span>    <span class="co">/* A4, in inches */</span></span>
-<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a>  blink_pdf_options_set_margins<span class="op">(</span>o<span class="op">,</span> <span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.5</span><span class="op">);</span></span>
-<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a>  blink_pdf_options_set_print_background<span class="op">(</span>o<span class="op">,</span> TRUE<span class="op">);</span></span>
-<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>  blink_web_view_print_to_pdf_with_options<span class="op">(</span>view<span class="op">,</span> <span class="st">&quot;/tmp/page.pdf&quot;</span><span class="op">,</span> o<span class="op">,</span> on_pdf<span class="op">,</span> NULL<span class="op">);</span></span>
-<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a>  blink_pdf_options_free<span class="op">(</span>o<span class="op">);</span>   <span class="co">/* may be freed right away (it is copied) */</span></span>
-<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<ul>
-<li><strong>The callback runs after the PDF has been written to the
-file.</strong> If it cannot be<br />
-produced or written, the callback gets <code>FALSE</code> and the
-reason.</li>
-<li>Lengths are in inches. Anything not set uses the default<br />
-(US Letter, portrait, 10 mm margins, no background, all pages).</li>
-<li>For landscape, call
-<code>blink_pdf_options_set_landscape(o, TRUE)</code>.</li>
-<li>Page ranges look like
-<code>blink_pdf_options_set_page_ranges(o, "1-3,5")</code>.</li>
-<li><code>blink_pdf_options_set_prefer_css_page_size(o, TRUE)</code>
-uses the size from the page's<br />
-CSS <code>@page</code> rule.</li>
-<li>A view with <code>BLINK_CONTENT_POLICY_NO_PRINT</code> writes
-nothing and gets <code>FALSE</code>.</li>
-<li>Header and footer lines (date, URL, page number) are not printed,
-and there is no print dialog.</li>
-<li>The existing <code>blink_web_view_print_to_pdf()</code> also writes
-the PDF since 1.2.3-build2.<br />
-Up to 1.2.3-build1 it called <code>window.print()</code> and reported
-success immediately,<br />
-without writing a file.</li>
-<li>PDF output needs the CUPS library (<code>libcups.so.2</code>) since
-1.2.3-build2. The RPM and DEB<br />
-packages pull it in; with the tarball, install it as described in the
-installation guide.</li>
-</ul>
-<p><strong>Vertical pages (measured on 2026-09-25):</strong> vertical
-text, ruby, emphasis marks and<br />
-tate-chu-yoko come out in the PDF, and a page with
-<code>writing-mode: vertical-rl</code> on <code>html</code><br />
-is split across pages (a 60-paragraph text went onto 4 pages). However,
-<strong>text inside a<br />
-scrolling container (<code>overflow: auto</code> and the like) is not
-split into pages</strong>: only the<br />
-part visible in the container goes onto one page. If a page puts its
-text in a<br />
-container that scrolls sideways, remove the container's
-<code>overflow</code> and height in a print<br />
-stylesheet (<code>@media print</code>) before writing the PDF.</p>
-<h2 id="deprecated-apis">Deprecated APIs</h2>
-<p>These still work, but <strong>do not use them in new code</strong>.
-The compiler will warn<br />
-you.</p>
-<h3 id="blink_web_view_load_url">blink_web_view_load_url()</h3>
-<p>Use <code>blink_web_view_load_uri()</code> instead.<br />
-It carries <code>G_DEPRECATED_FOR(blink_web_view_load_uri)</code>.</p>
-<h3 id="blink_web_view_get_url">blink_web_view_get_url()</h3>
-<p>Use <code>blink_web_view_get_uri()</code> instead.<br />
-It carries <code>G_DEPRECATED_FOR(blink_web_view_get_uri)</code>.<br />
-Free its result with <code>g_free()</code> (the result of
-<code>get_uri()</code> is not freed by the caller).</p>
-<p>There is no hurry to rewrite existing code. If we ever schedule their
-removal,<br />
-we will say so in the release notes first.</p>
 <h2 id="complete-function-index">Complete function index</h2>
-<p>The 86 functions in <code>blink_gtk.h</code> that you would actually
-call (verified against the header, 2026-08-16). Where a dedicated
-page<br />
-exists it is linked; otherwise the entry says "this page".</p>
+<p>The complete list of public functions in <code>blink_gtk.h</code>
+(163 functions, generated from the header). Functions with a<br />
+dedicated page are linked; ones explained here are marked "this
+page".</p>
 <table>
 <thead>
 <tr>
@@ -1159,74 +1102,130 @@ exists it is linked; otherwise the entry says "this page".</p>
 </thead>
 <tbody>
 <tr>
+<td><code>blink_web_view_get_type()</code></td>
+<td><a href="./blink-web-view-en.html">blink-web-view-en.md</a></td>
+</tr>
+<tr>
 <td><code>blink_web_view_new_container()</code></td>
-<td><a href="./blink-web-view-en.html">blink-web-view-en.md</a> (for
-existing applications; new applications use
-<code>blink_web_view_new()</code>)</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_load_event_get_type()</code></td>
+<td>internal / experimental</td>
+</tr>
+<tr>
+<td><code>blink_load_error_get_type()</code></td>
+<td>internal / experimental</td>
+</tr>
+<tr>
+<td><code>blink_gpu_mode_get_type()</code></td>
+<td>internal / experimental</td>
 </tr>
 <tr>
 <td><code>blink_gtk_init()</code></td>
 <td><a
-href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_gtk_sandbox_init()</code></td>
+<td>internal / experimental</td>
+</tr>
+<tr>
+<td><code>blink_gtk_init_with_sandbox()</code></td>
+<td>internal / experimental</td>
 </tr>
 <tr>
 <td><code>blink_gtk_run_main_loop()</code></td>
 <td><a
-href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_quit_main_loop()</code></td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_gtk_application_run()</code></td>
 <td>this page</td>
 </tr>
 <tr>
 <td><code>blink_gtk_shutdown()</code></td>
-<td>this page</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_set_devtools_locale()</code></td>
-<td><a href="./devtools-api-en.html">devtools-api-en.md</a></td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_get_devtools_locale()</code></td>
-<td><a href="./devtools-api-en.html">devtools-api-en.md</a></td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_set_icu_data_path()</code></td>
-<td>this page</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_set_resources_path()</code></td>
-<td>this page</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_new()</code></td>
 <td><a
-href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_web_view_new_with_profile()</code></td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_gtk_set_gpu_mode()</code></td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_new_with_gpu_mode()</code></td>
-<td><a href="./settings-api-en.html">settings-api-en.md</a></td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_get_gpu_mode()</code></td>
-<td><a href="./settings-api-en.html">settings-api-en.md</a></td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_load_uri()</code></td>
 <td><a
-href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_web_view_attach_to_external_surface()</code></td>
+<td>internal / experimental</td>
 </tr>
 <tr>
 <td><code>blink_web_view_load_html()</code></td>
-<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_web_view_set_gl_widget()</code></td>
+<td>internal / experimental</td>
 </tr>
 <tr>
 <td><code>blink_web_view_get_uri()</code></td>
-<td>this page</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_get_title()</code></td>
-<td>this page</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_go_back()</code></td>
@@ -1258,19 +1257,25 @@ href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_is_loading()</code></td>
-<td>this page</td>
+<td><a href="./blink-web-view-en.html">blink-web-view-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_capture_screenshot()</code></td>
-<td>this page</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_capture_screenshot_async()</code></td>
-<td>this page</td>
+<td><a
+href="./environment-variables-en.html">environment-variables-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_inject_test_input()</code></td>
 <td>this page</td>
+</tr>
+<tr>
+<td><code>blink_content_policy_get_type()</code></td>
+<td>internal / experimental</td>
 </tr>
 <tr>
 <td><code>blink_web_view_set_content_policy()</code></td>
@@ -1291,23 +1296,11 @@ href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_set_zoom_level()</code></td>
-<td><a href="./page-search-zoom-en.html">page-search-zoom-en.md</a></td>
+<td><a href="./blink-web-view-en.html">blink-web-view-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_get_zoom_level()</code></td>
 <td><a href="./page-search-zoom-en.html">page-search-zoom-en.md</a></td>
-</tr>
-<tr>
-<td><code>blink_gtk_set_accessibility_enabled()</code></td>
-<td><a href="./accessibility-api-en.html">accessibility-api-en.md</a></td>
-</tr>
-<tr>
-<td><code>blink_gtk_get_accessibility_enabled()</code></td>
-<td><a href="./accessibility-api-en.html">accessibility-api-en.md</a></td>
-</tr>
-<tr>
-<td><code>blink_web_view_get_accessibility_enabled()</code></td>
-<td><a href="./accessibility-api-en.html">accessibility-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_set_javascript_dialog_handler()</code></td>
@@ -1318,35 +1311,48 @@ href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 <td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
 </tr>
 <tr>
-<td><code>blink_context_menu_get_menu()</code></td>
-<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
-</tr>
-<tr>
-<td><code>blink_context_menu_get_context()</code></td>
-<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
-</tr>
-<tr>
-<td><code>blink_context_menu_get_link_uri()</code></td>
-<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
-</tr>
-<tr>
-<td><code>blink_context_menu_get_image_uri()</code></td>
-<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
-</tr>
-<tr>
-<td><code>blink_context_menu_get_selected_text()</code></td>
-<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
-</tr>
-<tr>
-<td><code>blink_context_menu_get_position()</code></td>
-<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
-</tr>
-<tr>
 <td><code>blink_web_view_file_chooser_response()</code></td>
 <td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
 </tr>
 <tr>
+<td><code>blink_gtk_register_scheme()</code></td>
+<td><a
+href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
+</tr>
+<tr>
 <td><code>blink_web_view_set_download_handler()</code></td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_download_get_type()</code></td>
+<td>internal / experimental</td>
+</tr>
+<tr>
+<td><code>blink_download_get_uri()</code></td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_download_get_destination()</code></td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_download_get_received_bytes()</code></td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_download_get_total_bytes()</code></td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_download_get_state()</code></td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_download_get_error_message()</code></td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_download_cancel()</code></td>
 <td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
 </tr>
 <tr>
@@ -1371,7 +1377,7 @@ href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_set_default_encoding()</code></td>
-<td>this page</td>
+<td><a href="./settings-api-en.html">settings-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_get_javascript_enabled()</code></td>
@@ -1474,6 +1480,54 @@ href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 <td><a href="./signals-api-en.html">signals-api-en.md</a></td>
 </tr>
 <tr>
+<td><code>blink_navigation_decision_get_decision_type()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_get_uri()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_get_disposition()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_is_user_gesture()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_get_initiator_origin()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_use()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_ignore()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_open_external()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_open_in_view()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_create_view()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_ref()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_navigation_decision_unref()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
+</tr>
+<tr>
 <td><code>blink_web_view_set_cookie()</code></td>
 <td>this page</td>
 </tr>
@@ -1505,7 +1559,7 @@ href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 <tr>
 <td><code>blink_web_view_register_custom_scheme_full()</code></td>
 <td><a
-href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_inject_user_script()</code></td>
@@ -1518,34 +1572,73 @@ href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 </tr>
 <tr>
+<td><code>blink_presentation_policy_get_type()</code></td>
+<td>internal / experimental</td>
+</tr>
+<tr>
+<td><code>blink_web_view_set_presentation_policy()</code></td>
+<td>this page</td>
+</tr>
+<tr>
 <td><code>blink_web_view_remove_all_user_scripts()</code></td>
 <td><a
 href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_print_to_pdf()</code></td>
-<td>this page (writes the PDF since 1.2.3-build2)</td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_pdf_options_get_type()</code></td>
+<td>internal / experimental</td>
+</tr>
+<tr>
+<td><code>blink_pdf_options_new()</code></td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_pdf_options_free()</code></td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_pdf_options_set_landscape()</code></td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_pdf_options_set_print_background()</code></td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_pdf_options_set_paper_size()</code></td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_pdf_options_set_margins()</code></td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_pdf_options_set_page_ranges()</code></td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_pdf_options_set_prefer_css_page_size()</code></td>
+<td>this page</td>
 </tr>
 <tr>
 <td><code>blink_web_view_print_to_pdf_with_options()</code></td>
-<td>this page (since 1.2.3-build2)</td>
-</tr>
-<tr>
-<td><code>blink_pdf_options_new()</code> and the other
-<code>blink_pdf_options_*</code></td>
-<td>this page (since 1.2.3-build2)</td>
+<td>this page</td>
 </tr>
 <tr>
 <td><code>blink_web_view_set_fullscreen_handler()</code></td>
-<td>this page</td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_exit_fullscreen()</code></td>
-<td>this page</td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_is_fullscreen()</code></td>
-<td>this page</td>
+<td><a href="./ui-handlers-api-en.html">ui-handlers-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_open_devtools()</code></td>
@@ -1560,9 +1653,17 @@ href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 <td><a href="./devtools-api-en.html">devtools-api-en.md</a></td>
 </tr>
 <tr>
+<td><code>blink_web_view_queue_draw()</code></td>
+<td>internal / experimental</td>
+</tr>
+<tr>
+<td><code>blink_web_view_set_frame_data()</code></td>
+<td>internal / experimental</td>
+</tr>
+<tr>
 <td><code>blink_web_view_register_message_handler()</code></td>
 <td><a
-href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_unregister_message_handler()</code></td>
@@ -1576,51 +1677,64 @@ href="./app-integration-api-en.html">app-integration-api-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_get_version()</code></td>
-<td>this page</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_get_chromium_version()</code></td>
-<td>this page</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_get_build()</code></td>
-<td>this page (since v1.2.2)</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_get_version_full()</code></td>
-<td>this page (since v1.2.2)</td>
-</tr>
-<tr>
-<td><code>blink_gtk_trace_mark()</code></td>
-<td>this page (since v1.2.3)</td>
+<td><a
+href="./01-overview-lifecycle-en.html">01-overview-lifecycle-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_set_update_check()</code></td>
-<td>this page (since v1.2.4)</td>
+<td><a
+href="./environment-variables-en.html">environment-variables-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_gtk_has_typesetting_feature()</code></td>
-<td>this page (since v1.2.4)</td>
+<td>this page</td>
 </tr>
 <tr>
-<td><code>blink_gtk_application_run()</code></td>
-<td><a href="../consumer-integration-guide-en.html">App integration
-guide</a> (v1.2.0-build9+)</td>
+<td><code>blink_gtk_get_profile_path()</code></td>
+<td><a href="./signals-api-en.html">signals-api-en.md</a></td>
 </tr>
 <tr>
-<td><code>blink_web_view_set_presentation_policy()</code></td>
-<td>"Presentation policy" in the <a
-href="./environment-variables-en.html">environment variables reference</a>
-(v1.2.0-build9+)</td>
+<td><code>blink_gtk_get_profile_source()</code></td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_gtk_get_im_module()</code></td>
+<td><a
+href="./environment-variables-en.html">environment-variables-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_gtk_trace_mark()</code></td>
+<td>this page</td>
+</tr>
+<tr>
+<td><code>blink_gtk_is_sandboxed()</code></td>
+<td><a
+href="./environment-variables-en.html">environment-variables-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_switch_render_path()</code></td>
-<td>render-path-changed in <a
-href="./signals-api-en.html">signals-api-en.md</a> (v1.2.0-build9+)</td>
+<td><a
+href="./render-path-handoff-en.html">render-path-handoff-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_get_render_path()</code></td>
-<td>Same page (v1.2.0-build9+)</td>
+<td><a
+href="./render-path-handoff-en.html">render-path-handoff-en.md</a></td>
 </tr>
 <tr>
 <td><code>blink_web_view_export_handoff_meta()</code></td>
@@ -1646,6 +1760,42 @@ href="./render-path-handoff-en.html">render-path-handoff-en.md</a></td>
 <td><code>blink_handoff_meta_free()</code></td>
 <td><a
 href="./render-path-handoff-en.html">render-path-handoff-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_gtk_set_accessibility_enabled()</code></td>
+<td><a href="./accessibility-api-en.html">accessibility-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_gtk_get_accessibility_enabled()</code></td>
+<td><a href="./accessibility-api-en.html">accessibility-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_web_view_get_accessibility_enabled()</code></td>
+<td><a href="./accessibility-api-en.html">accessibility-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_context_menu_get_menu()</code></td>
+<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_context_menu_get_context()</code></td>
+<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_context_menu_get_link_uri()</code></td>
+<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_context_menu_get_image_uri()</code></td>
+<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_context_menu_get_selected_text()</code></td>
+<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
+</tr>
+<tr>
+<td><code>blink_context_menu_get_position()</code></td>
+<td><a href="./context-menu-api-en.html">context-menu-api-en.md</a></td>
 </tr>
 </tbody>
 </table>

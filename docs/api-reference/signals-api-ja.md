@@ -322,7 +322,7 @@ g_signal_connect(view, "decide-navigation", G_CALLBACK(on_decide), NULL);
 
 ### 確かめた範囲
 
-`release/scripts/check-navigation-decision.sh` で、次を確かめています (software 経路)。
+自動の試験で、次を確かめています (software 経路)。
 
 - ハンドラ無しは v1.2.3-build1 までと同じ動作
 - `ignore` で、新しいウィンドウも同じビュー内のリンクも止まる
@@ -443,8 +443,7 @@ static gboolean on_permission(BlinkWebView *view, BlinkPermissionRequest *req,
 | `"web-app-installation"` | アプリとしての導入 |
 
 **`"unknown"` が返るのは、Chromium 側に新しい種別が増えて BlinkGTK が
-追随していない場合だけです。** その状態は
-`release/scripts/check-permission-type-names.sh` が検出します。
+追随していない場合だけです。** その状態は、リリースの前の自動の試験が検出します。
 
 #### カメラとマイク (v1.2.3-build2 以降)
 

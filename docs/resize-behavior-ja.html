@@ -255,11 +255,7 @@ BlinkWebView クラスで override</strong>
 パフォーマンス影響はありません。</p>
 <hr />
 <h2 id="5-回帰検出">5. 回帰検出</h2>
-<p>BlinkGTK リリースビルドは
-<code>release/scripts/check-resize-follow.sh</code> で<br />
-自動検証されます:</p>
-<div class="sourceCode" id="cb2"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> release/scripts/check-resize-follow.sh <span class="at">--tarball</span> blinkgtk-<span class="pp">*</span>.tar.gz</span></code></pre></div>
+<p>リリースの前に、配布物で次のことを自動の試験で確かめています。</p>
 <p>window size 1280x800 → 1600x1000 の resize が
 <code>size_allocate</code> vfunc と<br />
 Chromium 側ビューの bounds

@@ -685,6 +685,22 @@ if (blink_gtk_has_typesetting_feature("hanging-punctuation:allow-end")) {
 
 ---
 
+## Deprecated API
+
+These still work, but **do not use them in new code**. They produce a warning at compile time.
+
+### blink_web_view_load_url()
+
+Use `blink_web_view_load_uri()` instead. It is marked `G_DEPRECATED_FOR(blink_web_view_load_uri)`.
+
+### blink_web_view_get_url()
+
+Use `blink_web_view_get_uri()` instead. It is marked `G_DEPRECATED_FOR(blink_web_view_get_uri)`.
+The caller frees the return value with `g_free()` (the return value of `get_uri()` is not freed).
+
+Existing code does not need to be rewritten in a hurry. If a removal is ever planned, it will be
+announced in the release notes beforehand.
+
 ## Complete Sample Program
 
 ```c
@@ -927,93 +943,41 @@ Deletes all cookies in the browser context.
 
 
 <!-- FUNCTION-INDEX:BEGIN -->
-<!-- generated: regenerate with python3 release/scripts/gen-api-function-index.py -->
-## PDF output
-
-Writes the current page to a PDF file (since 1.2.3-build2).
-
-```c
-static void on_pdf(gboolean ok, const char* path, const char* error, gpointer data) {
-  if (ok) g_print("written: %s\n", path);
-  else    g_print("could not write: %s\n", error ? error : "(no reason)");
-}
-
-static void save_as_a4(BlinkWebView* view) {
-  BlinkPdfOptions* o = blink_pdf_options_new();
-  blink_pdf_options_set_paper_size(o, 8.27, 11.69);    /* A4, in inches */
-  blink_pdf_options_set_margins(o, 0.5, 0.5, 0.5, 0.5);
-  blink_pdf_options_set_print_background(o, TRUE);
-  blink_web_view_print_to_pdf_with_options(view, "/tmp/page.pdf", o, on_pdf, NULL);
-  blink_pdf_options_free(o);   /* may be freed right away (it is copied) */
-}
-```
-
-- **The callback runs after the PDF has been written to the file.** If it cannot be
-  produced or written, the callback gets `FALSE` and the reason.
-- Lengths are in inches. Anything not set uses the default
-  (US Letter, portrait, 10 mm margins, no background, all pages).
-- For landscape, call `blink_pdf_options_set_landscape(o, TRUE)`.
-- Page ranges look like `blink_pdf_options_set_page_ranges(o, "1-3,5")`.
-- `blink_pdf_options_set_prefer_css_page_size(o, TRUE)` uses the size from the page's
-  CSS `@page` rule.
-- A view with `BLINK_CONTENT_POLICY_NO_PRINT` writes nothing and gets `FALSE`.
-- Header and footer lines (date, URL, page number) are not printed, and there is no print dialog.
-- The existing `blink_web_view_print_to_pdf()` also writes the PDF since 1.2.3-build2.
-  Up to 1.2.3-build1 it called `window.print()` and reported success immediately,
-  without writing a file.
-- PDF output needs the CUPS library (`libcups.so.2`) since 1.2.3-build2. The RPM and DEB
-  packages pull it in; with the tarball, install it as described in the installation guide.
-
-**Vertical pages (measured on 2026-09-25):** vertical text, ruby, emphasis marks and
-tate-chu-yoko come out in the PDF, and a page with `writing-mode: vertical-rl` on `html`
-is split across pages (a 60-paragraph text went onto 4 pages). However, **text inside a
-scrolling container (`overflow: auto` and the like) is not split into pages**: only the
-part visible in the container goes onto one page. If a page puts its text in a
-container that scrolls sideways, remove the container's `overflow` and height in a print
-stylesheet (`@media print`) before writing the PDF.
-
-## Deprecated APIs
-
-These still work, but **do not use them in new code**. The compiler will warn
-you.
-
-### blink_web_view_load_url()
-
-Use `blink_web_view_load_uri()` instead.
-It carries `G_DEPRECATED_FOR(blink_web_view_load_uri)`.
-
-### blink_web_view_get_url()
-
-Use `blink_web_view_get_uri()` instead.
-It carries `G_DEPRECATED_FOR(blink_web_view_get_uri)`.
-Free its result with `g_free()` (the result of `get_uri()` is not freed by the caller).
-
-There is no hurry to rewrite existing code. If we ever schedule their removal,
-we will say so in the release notes first.
-
+<!-- generated from the header; do not edit by hand -->
 ## Complete function index
 
-The 86 functions in `blink_gtk.h` that you would actually call (verified against the header, 2026-08-16). Where a dedicated page
-exists it is linked; otherwise the entry says "this page".
+The complete list of public functions in `blink_gtk.h` (163 functions, generated from the header). Functions with a
+dedicated page are linked; ones explained here are marked "this page".
 
 | Function | Details |
 |---|---|
-| `blink_web_view_new_container()` | [blink-web-view-en.md](./blink-web-view-en.md) (for existing applications; new applications use `blink_web_view_new()`) |
-| `blink_gtk_init()` | [app-integration-api-en.md](./app-integration-api-en.md) |
-| `blink_gtk_run_main_loop()` | [app-integration-api-en.md](./app-integration-api-en.md) |
-| `blink_gtk_quit_main_loop()` | this page |
-| `blink_gtk_shutdown()` | this page |
-| `blink_gtk_set_devtools_locale()` | [devtools-api-en.md](./devtools-api-en.md) |
-| `blink_gtk_get_devtools_locale()` | [devtools-api-en.md](./devtools-api-en.md) |
-| `blink_gtk_set_icu_data_path()` | this page |
-| `blink_gtk_set_resources_path()` | this page |
-| `blink_web_view_new()` | [app-integration-api-en.md](./app-integration-api-en.md) |
-| `blink_web_view_new_with_gpu_mode()` | [settings-api-en.md](./settings-api-en.md) |
-| `blink_web_view_get_gpu_mode()` | [settings-api-en.md](./settings-api-en.md) |
-| `blink_web_view_load_uri()` | [app-integration-api-en.md](./app-integration-api-en.md) |
-| `blink_web_view_load_html()` | [signals-api-en.md](./signals-api-en.md) |
-| `blink_web_view_get_uri()` | this page |
-| `blink_web_view_get_title()` | this page |
+| `blink_web_view_get_type()` | [blink-web-view-en.md](./blink-web-view-en.md) |
+| `blink_web_view_new_container()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_load_event_get_type()` | internal / experimental |
+| `blink_load_error_get_type()` | internal / experimental |
+| `blink_gpu_mode_get_type()` | internal / experimental |
+| `blink_gtk_init()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_sandbox_init()` | internal / experimental |
+| `blink_gtk_init_with_sandbox()` | internal / experimental |
+| `blink_gtk_run_main_loop()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_quit_main_loop()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_application_run()` | this page |
+| `blink_gtk_shutdown()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_set_devtools_locale()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_get_devtools_locale()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_set_icu_data_path()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_set_resources_path()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_web_view_new()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_web_view_new_with_profile()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_set_gpu_mode()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_web_view_new_with_gpu_mode()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_web_view_get_gpu_mode()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_web_view_load_uri()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_web_view_attach_to_external_surface()` | internal / experimental |
+| `blink_web_view_load_html()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_web_view_set_gl_widget()` | internal / experimental |
+| `blink_web_view_get_uri()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_web_view_get_title()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
 | `blink_web_view_go_back()` | [navigation-api-en.md](./navigation-api-en.md) |
 | `blink_web_view_go_forward()` | [navigation-api-en.md](./navigation-api-en.md) |
 | `blink_web_view_reload()` | [navigation-api-en.md](./navigation-api-en.md) |
@@ -1021,35 +985,36 @@ exists it is linked; otherwise the entry says "this page".
 | `blink_web_view_can_go_back()` | [navigation-api-en.md](./navigation-api-en.md) |
 | `blink_web_view_can_go_forward()` | [navigation-api-en.md](./navigation-api-en.md) |
 | `blink_web_view_get_estimated_load_progress()` | this page |
-| `blink_web_view_is_loading()` | this page |
-| `blink_web_view_capture_screenshot()` | this page |
-| `blink_web_view_capture_screenshot_async()` | this page |
+| `blink_web_view_is_loading()` | [blink-web-view-en.md](./blink-web-view-en.md) |
+| `blink_web_view_capture_screenshot()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_web_view_capture_screenshot_async()` | [environment-variables-en.md](./environment-variables-en.md) |
 | `blink_web_view_inject_test_input()` | this page |
+| `blink_content_policy_get_type()` | internal / experimental |
 | `blink_web_view_set_content_policy()` | [settings-api-en.md](./settings-api-en.md) |
 | `blink_web_view_get_content_policy()` | [settings-api-en.md](./settings-api-en.md) |
 | `blink_web_view_execute_javascript()` | [app-integration-api-en.md](./app-integration-api-en.md) |
 | `blink_web_view_set_canvas_size()` | this page |
-| `blink_web_view_set_zoom_level()` | [page-search-zoom-en.md](./page-search-zoom-en.md) |
+| `blink_web_view_set_zoom_level()` | [blink-web-view-en.md](./blink-web-view-en.md) |
 | `blink_web_view_get_zoom_level()` | [page-search-zoom-en.md](./page-search-zoom-en.md) |
-| `blink_gtk_set_accessibility_enabled()` | [accessibility-api-en.md](./accessibility-api-en.md) |
-| `blink_gtk_get_accessibility_enabled()` | [accessibility-api-en.md](./accessibility-api-en.md) |
-| `blink_web_view_get_accessibility_enabled()` | [accessibility-api-en.md](./accessibility-api-en.md) |
 | `blink_web_view_set_javascript_dialog_handler()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
 | `blink_web_view_set_file_chooser_handler()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
-| `blink_context_menu_get_menu()` | [context-menu-api-en.md](./context-menu-api-en.md) |
-| `blink_context_menu_get_context()` | [context-menu-api-en.md](./context-menu-api-en.md) |
-| `blink_context_menu_get_link_uri()` | [context-menu-api-en.md](./context-menu-api-en.md) |
-| `blink_context_menu_get_image_uri()` | [context-menu-api-en.md](./context-menu-api-en.md) |
-| `blink_context_menu_get_selected_text()` | [context-menu-api-en.md](./context-menu-api-en.md) |
-| `blink_context_menu_get_position()` | [context-menu-api-en.md](./context-menu-api-en.md) |
 | `blink_web_view_file_chooser_response()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_gtk_register_scheme()` | [app-integration-api-en.md](./app-integration-api-en.md) |
 | `blink_web_view_set_download_handler()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_download_get_type()` | internal / experimental |
+| `blink_download_get_uri()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_download_get_destination()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_download_get_received_bytes()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_download_get_total_bytes()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_download_get_state()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_download_get_error_message()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_download_cancel()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
 | `blink_web_view_set_certificate_error_handler()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
 | `blink_web_view_set_javascript_enabled()` | [navigation-api-en.md](./navigation-api-en.md) |
 | `blink_web_view_set_images_enabled()` | [settings-api-en.md](./settings-api-en.md) |
 | `blink_web_view_set_local_storage_enabled()` | [settings-api-en.md](./settings-api-en.md) |
 | `blink_web_view_set_default_font_size()` | [page-search-zoom-en.md](./page-search-zoom-en.md) |
-| `blink_web_view_set_default_encoding()` | this page |
+| `blink_web_view_set_default_encoding()` | [settings-api-en.md](./settings-api-en.md) |
 | `blink_web_view_get_javascript_enabled()` | [settings-api-en.md](./settings-api-en.md) |
 | `blink_web_view_get_images_enabled()` | [settings-api-en.md](./settings-api-en.md) |
 | `blink_web_view_get_local_storage_enabled()` | [settings-api-en.md](./settings-api-en.md) |
@@ -1075,6 +1040,18 @@ exists it is linked; otherwise the entry says "this page".
 | `blink_web_view_get_permission_state()` | [signals-api-en.md](./signals-api-en.md) |
 | `blink_web_view_set_permission_state()` | [signals-api-en.md](./signals-api-en.md) |
 | `blink_web_view_clear_permission_states()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_get_decision_type()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_get_uri()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_get_disposition()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_is_user_gesture()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_get_initiator_origin()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_use()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_ignore()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_open_external()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_open_in_view()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_create_view()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_ref()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_navigation_decision_unref()` | [signals-api-en.md](./signals-api-en.md) |
 | `blink_web_view_set_cookie()` | this page |
 | `blink_web_view_set_user_agent()` | [settings-api-en.md](./settings-api-en.md) |
 | `blink_web_view_get_user_agent()` | [settings-api-en.md](./settings-api-en.md) |
@@ -1082,36 +1059,59 @@ exists it is linked; otherwise the entry says "this page".
 | `blink_web_view_auth_response()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
 | `blink_web_view_auth_is_retry()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
 | `blink_web_view_register_custom_scheme()` | [app-integration-api-en.md](./app-integration-api-en.md) |
-| `blink_web_view_register_custom_scheme_full()` | [app-integration-api-en.md](./app-integration-api-en.md) |
+| `blink_web_view_register_custom_scheme_full()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
 | `blink_web_view_inject_user_script()` | [app-integration-api-en.md](./app-integration-api-en.md) |
 | `blink_web_view_inject_user_stylesheet()` | [app-integration-api-en.md](./app-integration-api-en.md) |
+| `blink_presentation_policy_get_type()` | internal / experimental |
+| `blink_web_view_set_presentation_policy()` | this page |
 | `blink_web_view_remove_all_user_scripts()` | [app-integration-api-en.md](./app-integration-api-en.md) |
-| `blink_web_view_print_to_pdf()` | this page (writes the PDF since 1.2.3-build2) |
-| `blink_web_view_print_to_pdf_with_options()` | this page (since 1.2.3-build2) |
-| `blink_pdf_options_new()` and the other `blink_pdf_options_*` | this page (since 1.2.3-build2) |
-| `blink_web_view_set_fullscreen_handler()` | this page |
-| `blink_web_view_exit_fullscreen()` | this page |
-| `blink_web_view_is_fullscreen()` | this page |
+| `blink_web_view_print_to_pdf()` | this page |
+| `blink_pdf_options_get_type()` | internal / experimental |
+| `blink_pdf_options_new()` | this page |
+| `blink_pdf_options_free()` | this page |
+| `blink_pdf_options_set_landscape()` | this page |
+| `blink_pdf_options_set_print_background()` | this page |
+| `blink_pdf_options_set_paper_size()` | this page |
+| `blink_pdf_options_set_margins()` | this page |
+| `blink_pdf_options_set_page_ranges()` | this page |
+| `blink_pdf_options_set_prefer_css_page_size()` | this page |
+| `blink_web_view_print_to_pdf_with_options()` | this page |
+| `blink_web_view_set_fullscreen_handler()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_web_view_exit_fullscreen()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
+| `blink_web_view_is_fullscreen()` | [ui-handlers-api-en.md](./ui-handlers-api-en.md) |
 | `blink_web_view_open_devtools()` | [devtools-api-en.md](./devtools-api-en.md) |
 | `blink_web_view_close_devtools()` | [devtools-api-en.md](./devtools-api-en.md) |
 | `blink_web_view_get_devtools_url()` | [devtools-api-en.md](./devtools-api-en.md) |
-| `blink_web_view_register_message_handler()` | [app-integration-api-en.md](./app-integration-api-en.md) |
+| `blink_web_view_queue_draw()` | internal / experimental |
+| `blink_web_view_set_frame_data()` | internal / experimental |
+| `blink_web_view_register_message_handler()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
 | `blink_web_view_unregister_message_handler()` | [app-integration-api-en.md](./app-integration-api-en.md) |
 | `blink_web_view_send_message_to_page()` | [app-integration-api-en.md](./app-integration-api-en.md) |
-| `blink_gtk_get_version()` | this page |
-| `blink_gtk_get_chromium_version()` | this page |
-| `blink_gtk_get_build()` | this page (since v1.2.2) |
-| `blink_gtk_get_version_full()` | this page (since v1.2.2) |
-| `blink_gtk_trace_mark()` | this page (since v1.2.3) |
-| `blink_gtk_set_update_check()` | this page (since v1.2.4) |
-| `blink_gtk_has_typesetting_feature()` | this page (since v1.2.4) |
-| `blink_gtk_application_run()` | [App integration guide](../consumer-integration-guide-en.md) (v1.2.0-build9+) |
-| `blink_web_view_set_presentation_policy()` | "Presentation policy" in the [environment variables reference](./environment-variables-en.md) (v1.2.0-build9+) |
-| `blink_web_view_switch_render_path()` | render-path-changed in [signals-api-en.md](./signals-api-en.md) (v1.2.0-build9+) |
-| `blink_web_view_get_render_path()` | Same page (v1.2.0-build9+) |
+| `blink_gtk_get_version()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_get_chromium_version()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_get_build()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_get_version_full()` | [01-overview-lifecycle-en.md](./01-overview-lifecycle-en.md) |
+| `blink_gtk_set_update_check()` | [environment-variables-en.md](./environment-variables-en.md) |
+| `blink_gtk_has_typesetting_feature()` | this page |
+| `blink_gtk_get_profile_path()` | [signals-api-en.md](./signals-api-en.md) |
+| `blink_gtk_get_profile_source()` | this page |
+| `blink_gtk_get_im_module()` | [environment-variables-en.md](./environment-variables-en.md) |
+| `blink_gtk_trace_mark()` | this page |
+| `blink_gtk_is_sandboxed()` | [environment-variables-en.md](./environment-variables-en.md) |
+| `blink_web_view_switch_render_path()` | [render-path-handoff-en.md](./render-path-handoff-en.md) |
+| `blink_web_view_get_render_path()` | [render-path-handoff-en.md](./render-path-handoff-en.md) |
 | `blink_web_view_export_handoff_meta()` | [render-path-handoff-en.md](./render-path-handoff-en.md) |
 | `blink_web_view_import_handoff_meta()` | [render-path-handoff-en.md](./render-path-handoff-en.md) |
 | `blink_handoff_meta_serialize()` | [render-path-handoff-en.md](./render-path-handoff-en.md) |
 | `blink_handoff_meta_deserialize()` | [render-path-handoff-en.md](./render-path-handoff-en.md) |
 | `blink_handoff_meta_free()` | [render-path-handoff-en.md](./render-path-handoff-en.md) |
+| `blink_gtk_set_accessibility_enabled()` | [accessibility-api-en.md](./accessibility-api-en.md) |
+| `blink_gtk_get_accessibility_enabled()` | [accessibility-api-en.md](./accessibility-api-en.md) |
+| `blink_web_view_get_accessibility_enabled()` | [accessibility-api-en.md](./accessibility-api-en.md) |
+| `blink_context_menu_get_menu()` | [context-menu-api-en.md](./context-menu-api-en.md) |
+| `blink_context_menu_get_context()` | [context-menu-api-en.md](./context-menu-api-en.md) |
+| `blink_context_menu_get_link_uri()` | [context-menu-api-en.md](./context-menu-api-en.md) |
+| `blink_context_menu_get_image_uri()` | [context-menu-api-en.md](./context-menu-api-en.md) |
+| `blink_context_menu_get_selected_text()` | [context-menu-api-en.md](./context-menu-api-en.md) |
+| `blink_context_menu_get_position()` | [context-menu-api-en.md](./context-menu-api-en.md) |
 <!-- FUNCTION-INDEX:END -->
