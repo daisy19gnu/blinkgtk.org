@@ -80,32 +80,13 @@ API リファレンスマニュアルの第 9 章 (環境変数) にあたる文
 
 | 分野 | 変数 |
 |---|---|
-| 更新の案内の試験 | `BLINKGTK_UPDATE_CHECK_URL` (確かめ先の差し替え。`check-update-notice.sh` の手元のサーバ用) |
-| 白紙のまま固定される問題の調査 | `BLINKGTK_120_CC_DIAG` / `BLINKGTK_120_DISP_DIAG` / `BLINKGTK_120_CLIP_DIAG` / `BLINKGTK_120_DIAG` / `BLINKGTK_120_PAINT_KICK` / `BLINKGTK_120_FI_ROW1` (fault injection・検証専用) / `BLINKGTK_120_TYPEB_FIX` |
 | 組版 | `BLINKGTK_VBREAK_P0` / `BLINKGTK_TOC_P0` / `BLINKGTK_LAYOUT_DEBUG` |
 | EGL 経路 | `BLINKGTK_EGL_DIAG` / `BLINKGTK_EGL_MANUAL_VIEWPORT` / `BLINKGTK_EGL_BRIDGE_SETTLE_MS` / `BLINKGTK_EGL_GTK4_NATIVE` / `BLINKGTK_EGL_RECIPIENT_ALWAYS` (EGL の受け面を経路によらず常に作る試作) |
-| 出力層・合成 | `BLINKGTK_USE_K2C` / `BLINKGTK_USE_MOJO_IPC` / `BLINKGTK_USE_EGL_WIDGET` / `BLINKGTK_T2_DELIVER_EMPTY` (陰性対照: T2 で renderer の最初のフレームを待たずに、描画結果を画面へ渡す) / `BLINKGTK_T2_DAMAGE` (`0` で、T2 で Viz が描き直した範囲を GTK に伝えるのをやめ、毎回ウィンドウ全体を更新する。v1.2.7-build1 から既定で有効。それ以前は試作で、`1` で有効) / `BLINKGTK_T2_DAMAGE_TEST_SHRINK` (陰性対照: 伝える範囲を 1 px 狭める) / `BLINKGTK_T2_COPY_VERIFY` (試験専用: 部分コピー画像を元画像と照合して不一致を記録) / `BLINKGTK_T2_COPY_TEST_NOAGE` (試験専用の陰性対照: 別回の更新を写さない条件を作り、写し漏れ検出を確認) / `BLINKGTK_T2_TEST_STALE_SURFACE` (試験専用の陰性対照: `1` で、T2 の最初の描画の照合で、待っている面と同じ FrameSinkId で世代だけ違う LocalSurfaceId と比べ、古い面のフレームを受け取らないことを確認する。v1.2.7-build2 から) / `BLINKGTK_T2_TEST_STALE_FRAME_TOKEN` (試験専用の陰性対照: `1` で、同じ SurfaceId のまま 1 つ前のフレームトークンを 1 回だけ渡し、古いフレームを受け取らず、次の正しいフレームで回復することを確認する。v1.2.7-build2 から) / `BLINKGTK_TILED_TEST_SKIP_ONE` (試験専用の陰性対照: `1` で、変わったタイルのうち右下の 1 枚を更新しない。v1.2.8 から) / `BLINKGTK_TILED_TEST_NO_EDGE_GUARD` (試験専用の陰性対照: `1` で、タイルの境目が画面の画素に乗らない拡大率でもタイルで渡す。v1.2.8 から) / `BLINKGTK_T2_AUTO` (`0` で、拡大率 1 の画面で T2 を自動で選ぶのをやめる。1.2.4 から既定で有効) / `BLINKGTK_TEST_PERMISSION_LOAD_DELAY_MS` (試験用: 許可の保存の読み込みを遅らせる) / `BLINKGTK_USE_NEW_OUTPUT_DEVICE` / `BLINKGTK_USE_FSVC` / `BLINKGTK_SW_SUBSURFACE` / `BLINKGTK_REENABLE_ENDPAINT_HOOK` / `BLINKGTK_AURA_SHOW_IMMEDIATE` |
+| 出力層・合成 | `BLINKGTK_USE_K2C` / `BLINKGTK_USE_MOJO_IPC` / `BLINKGTK_USE_EGL_WIDGET` / `BLINKGTK_T2_DAMAGE` (`0` で、T2 で Viz が描き直した範囲を GTK に伝えるのをやめ、毎回ウィンドウ全体を更新する。v1.2.7-build1 から既定で有効。それ以前は試作で、`1` で有効) / `BLINKGTK_T2_AUTO` (`0` で、拡大率 1 の画面で T2 を自動で選ぶのをやめる。1.2.4 から既定で有効) / `BLINKGTK_USE_NEW_OUTPUT_DEVICE` / `BLINKGTK_USE_FSVC` / `BLINKGTK_SW_SUBSURFACE` / `BLINKGTK_REENABLE_ENDPAINT_HOOK` / `BLINKGTK_AURA_SHOW_IMMEDIATE` |
 | 経路のライブ切替 | `BLINKGTK_BLINKSHIFT_AUTOSWAP` / `BLINKGTK_BLINKSHIFT_EGL_RECREATE` / `BLINKGTK_BLINKSHIFT_NO_KICK` |
-| 追跡・計測 | `BLINKGTK_GX_LOG` (EGL の描画結果を画面へ渡す処理を、1 行 1 事象で出す診断ログ。`BJGX <事象> t=<ms> buf=<wl_buffer の wire id> submit=<通番>` 形式) / `BLINKGTK_CAPTURE_TRACE` / `BLINKGTK_MOJO_TRACE` / `BLINKGTK_TRACE_PIXEL_SUPPLIER` / `BLINKGTK_HARNESS_AUDIT` / `BLINKGTK_MINORI` / `BLINKGTK_PROFILE_DIR` / `BLINKGTK_RESIZE_FIT` |
-| 検証専用 | `BLINKGTK_DELIVER_LOG_MAX` (EGL の描画結果を画面へ渡す処理のログの行数上限。既定 5。画面が出ないときに、どの操作が呼ばれたか・どの wl_buffer だったかを定常状態まで追える) / `BLINKGTK_CONTENT_PROBE_MAX` (定常状態の中身を **計測だけ** 延長する。表示の判定は先頭 8 枚のまま変わらない) / `BLINKGTK_TEST_FORCE_FRACTIONAL` / `BLINKGTK_TEST_GPU_COPYFROMSURFACE` / `BLINKGTK_TEST_ALLOC_LOG` / `BLINKGTK_TEST_GATE_FAKE_PRE` (判定の基準を差し替える陰性対照) / `BLINKGTK_TEST_FOCUS_LOG` / `BLINKGTK_TEST_SWITCH_PATH` (`<経路 id>:<ms>`) / `BLINKGTK_TEST_COMPOSITOR_RECREATE` / `BLINKGTK_TEST_DISPOSE_QUIT_MS` / `BLINKGTK_TEST_EXECV_RESTART` / `BLINKGTK_TEST_OUTPUT_SWAP` / `BLINKGTK_TEST_OUTPUT_SWAP_SKIP` |
+| 追跡・計測 | `BLINKGTK_GX_LOG` (EGL の描画結果を画面へ渡す処理を、1 行 1 事象で出す診断ログ。`BJGX <事象> t=<ms> buf=<wl_buffer の wire id> submit=<通番>` 形式) / `BLINKGTK_PROFILE_DIR` / `BLINKGTK_RESIZE_FIT` |
 
-## 3b. 開発用デモ (`simple_browser`) だけのもの — 配布物では使われません
-
-**ライブラリも、配布物のサンプル `blinkgtk_browser` も、この変数を読みません。** BlinkGTK の開発に使っているデモ `simple_browser` だけが読む変数です。`simple_browser` は配布物に含めていません。
-
-| 変数 | 効果 |
-|---|---|
-| `BLINKGTK_RESTART_ACTIVATION=0` | 再起動時に activation token を引き継ぐのをやめます(引き継ぐと新しいウィンドウが前面に出ます) |
-| `BLINKGTK_RESTART_LINGER_MS=<ms>` | 再起動を fork + 親の残存で行い、その残存時間を指定します。**既定は 0(無効)** で、従来どおり execv します |
-| `BLINKGTK_DEMO_SELECT_PATH=<id>@<ms>,...` | 試験専用。起動から指定したミリ秒の時点で、描画経路の一覧の項目 `<id>` を選びます (例 `egl@6000,software@12000`)。人が一覧を選んだときと同じ処理を通ります |
-| `BLINKGTK_PERMISSION_ALLOW` | デモが権限要求を自動で許可します。**ライブラリ本体は既定で拒否します** |
-| `BLINKGTK_INSPECTOR_DASH` | インスペクタのダッシュボードを開きます |
-| `BLINKGTK_TEST_SUITE` / `BLINKGTK_TEST_CAPTURE` | デモの検証モード |
-| `BLINKGTK_DEMO_NO_EBOOK` / `BLINKGTK_DEMO_NO_JLREQ` | デモ起動時の EBOOK 設定 / JLReq 組版の適用を止めます |
-| `BLINKGTK_MUTTER_REACTIVATE` / `BLINKGTK_DEBUG_ISSUE_84` | ウィンドウの前面化まわりの切り分け用 |
-| `BLINKGTK_CHROMIUM_VERSION` | **廃止**。同梱しない内部デモ専用の変数でした。配布物では使われません |
-| `BLINKGTK_AUTO_RESIZE=<回数>` | デモがウィンドウを指定回数だけ自分でリサイズします (リサイズまわりの検証用)。**止める指定ではありません** |
-| `BLINKGTK_AUTO_FULLSCREEN=<回数>` | デモが 2.5 秒ごとに全画面を指定回数だけ往復します。大きな一段のサイズ変化を作る検証用 |
+試験・検証のための変数 (陰性対照・試験専用・調査用の追跡) は、利用者が使うものではないので、この一覧から外しました。
 
 ## 4. 廃止
 

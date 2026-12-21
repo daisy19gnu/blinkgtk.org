@@ -80,32 +80,13 @@ The following are internal variables for development and investigation. **Listed
 
 | Area | Variables |
 |---|---|
-| Update notice tests | `BLINKGTK_UPDATE_CHECK_URL` (replaces the URL checked; for the local server of `check-update-notice.sh`) |
-| Investigating the page-stays-blank problem | `BLINKGTK_120_CC_DIAG` / `BLINKGTK_120_DISP_DIAG` / `BLINKGTK_120_CLIP_DIAG` / `BLINKGTK_120_DIAG` / `BLINKGTK_120_PAINT_KICK` / `BLINKGTK_120_FI_ROW1` (fault injection; verification only) / `BLINKGTK_120_TYPEB_FIX` |
 | Typesetting | `BLINKGTK_VBREAK_P0` / `BLINKGTK_TOC_P0` / `BLINKGTK_LAYOUT_DEBUG` |
 | EGL path | `BLINKGTK_EGL_DIAG` / `BLINKGTK_EGL_MANUAL_VIEWPORT` / `BLINKGTK_EGL_BRIDGE_SETTLE_MS` / `BLINKGTK_EGL_GTK4_NATIVE` / `BLINKGTK_EGL_RECIPIENT_ALWAYS` (prototype: always create the EGL recipient surface, regardless of the active render path) |
-| Output layer and compositing | `BLINKGTK_USE_K2C` / `BLINKGTK_USE_MOJO_IPC` / `BLINKGTK_USE_EGL_WIDGET` / `BLINKGTK_T2_DELIVER_EMPTY` (negative control: on T2, deliver frames without waiting for the renderer's first frame) / `BLINKGTK_T2_DAMAGE` (`0` stops passing the area Viz redrew on T2 to GTK, so the whole window is updated every time; on by default since 1.2.7-build1. Before this release it was a prototype enabled with `1`) / `BLINKGTK_T2_DAMAGE_TEST_SHRINK` (negative control: shrinks the passed area by 1 px) / `BLINKGTK_T2_COPY_VERIFY` (testing only: compares a partially copied image with the source and logs mismatches) / `BLINKGTK_T2_COPY_TEST_NOAGE` (testing-only negative control: suppresses other updates to verify that missed-copy detection works) / `BLINKGTK_T2_TEST_STALE_SURFACE` (testing-only negative control: with `1`, the first T2 draw is matched against a LocalSurfaceId with the same FrameSinkId but a different generation, to confirm that a frame from a stale surface is not accepted. Since v1.2.7-build2) / `BLINKGTK_T2_TEST_STALE_FRAME_TOKEN` (testing-only negative control: with `1`, the preceding frame token is passed once for the same SurfaceId, to confirm that the stale frame is not accepted and that the next correct frame recovers. Since v1.2.7-build2) / `BLINKGTK_TILED_TEST_SKIP_ONE` (test-only negative control: `1` leaves the bottom-right changed tile un-updated; from v1.2.8) / `BLINKGTK_TILED_TEST_NO_EDGE_GUARD` (test-only negative control: `1` keeps tiles even at scales where tile boundaries do not land on whole screen pixels; from v1.2.8) / `BLINKGTK_T2_AUTO` (`0` stops automatically selecting T2 on a scale-1 display; on by default since 1.2.4) / `BLINKGTK_TEST_PERMISSION_LOAD_DELAY_MS` (testing only: delay loading the stored permissions) / `BLINKGTK_USE_NEW_OUTPUT_DEVICE` / `BLINKGTK_USE_FSVC` / `BLINKGTK_SW_SUBSURFACE` / `BLINKGTK_REENABLE_ENDPAINT_HOOK` / `BLINKGTK_AURA_SHOW_IMMEDIATE` |
+| Output layer and compositing | `BLINKGTK_USE_K2C` / `BLINKGTK_USE_MOJO_IPC` / `BLINKGTK_USE_EGL_WIDGET` / `BLINKGTK_T2_DAMAGE` (`0` stops passing the area Viz redrew on T2 to GTK, so the whole window is updated every time; on by default since 1.2.7-build1. Before this release it was a prototype enabled with `1`) / `BLINKGTK_T2_AUTO` (`0` stops automatically selecting T2 on a scale-1 display; on by default since 1.2.4) / `BLINKGTK_USE_NEW_OUTPUT_DEVICE` / `BLINKGTK_USE_FSVC` / `BLINKGTK_SW_SUBSURFACE` / `BLINKGTK_REENABLE_ENDPAINT_HOOK` / `BLINKGTK_AURA_SHOW_IMMEDIATE` |
 | Live render path switching | `BLINKGTK_BLINKSHIFT_AUTOSWAP` / `BLINKGTK_BLINKSHIFT_EGL_RECREATE` / `BLINKGTK_BLINKSHIFT_NO_KICK` |
-| Tracing and measurement | `BLINKGTK_GX_LOG` (one line per event when the EGL rendering result is handed to the screen: `BJGX <event> t=<ms> buf=<wl_buffer wire id> submit=<n>`) / `BLINKGTK_CAPTURE_TRACE` / `BLINKGTK_MOJO_TRACE` / `BLINKGTK_TRACE_PIXEL_SUPPLIER` / `BLINKGTK_HARNESS_AUDIT` / `BLINKGTK_MINORI` / `BLINKGTK_PROFILE_DIR` / `BLINKGTK_RESIZE_FIT` |
-| Verification only | `BLINKGTK_DELIVER_LOG_MAX` (maximum lines of the log for handing EGL rendering results to the screen; default 5. Lets you follow which operation ran and which wl_buffer it used into the steady state when nothing appears on screen) / `BLINKGTK_CONTENT_PROBE_MAX` (extends **measurement only** into steady state; the display decision still uses the first 8 frames) / `BLINKGTK_TEST_FORCE_FRACTIONAL` / `BLINKGTK_TEST_GPU_COPYFROMSURFACE` / `BLINKGTK_TEST_ALLOC_LOG` / `BLINKGTK_TEST_GATE_FAKE_PRE` (negative control: replaces the reference value the check compares against) / `BLINKGTK_TEST_FOCUS_LOG` / `BLINKGTK_TEST_SWITCH_PATH` (`<path id>:<ms>`) / `BLINKGTK_TEST_COMPOSITOR_RECREATE` / `BLINKGTK_TEST_DISPOSE_QUIT_MS` / `BLINKGTK_TEST_EXECV_RESTART` / `BLINKGTK_TEST_OUTPUT_SWAP` / `BLINKGTK_TEST_OUTPUT_SWAP_SKIP` |
+| Tracing and measurement | `BLINKGTK_GX_LOG` (one line per event when the EGL rendering result is handed to the screen: `BJGX <event> t=<ms> buf=<wl_buffer wire id> submit=<n>`) / `BLINKGTK_PROFILE_DIR` / `BLINKGTK_RESIZE_FIT` |
 
-## 3b. Development demo (`simple_browser`) only — no effect in the distribution
-
-**These have no effect on the library or on the sample `blinkgtk_browser` that ships in the packages.** Only `simple_browser`, the demo used to develop BlinkGTK, reads them, and `simple_browser` is not included in the packages.
-
-| Variable | Effect |
-|---|---|
-| `BLINKGTK_RESTART_ACTIVATION=0` | Stops carrying the activation token across a restart (carrying it brings the new window to the front) |
-| `BLINKGTK_RESTART_LINGER_MS=<ms>` | Restart by forking and letting the parent linger for this long. **Defaults to 0 (disabled)**, which restarts via execv as before |
-| `BLINKGTK_DEMO_SELECT_PATH=<id>@<ms>,...` | Testing only. Selects item `<id>` in the render path list at the given number of milliseconds after startup (for example `egl@6000,software@12000`). It goes through the same handling as when a person picks from the list |
-| `BLINKGTK_PERMISSION_ALLOW` | The demo auto-approves permission requests. **The library itself denies by default** |
-| `BLINKGTK_INSPECTOR_DASH` | Opens the inspector dashboard |
-| `BLINKGTK_TEST_SUITE` / `BLINKGTK_TEST_CAPTURE` | Demo verification modes |
-| `BLINKGTK_DEMO_NO_EBOOK` / `BLINKGTK_DEMO_NO_JLREQ` | Disable the demo's EBOOK setting / JLReq typesetting at startup |
-| `BLINKGTK_MUTTER_REACTIVATE` / `BLINKGTK_DEBUG_ISSUE_84` | For isolating window-raising behaviour |
-| `BLINKGTK_CHROMIUM_VERSION` | **Deprecated.** It belonged to an internal demo that is not shipped. It has no effect in the distribution |
-| `BLINKGTK_AUTO_RESIZE=<count>` | The demo resizes its own window this many times (for verifying resize behaviour). **It does not disable resizing** |
-| `BLINKGTK_AUTO_FULLSCREEN=<count>` | The demo toggles fullscreen this many times, every 2.5 s, to produce a large single-step size change |
+Variables for tests and verification (negative controls, test-only switches, investigation traces) are not for users and are no longer listed here.
 
 ## 4. Deprecated
 

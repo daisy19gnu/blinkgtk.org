@@ -568,20 +568,6 @@ renderer とブラウザのメモリが増え続けます</strong> (1.2.3
 </thead>
 <tbody>
 <tr>
-<td>更新の案内の試験</td>
-<td><code>BLINKGTK_UPDATE_CHECK_URL</code>
-(確かめ先の差し替え。<code>check-update-notice.sh</code>
-の手元のサーバ用)</td>
-</tr>
-<tr>
-<td>白紙のまま固定される問題の調査</td>
-<td><code>BLINKGTK_120_CC_DIAG</code> /
-<code>BLINKGTK_120_DISP_DIAG</code> /
-<code>BLINKGTK_120_CLIP_DIAG</code> / <code>BLINKGTK_120_DIAG</code> /
-<code>BLINKGTK_120_PAINT_KICK</code> / <code>BLINKGTK_120_FI_ROW1</code>
-(fault injection・検証専用) / <code>BLINKGTK_120_TYPEB_FIX</code></td>
-</tr>
-<tr>
 <td>組版</td>
 <td><code>BLINKGTK_VBREAK_P0</code> / <code>BLINKGTK_TOC_P0</code> /
 <code>BLINKGTK_LAYOUT_DEBUG</code></td>
@@ -598,35 +584,12 @@ renderer とブラウザのメモリが増え続けます</strong> (1.2.3
 <tr>
 <td>出力層・合成</td>
 <td><code>BLINKGTK_USE_K2C</code> / <code>BLINKGTK_USE_MOJO_IPC</code> /
-<code>BLINKGTK_USE_EGL_WIDGET</code> /
-<code>BLINKGTK_T2_DELIVER_EMPTY</code> (陰性対照: T2 で renderer
-の最初のフレームを待たずに、描画結果を画面へ渡す) /
-<code>BLINKGTK_T2_DAMAGE</code> (<code>0</code> で、T2 で Viz
-が描き直した範囲を GTK
+<code>BLINKGTK_USE_EGL_WIDGET</code> / <code>BLINKGTK_T2_DAMAGE</code>
+(<code>0</code> で、T2 で Viz が描き直した範囲を GTK
 に伝えるのをやめ、毎回ウィンドウ全体を更新する。v1.2.7-build1
 から既定で有効。それ以前は試作で、<code>1</code> で有効) /
-<code>BLINKGTK_T2_DAMAGE_TEST_SHRINK</code> (陰性対照: 伝える範囲を 1 px
-狭める) / <code>BLINKGTK_T2_COPY_VERIFY</code> (試験専用:
-部分コピー画像を元画像と照合して不一致を記録) /
-<code>BLINKGTK_T2_COPY_TEST_NOAGE</code> (試験専用の陰性対照:
-別回の更新を写さない条件を作り、写し漏れ検出を確認) /
-<code>BLINKGTK_T2_TEST_STALE_SURFACE</code> (試験専用の陰性対照:
-<code>1</code> で、T2 の最初の描画の照合で、待っている面と同じ
-FrameSinkId で世代だけ違う LocalSurfaceId
-と比べ、古い面のフレームを受け取らないことを確認する。v1.2.7-build2
-から) / <code>BLINKGTK_T2_TEST_STALE_FRAME_TOKEN</code>
-(試験専用の陰性対照: <code>1</code> で、同じ SurfaceId のまま 1
-つ前のフレームトークンを 1
-回だけ渡し、古いフレームを受け取らず、次の正しいフレームで回復することを確認する。v1.2.7-build2
-から) / <code>BLINKGTK_TILED_TEST_SKIP_ONE</code> (試験専用の陰性対照:
-<code>1</code> で、変わったタイルのうち右下の 1 枚を更新しない。v1.2.8
-から) / <code>BLINKGTK_TILED_TEST_NO_EDGE_GUARD</code>
-(試験専用の陰性対照: <code>1</code>
-で、タイルの境目が画面の画素に乗らない拡大率でもタイルで渡す。v1.2.8
-から) / <code>BLINKGTK_T2_AUTO</code> (<code>0</code> で、拡大率 1
-の画面で T2 を自動で選ぶのをやめる。1.2.4 から既定で有効) /
-<code>BLINKGTK_TEST_PERMISSION_LOAD_DELAY_MS</code> (試験用:
-許可の保存の読み込みを遅らせる) /
+<code>BLINKGTK_T2_AUTO</code> (<code>0</code> で、拡大率 1 の画面で T2
+を自動で選ぶのをやめる。1.2.4 から既定で有効) /
 <code>BLINKGTK_USE_NEW_OUTPUT_DEVICE</code> /
 <code>BLINKGTK_USE_FSVC</code> / <code>BLINKGTK_SW_SUBSURFACE</code> /
 <code>BLINKGTK_REENABLE_ENDPAINT_HOOK</code> /
@@ -643,108 +606,13 @@ FrameSinkId で世代だけ違う LocalSurfaceId
 <td><code>BLINKGTK_GX_LOG</code> (EGL の描画結果を画面へ渡す処理を、1 行
 1
 事象で出す診断ログ。<code>BJGX &lt;事象&gt; t=&lt;ms&gt; buf=&lt;wl_buffer の wire id&gt; submit=&lt;通番&gt;</code>
-形式) / <code>BLINKGTK_CAPTURE_TRACE</code> /
-<code>BLINKGTK_MOJO_TRACE</code> /
-<code>BLINKGTK_TRACE_PIXEL_SUPPLIER</code> /
-<code>BLINKGTK_HARNESS_AUDIT</code> / <code>BLINKGTK_MINORI</code> /
-<code>BLINKGTK_PROFILE_DIR</code> /
+形式) / <code>BLINKGTK_PROFILE_DIR</code> /
 <code>BLINKGTK_RESIZE_FIT</code></td>
 </tr>
-<tr>
-<td>検証専用</td>
-<td><code>BLINKGTK_DELIVER_LOG_MAX</code> (EGL
-の描画結果を画面へ渡す処理のログの行数上限。既定
-5。画面が出ないときに、どの操作が呼ばれたか・どの wl_buffer
-だったかを定常状態まで追える) / <code>BLINKGTK_CONTENT_PROBE_MAX</code>
-(定常状態の中身を <strong>計測だけ</strong> 延長する。表示の判定は先頭 8
-枚のまま変わらない) / <code>BLINKGTK_TEST_FORCE_FRACTIONAL</code> /
-<code>BLINKGTK_TEST_GPU_COPYFROMSURFACE</code> /
-<code>BLINKGTK_TEST_ALLOC_LOG</code> /
-<code>BLINKGTK_TEST_GATE_FAKE_PRE</code>
-(判定の基準を差し替える陰性対照) / <code>BLINKGTK_TEST_FOCUS_LOG</code>
-/ <code>BLINKGTK_TEST_SWITCH_PATH</code>
-(<code>&lt;経路 id&gt;:&lt;ms&gt;</code>) /
-<code>BLINKGTK_TEST_COMPOSITOR_RECREATE</code> /
-<code>BLINKGTK_TEST_DISPOSE_QUIT_MS</code> /
-<code>BLINKGTK_TEST_EXECV_RESTART</code> /
-<code>BLINKGTK_TEST_OUTPUT_SWAP</code> /
-<code>BLINKGTK_TEST_OUTPUT_SWAP_SKIP</code></td>
-</tr>
 </tbody>
 </table>
-<h2
-id="3b-開発用デモ-simple_browser-だけのもの--配布物では使われません">3b.
-開発用デモ (<code>simple_browser</code>) だけのもの —
-配布物では使われません</h2>
-<p><strong>ライブラリも、配布物のサンプル <code>blinkgtk_browser</code>
-も、この変数を読みません。</strong> BlinkGTK の開発に使っているデモ
-<code>simple_browser</code>
-だけが読む変数です。<code>simple_browser</code>
-は配布物に含めていません。</p>
-<table>
-<thead>
-<tr>
-<th>変数</th>
-<th>効果</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>BLINKGTK_RESTART_ACTIVATION=0</code></td>
-<td>再起動時に activation token
-を引き継ぐのをやめます(引き継ぐと新しいウィンドウが前面に出ます)</td>
-</tr>
-<tr>
-<td><code>BLINKGTK_RESTART_LINGER_MS=&lt;ms&gt;</code></td>
-<td>再起動を fork +
-親の残存で行い、その残存時間を指定します。<strong>既定は
-0(無効)</strong> で、従来どおり execv します</td>
-</tr>
-<tr>
-<td><code>BLINKGTK_DEMO_SELECT_PATH=&lt;id&gt;@&lt;ms&gt;,...</code></td>
-<td>試験専用。起動から指定したミリ秒の時点で、描画経路の一覧の項目
-<code>&lt;id&gt;</code> を選びます (例
-<code>egl@6000,software@12000</code>)。人が一覧を選んだときと同じ処理を通ります</td>
-</tr>
-<tr>
-<td><code>BLINKGTK_PERMISSION_ALLOW</code></td>
-<td>デモが権限要求を自動で許可します。<strong>ライブラリ本体は既定で拒否します</strong></td>
-</tr>
-<tr>
-<td><code>BLINKGTK_INSPECTOR_DASH</code></td>
-<td>インスペクタのダッシュボードを開きます</td>
-</tr>
-<tr>
-<td><code>BLINKGTK_TEST_SUITE</code> /
-<code>BLINKGTK_TEST_CAPTURE</code></td>
-<td>デモの検証モード</td>
-</tr>
-<tr>
-<td><code>BLINKGTK_DEMO_NO_EBOOK</code> /
-<code>BLINKGTK_DEMO_NO_JLREQ</code></td>
-<td>デモ起動時の EBOOK 設定 / JLReq 組版の適用を止めます</td>
-</tr>
-<tr>
-<td><code>BLINKGTK_MUTTER_REACTIVATE</code> /
-<code>BLINKGTK_DEBUG_ISSUE_84</code></td>
-<td>ウィンドウの前面化まわりの切り分け用</td>
-</tr>
-<tr>
-<td><code>BLINKGTK_CHROMIUM_VERSION</code></td>
-<td><strong>廃止</strong>。同梱しない内部デモ専用の変数でした。配布物では使われません</td>
-</tr>
-<tr>
-<td><code>BLINKGTK_AUTO_RESIZE=&lt;回数&gt;</code></td>
-<td>デモがウィンドウを指定回数だけ自分でリサイズします
-(リサイズまわりの検証用)。<strong>止める指定ではありません</strong></td>
-</tr>
-<tr>
-<td><code>BLINKGTK_AUTO_FULLSCREEN=&lt;回数&gt;</code></td>
-<td>デモが 2.5
-秒ごとに全画面を指定回数だけ往復します。大きな一段のサイズ変化を作る検証用</td>
-</tr>
-</tbody>
-</table>
+<p>試験・検証のための変数 (陰性対照・試験専用・調査用の追跡)
+は、利用者が使うものではないので、この一覧から外しました。</p>
 <h2 id="4-廃止">4. 廃止</h2>
 <table>
 <thead>
