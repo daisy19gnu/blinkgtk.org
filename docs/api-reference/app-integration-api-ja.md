@@ -341,7 +341,7 @@ int main(int argc, char** argv) {
 
 ### TypeScript で使う
 
-`window.blinkgtk` の型定義 `blinkgtk.d.ts` を用意しています (リポジトリの `bindings/typescript/`。1.2.8 の実装と照らして書き、`tsc --strict` で確かめました)。プロジェクトに置くと、引数の誤りや、BlinkGTK の外 (普通のブラウザ) では `window.blinkgtk` が無いことを型で知らせます。
+`window.blinkgtk` の型定義 [`blinkgtk.d.ts`](https://blinkgtk.org/docs/api-reference/blinkgtk.d.ts) を用意しています (1.2.8 の実装と照らして書き、TypeScript 5.9 の `--strict` で確かめました)。ダウンロードしてプロジェクトに置き、`tsconfig.json` の `files` か `include` に入れます。プロジェクトに置くと、引数の誤りや、BlinkGTK の外 (普通のブラウザ) では `window.blinkgtk` が無いことを型で知らせます。
 
 ```ts
 const bridge = window.blinkgtk;   // 型は BlinkGtkBridge | undefined

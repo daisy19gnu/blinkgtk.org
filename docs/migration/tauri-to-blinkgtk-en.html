@@ -248,7 +248,8 @@ asset protocol, BlinkGTK does with a custom scheme handler
 <tr>
 <td><code>withGlobalTauri</code> / <code>@tauri-apps/api</code></td>
 <td><code>window.blinkgtk</code>, provided to the page's JavaScript.
-Types are in <code>blinkgtk.d.ts</code></td>
+Types are in <a
+href="https://blinkgtk.org/docs/api-reference/blinkgtk.d.ts"><code>blinkgtk.d.ts</code></a></td>
 </tr>
 <tr>
 <td>Capabilities and permissions</td>
@@ -268,31 +269,49 @@ integration API</a>.</p>
 <p>On the page, add a bridge that tags each request with an ID and
 resolves the Promise when the<br />
 reply with the same ID arrives. Save the following file as
-<code>blinkgtk-invoke.js</code> among your<br />
-application's sources. It registers the reply handler when it is loaded,
-so any page that imports<br />
-it keeps working after the page is reloaded.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// blinkgtk-invoke.js — used the same way as invoke from @tauri-apps/api/core</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> pending <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>()<span class="op">;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> seq <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">window</span><span class="op">.</span><span class="at">blinkgtk</span><span class="op">.</span><span class="fu">addMessageHandler</span>(<span class="st">&#39;invoke-reply&#39;</span><span class="op">,</span> (data) <span class="kw">=&gt;</span> {</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(data)<span class="op">;</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> p <span class="op">=</span> pending<span class="op">.</span><span class="fu">get</span>(r<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>p) <span class="cf">return</span><span class="op">;</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  pending<span class="op">.</span><span class="fu">delete</span>(r<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  r<span class="op">.</span><span class="at">ok</span> <span class="op">?</span> p<span class="op">.</span><span class="fu">resolve</span>(r<span class="op">.</span><span class="at">value</span>) <span class="op">:</span> p<span class="op">.</span><span class="fu">reject</span>(<span class="kw">new</span> <span class="bu">Error</span>(r<span class="op">.</span><span class="at">error</span>))<span class="op">;</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">invoke</span>(cmd<span class="op">,</span> args <span class="op">=</span> {}) {</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Promise</span>((resolve<span class="op">,</span> reject) <span class="kw">=&gt;</span> {</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> id <span class="op">=</span> <span class="op">++</span>seq<span class="op">;</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    pending<span class="op">.</span><span class="fu">set</span>(id<span class="op">,</span> { resolve<span class="op">,</span> reject })<span class="op">;</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">// pass a string, not an object (a 1.2.8 caveat when the data contains non-ASCII text)</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">window</span><span class="op">.</span><span class="at">blinkgtk</span><span class="op">.</span><span class="fu">postMessage</span>(<span class="st">&#39;invoke&#39;</span><span class="op">,</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({ id<span class="op">,</span> cmd<span class="op">,</span> args }))<span class="op">;</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
-<p>In the calling code, change only the import line.</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// was: import { invoke } from &#39;@tauri-apps/api/core&#39;;</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { invoke } <span class="im">from</span> <span class="st">&#39;./blinkgtk-invoke.js&#39;</span><span class="op">;</span></span></code></pre></div>
+<code>blinkgtk-invoke.ts</code> among your<br />
+application's sources, and put the type definitions <a
+href="https://blinkgtk.org/docs/api-reference/blinkgtk.d.ts"><code>blinkgtk.d.ts</code></a>
+next to it (so that<br />
+<code>include</code> in <code>tsconfig.json</code> covers it). It
+registers the reply handler when it is loaded, so any<br />
+page that imports it keeps working after the page is reloaded. If you
+write JavaScript, drop the<br />
+type annotations (<code>&lt;T&gt;</code>, <code>: string</code> and so
+on) and the <code>type</code> lines.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// blinkgtk-invoke.ts — used the same way as invoke from @tauri-apps/api/core</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> Pending <span class="op">=</span> { resolve<span class="op">:</span> (value<span class="op">:</span> <span class="dt">unknown</span>) <span class="kw">=&gt;</span> <span class="dt">void</span><span class="op">;</span> reject<span class="op">:</span> (error<span class="op">:</span> <span class="bu">Error</span>) <span class="kw">=&gt;</span> <span class="dt">void</span> }<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">type</span> Reply <span class="op">=</span> { id<span class="op">:</span> <span class="dt">number</span><span class="op">;</span> ok<span class="op">:</span> <span class="dt">boolean</span><span class="op">;</span> value<span class="op">?:</span> <span class="dt">unknown</span><span class="op">;</span> error<span class="op">?:</span> <span class="dt">string</span> }<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> pending <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span><span class="op">&lt;</span><span class="dt">number</span><span class="op">,</span> Pending<span class="op">&gt;</span>()<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> seq <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> bridge <span class="op">=</span> <span class="bu">window</span><span class="op">.</span><span class="at">blinkgtk</span><span class="op">;</span>   <span class="co">// undefined outside BlinkGTK (in an ordinary browser)</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>bridge<span class="op">?.</span><span class="fu">addMessageHandler</span>(<span class="st">&#39;invoke-reply&#39;</span><span class="op">,</span> (data) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(data) <span class="im">as</span> Reply<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> p <span class="op">=</span> pending<span class="op">.</span><span class="fu">get</span>(r<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>p) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  pending<span class="op">.</span><span class="fu">delete</span>(r<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (r<span class="op">.</span><span class="at">ok</span>) p<span class="op">.</span><span class="fu">resolve</span>(r<span class="op">.</span><span class="at">value</span>)<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> p<span class="op">.</span><span class="fu">reject</span>(<span class="kw">new</span> <span class="bu">Error</span>(r<span class="op">.</span><span class="at">error</span>))<span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">invoke</span><span class="op">&lt;</span>T<span class="op">&gt;</span>(cmd<span class="op">:</span> <span class="dt">string</span><span class="op">,</span> args<span class="op">:</span> <span class="bu">Record</span><span class="op">&lt;</span><span class="dt">string</span><span class="op">,</span> <span class="dt">unknown</span><span class="op">&gt;</span> <span class="op">=</span> {})<span class="op">:</span> <span class="bu">Promise</span><span class="op">&lt;</span>T<span class="op">&gt;</span> {</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>bridge) <span class="cf">return</span> <span class="bu">Promise</span><span class="op">.</span><span class="fu">reject</span>(<span class="kw">new</span> <span class="bu">Error</span>(<span class="st">&#39;window.blinkgtk is missing (not running in BlinkGTK)&#39;</span>))<span class="op">;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Promise</span><span class="op">&lt;</span>T<span class="op">&gt;</span>((resolve<span class="op">,</span> reject) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> id <span class="op">=</span> <span class="op">++</span>seq<span class="op">;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    pending<span class="op">.</span><span class="fu">set</span>(id<span class="op">,</span> { resolve<span class="op">:</span> (value) <span class="kw">=&gt;</span> <span class="fu">resolve</span>(value <span class="im">as</span> T)<span class="op">,</span> reject })<span class="op">;</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="co">// pass a string, not an object (a 1.2.8 caveat when the data contains non-ASCII text)</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    bridge<span class="op">.</span><span class="fu">postMessage</span>(<span class="st">&#39;invoke&#39;</span><span class="op">,</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({ id<span class="op">,</span> cmd<span class="op">,</span> args }))<span class="op">;</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>In the calling code, change only the import line. Type arguments such
+as <code>invoke&lt;string&gt;(...)</code> keep working.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// was: import { invoke } from &#39;@tauri-apps/api/core&#39;;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { invoke } <span class="im">from</span> <span class="st">&#39;./blinkgtk-invoke&#39;</span><span class="op">;</span></span></code></pre></div>
+<p>We type-checked this with TypeScript 5.9 <code>--strict</code>, built
+a page with Vite 6, ran it on 1.2.8 and<br />
+confirmed the round trip.</p>
 <p>The C side receives <code>{id, cmd, args}</code> on the
 <code>invoke</code> channel and sends <code>{id, ok, value}</code> back
 on the<br />
@@ -412,7 +431,7 @@ newlines</li>
 <li><strong>Navigating to another page removes the page's
 <code>addMessageHandler</code> handlers.</strong> Pages that
 import<br />
-<code>blinkgtk-invoke.js</code> register again on every load. Handlers
+<code>blinkgtk-invoke.ts</code> register again on every load. Handlers
 on the C side stay</li>
 <li><strong>If the page navigates before the reply is sent, the Promise
 is never resolved.</strong> For long<br />
@@ -422,10 +441,9 @@ work, report completion with a separate message</li>
 and the development server</h2>
 <p>A <code>dist/</code> built with Vite or similar can be served as is
 through a custom scheme. We confirmed<br />
-with 1.2.8 that
-<code>&lt;script type="module" crossorigin src="/assets/index-xxxx.js"&gt;</code>
-and module<br />
-<code>import</code> work.<br />
+with 1.2.8 that a page output by Vite 6, with
+<code>&lt;script type="module" crossorigin src="/assets/index-xxxx.js"&gt;</code>,<br />
+and module <code>import</code> work.<br />
 Do not decode the URI from the page before joining it to a path, and
 after joining, resolve the real<br />
 path and check that it is inside <code>dist/</code>. Rejecting
@@ -460,11 +478,9 @@ cannot).</p>
 <p>During development, load the development server's URL, just like
 Tauri's <code>devUrl</code>.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>blink_web_view_load_uri<span class="op">(</span>BLINK_WEB_VIEW<span class="op">(</span>view<span class="op">),</span> <span class="st">&quot;http://localhost:5173/&quot;</span><span class="op">);</span></span></code></pre></div>
-<p>For TypeScript there is a type definition for
-<code>window.blinkgtk</code>, <code>blinkgtk.d.ts</code><br />
-(<a
+<p>How to use the type definitions is described in <a
 href="../api-reference/app-integration-api-en.html#using-typescript">"Using
-TypeScript" in the application integration API</a>).<br />
+TypeScript" in the application integration API</a>.<br />
 We have not checked automatic reloading (HMR) from a development
 server.</p>
 <h2 id="features-without-an-equivalent-and-other-differences">Features

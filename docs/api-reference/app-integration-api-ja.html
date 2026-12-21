@@ -621,10 +621,13 @@ alt="ページの JavaScript と C アプリのメッセージング。postMessa
 非対称な設計です</li>
 </ol>
 <h3 id="typescript-で使う">TypeScript で使う</h3>
-<p><code>window.blinkgtk</code> の型定義 <code>blinkgtk.d.ts</code>
-を用意しています (リポジトリの <code>bindings/typescript/</code>。1.2.8
-の実装と照らして書き、<code>tsc --strict</code>
-で確かめました)。プロジェクトに置くと、引数の誤りや、BlinkGTK の外
+<p><code>window.blinkgtk</code> の型定義 <a
+href="https://blinkgtk.org/docs/api-reference/blinkgtk.d.ts"><code>blinkgtk.d.ts</code></a>
+を用意しています (1.2.8 の実装と照らして書き、TypeScript 5.9 の
+<code>--strict</code>
+で確かめました)。ダウンロードしてプロジェクトに置き、<code>tsconfig.json</code>
+の <code>files</code> か <code>include</code>
+に入れます。プロジェクトに置くと、引数の誤りや、BlinkGTK の外
 (普通のブラウザ) では <code>window.blinkgtk</code>
 が無いことを型で知らせます。</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode ts"><code class="sourceCode typescript"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> bridge <span class="op">=</span> <span class="bu">window</span><span class="op">.</span><span class="at">blinkgtk</span><span class="op">;</span>   <span class="co">// 型は BlinkGtkBridge | undefined</span></span>
