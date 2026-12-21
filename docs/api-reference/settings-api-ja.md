@@ -661,4 +661,4 @@ blink_web_view_load_uri(BLINK_WEB_VIEW(view), "https://example.com/");
 
 **ライセンス**: BSD-3-Clause
 **プロジェクト**: BlinkGTK
-**メンテナー**: BlinkGTK Lead <daisy19@gmail.com>
+**メンテナー**: BlinkGTK Project <contact@blinkgtk.org>

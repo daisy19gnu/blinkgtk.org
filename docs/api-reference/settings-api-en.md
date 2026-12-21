@@ -646,4 +646,4 @@ calls above and rebuild it (the `Makefile` in `examples/` builds it as is).
 
 **License**: BSD-3-Clause
 **Project**: BlinkGTK
-**Maintainer**: BlinkGTK Project <daisy19@gmail.com>
+**Maintainer**: BlinkGTK Project <contact@blinkgtk.org>

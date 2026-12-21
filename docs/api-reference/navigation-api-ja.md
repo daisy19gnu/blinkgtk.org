@@ -487,4 +487,4 @@ blink_web_view_stop(web_view);  // 関数名が変更
 
 **ライセンス**: BSD-3-Clause
 **プロジェクト**: BlinkGTK
-**メンテナー**: BlinkGTK Lead <daisy19@gmail.com>
+**メンテナー**: BlinkGTK Project <contact@blinkgtk.org>

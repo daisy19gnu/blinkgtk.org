@@ -485,4 +485,4 @@ blink_web_view_stop(web_view);  // Function renamed
 
 **License**: BSD-3-Clause
 **Project**: BlinkGTK
-**Maintainer**: BlinkGTK Project <daisy19@gmail.com>
+**Maintainer**: BlinkGTK Project <contact@blinkgtk.org>
