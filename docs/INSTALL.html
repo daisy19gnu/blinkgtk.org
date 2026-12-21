@@ -230,7 +230,7 @@ automatically.</p>
 <h3 id="3-2-展開">3-2. 展開</h3>
 <p>FHS 構成(<code>usr/</code>,
 <code>etc/</code>)なのでルートに展開します:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar <span class="at">-C</span> / <span class="at">-xzf</span> blinkgtk-1.2.8-build4-linux-x86_64.tar.gz</span>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar <span class="at">-C</span> / <span class="at">-xzf</span> blinkgtk-1.2.8-build4-linux-x86_64.tar.gz <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ldconfig</span></code></pre></div>
 <p>システムを汚したくない場合は任意の prefix に展開し、実行時に
 <code>LD_LIBRARY_PATH</code> を通してください:</p>
@@ -280,7 +280,7 @@ class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#
 <div class="sourceCode" id="cb13"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> rm <span class="at">-rf</span> /opt/blinkgtk</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> mkdir <span class="at">-p</span> /opt/blinkgtk</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar xzf blinkgtk-1.2.8-build4-linux-x86_64.tar.gz <span class="at">-C</span> /opt/blinkgtk</span></code></pre></div>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar xzf blinkgtk-1.2.8-build4-linux-x86_64.tar.gz <span class="at">-C</span> /opt/blinkgtk <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span></span></code></pre></div>
 <h3 id="アップデート後の確認">アップデート後の確認</h3>
 <div class="sourceCode" id="cb14"><pre
 class="sourceCode sh"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pkg-config</span> <span class="at">--modversion</span> blinkgtk-0.1   <span class="co"># 新しい版数が返るか</span></span></code></pre></div>

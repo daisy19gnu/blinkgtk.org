@@ -140,7 +140,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                 ./libblinkgtk-0.1-dev_1.2.8-build4-1_amd64.deb</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 汎用 tarball (FHS の構成。ルートに展開します。依存ライブラリは先に入れてください)</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar <span class="at">-C</span> / <span class="at">-xzf</span> blinkgtk-1.2.8-build4-linux-x86_64.tar.gz</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar <span class="at">-C</span> / <span class="at">-xzf</span> blinkgtk-1.2.8-build4-linux-x86_64.tar.gz <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ldconfig</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 詳しい手順 (依存ライブラリ・任意の場所への展開) は INSTALL.md</span></span></code></pre></div>
 <h3 id="22-pkg-config-で確認">2.2 pkg-config で確認</h3>

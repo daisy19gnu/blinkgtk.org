@@ -193,7 +193,7 @@ documentation(<code>/usr/share/doc/blinkgtk-0.1/</code>):</p>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build4-1_amd64.deb</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># tarball(依存の導入手順は INSTALL.md 参照 / see INSTALL.md for dependencies)</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar <span class="at">-C</span> / <span class="at">-xzf</span> blinkgtk-1.2.8-build4-linux-x86_64.tar.gz <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> ldconfig</span></code></pre></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar <span class="at">-C</span> / <span class="at">-xzf</span> blinkgtk-1.2.8-build4-linux-x86_64.tar.gz <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> ldconfig</span></code></pre></div>
 <h2 id="動作環境--requirements">動作環境 / Requirements</h2>
 <ul>
 <li>x86_64 / glibc 2.44+ / <strong>Wayland セッション必須</strong> /
