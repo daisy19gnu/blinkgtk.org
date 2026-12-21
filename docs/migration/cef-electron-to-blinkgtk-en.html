@@ -485,7 +485,9 @@ Promise</td>
 <td><code>CefRenderProcessHandler::OnContextCreated()</code></td>
 <td>preload script</td>
 <td><code>blink_web_view_inject_user_script(view, script, TRUE)</code>.
-Register it before the first <code>blink_web_view_load_uri()</code></td>
+Register it before the first <code>blink_web_view_load_uri()</code>. In
+BlinkGTK for Windows 1.2.8-build3 the script was found not to be visible
+to the page's first script</td>
 </tr>
 <tr>
 <td>Insert CSS</td>

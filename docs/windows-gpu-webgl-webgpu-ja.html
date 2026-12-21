@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Windows 版の WebGL・WebGL2・WebGPU (実測) — BlinkGTK (Windows
+版)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="docs.css" />
+<meta name="description" content="BlinkGTK for Windows 1.2.8-build3 (Chromium 159.0.8154.58) で、WebGL・WebGL2・WebGPU が動くかどうかと、100 万点の点群を毎フレーム描き直したときの描画時間を測りました。既定の経路と、環境変数 BLINKGTK_WIN_GPU_PATH=vu">
+<link rel="canonical" href="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows 版の WebGL・WebGL2・WebGPU (実測) — BlinkGTK (Windows 版)">
+<meta property="og:description" content="BlinkGTK for Windows 1.2.8-build3 (Chromium 159.0.8154.58) で、WebGL・WebGL2・WebGPU が動くかどうかと、100 万点の点群を毎フレーム描き直したときの描画時間を測りました。既定の経路と、環境変数 BLINKGTK_WIN_GPU_PATH=vu">
+<meta property="og:url" content="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-ja.html">
+<meta property="og:site_name" content="BlinkGTK">
+<meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/privacy-consent.js" defer></script>
+<link rel="alternate" hreflang="en" href="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-en.html">
+<link rel="alternate" hreflang="ja" href="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-ja.html">
+</head>
+<body>
+<div class="wrap"><div class="navbar">
+  <a href="index.html">Documentation</a> ·
+  <a href="../index.html">BlinkGTK</a> ·
+  <span class="langsw"><strong>日本語</strong> / <a href="windows-gpu-webgl-webgpu-en.html" hreflang="en" lang="en">English</a></span>
+</div><div class="card doc"><p class="platbar" data-platform="windows">この頁は <strong>Windows 版</strong> (BlinkGTK for Windows) の説明です。Linux をお使いの方は <a href="index.html">Linux 版の文書</a>へ。macOS 版の文書は準備中です。</p>
+<h1 id="windows-版の-webglwebgl2webgpu-実測">Windows 版の
+WebGL・WebGL2・WebGPU (実測)</h1>
+<p>BlinkGTK for Windows 1.2.8-build3 (Chromium 159.0.8154.58)
+で、WebGL・WebGL2・WebGPU が動くかどうかと、100
+万点の点群を毎フレーム描き直したときの描画時間を測りました。既定の経路と、環境変数
+<code>BLINKGTK_WIN_GPU_PATH=vulkan</code>
+を付けた経路を比べています。測定は 2026-12-21 に 1
+台の機械で行いました。ほかの GPU
+やドライバでの結果は、まだありません。</p>
+<h2 id="結果">結果</h2>
+<p>各条件を 3 回ずつ測りました。単位は 1 フレームあたりのミリ秒 (ms)
+で、小さいほど速いです。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>既定の経路</th>
+<th><code>BLINKGTK_WIN_GPU_PATH=vulkan</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WebGL (WebGL1) の描画</td>
+<td>動く (3 回とも)。250.2 / 257.3 / 326.9 ms</td>
+<td>動く (3 回とも)。22.6 / 21.9 / 21.7 ms</td>
+</tr>
+<tr>
+<td>WebGL2 の描画</td>
+<td>動く (3 回とも)。260.4 / 318.9 / 396.1 ms</td>
+<td>動く (3 回とも)。18.9 / 18.8 / 18.6 ms</td>
+</tr>
+<tr>
+<td>WebGPU</td>
+<td>adapter を取得できない (3 回とも)</td>
+<td>adapter・device・計算・描画とも動く (3 回とも)。16.4 / 16.5 / 16.5
+ms</td>
+</tr>
+<tr>
+<td>頁が報告したレンダラー (WebGL)・adapter (WebGPU)</td>
+<td>WebGL は Microsoft Basic Render Driver (ソフトウェアの描画)。WebGPU
+は adapter なし</td>
+<td>WebGL は Intel Iris Xe。WebGPU は
+vendor=intel、architecture=gen-12lp</td>
+</tr>
+</tbody>
+</table>
+<p>各セルの 3 つの値は、1 回目・2 回目・3 回目の順です。WebGL・WebGL2
+の描画は、どちらの経路でも、コンテキストの作成と、赤い面を描いて 1
+画素を読み戻す確認に合格しました。</p>
+<p>読み方:</p>
+<ul>
+<li>既定の経路でも WebGL・WebGL2 は動きました。この機械では、WebGL
+のレンダラーが Microsoft Basic Render Driver (ソフトウェアの描画)
+で、100 万点では 1 フレームに 250 ms
+以上かかりました。この機械で既定の経路がソフトウェアになる原因は、調べていません。</li>
+<li><code>BLINKGTK_WIN_GPU_PATH=vulkan</code> を付けると、WebGL・WebGL2
+のレンダラーは Intel Iris Xe、WebGPU の adapter は Intel (gen-12lp)
+として報告され、100 万点で 1 フレーム 16〜23 ms でした。測ったのは 100
+万点の点群 1
+種類だけで、点数を変えたときの傾向や、軽い描画での差は測っていません。</li>
+<li>WebGPU は、vulkan の経路でだけ動きました。既定の経路で adapter
+を取得できない原因は、調べていません。</li>
+<li>WebGPU の 16.4 ms は、表示の更新間隔 (この機械の設定は 59 Hz)
+に近い値です。描画のたびに次の更新を待つ測り方なので、WebGPU
+の速さの上限とは読まないでください
+(更新の実際の間隔は測っていません)。WebGL・WebGL2 の 18〜23 ms
+は更新間隔を超えているので、この注意の対象ではありません。</li>
+<li>表の「描画」は、エラーなしで描画の命令を最後まで出せたことを指します。点群の描画内容の画素は確認していません。</li>
+</ul>
+<h2 id="測定の条件">測定の条件</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS</td>
+<td>Windows 11 Pro、build 26300</td>
+</tr>
+<tr>
+<td>CPU・GPU</td>
+<td>Intel Core i5-1140G7、Intel Iris Xe Graphics (ドライバ
+32.0.101.7088)</td>
+</tr>
+<tr>
+<td>画面</td>
+<td>1920x1280、更新 59 Hz、拡大率 125% (OS の設定。頁の devicePixelRatio
+は 1.25)</td>
+</tr>
+<tr>
+<td>BlinkGTK</td>
+<td>1.2.8-build3 (Chromium 159.0.8154.58)。測った実行ファイル自体の
+<code>--version</code> ではなく、同じ版のインストーラのインストール先で
+<code>--version</code> を実行した出力</td>
+</tr>
+<tr>
+<td>測定の頁</td>
+<td>100
+万点の点群を、螺旋状に並べて回転させながら、<code>gl.POINTS</code>
+(WebGPU は point-list) で毎フレーム描く。120
+フレームの所要時間を、<code>requestAnimationFrame</code>
+ごとに待って測る</td>
+</tr>
+<tr>
+<td>設定</td>
+<td>既定の経路は環境変数なし。vulkan の経路は
+<code>BLINKGTK_WIN_GPU_PATH=vulkan</code> だけ</td>
+</tr>
+<tr>
+<td>実行</td>
+<td>対話セッションで実行 (ヘッドレスではない)</td>
+</tr>
+</tbody>
+</table>
+<p>注意:</p>
+<ul>
+<li>測定中の頁の動きが遅くなったとき、描画の通知が来ないために 250 ms
+で次へ進める処理が入ります。その回数 (<code>raf_timeouts</code>、1
+回の実行全体の回数) は、既定の経路で 2〜5 回、vulkan の経路で 0〜1
+回でした。ウィンドウが隠れていなかったことは、画面の撮影では確認していません。回数は
+3 つの測定をまたぐ合計で、どの測定の最中に起きたかは分からないため、1
+回起きると 1 フレームあたり約 2 ms (250 ms ÷ 120 フレーム)
+が加わりえます。</li>
+<li>vulkan の経路でも、WebGL のレンダラー名は ANGLE の Direct3D11
+と表示されます (この経路の内部の設定による。同梱の
+<code>gpu-modes-ja.md</code>)。表示に使う GPU 合成の結果を GTK の Vulkan
+へ渡す経路であって、WebGL が Vulkan
+で動いたという意味ではありません。</li>
+<li>vulkan の経路は試験段階です。使い方と注意は、同梱の
+<code>gpu-modes-ja.md</code> (「描画経路」。日本語版のみ)
+を参照してください。</li>
+<li>この測定では、<code>BLINKGTK_WIN_GPU_PATH=vulkan</code> を付けたこと
+(vulkan の 3
+回のブラウザの出力に、その設定を認識した行があります。既定の 3
+回には、この行がありません) と、頁が報告した GPU を記録しました。公開
+API <code>blink_web_view_get_render_path()</code> の答え (P4)
+は、測定中に取っていません。</li>
+</ul>
+<h2 id="確認していないこと">確認していないこと</h2>
+<ul>
+<li>公開 API <code>blink_web_view_get_render_path()</code> が測定中に
+<code>P4</code> を返したこと。</li>
+<li>NVIDIA・AMD の GPU、ほかの Intel の世代、ほかのドライバの版。</li>
+<li>拡大率 125% 以外、複数のモニタ、ウィンドウを隠した状態。</li>
+<li>1 台の機械で各 3
+回の結果です。回ごとのばらつきは、既定の経路で大きく (WebGL2 で 260〜396
+ms)、統計としての信頼区間は出していません。</li>
+<li>WebGPU の既定の経路で adapter を取得できない原因。</li>
+<li>点数を変えたときの傾向 (100 万点だけを測っています)。</li>
+</ul>
+<h2 id="改訂履歴">改訂履歴</h2>
+<table>
+<thead>
+<tr>
+<th>日付</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-21</td>
+<td>初版。1 台の機械での実測 (既定・vulkan 各 3 回)</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>raf_timeouts の説明に、測定への影響が分からないことを足した。vulkan
+の経路でも WebGL のレンダラー名が Direct3D11
+と出る旨を足した。gpu-modes-ja.md の表題を直した</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
+</div></div>

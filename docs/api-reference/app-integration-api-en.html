@@ -900,6 +900,12 @@ it takes effect from the next page that starts a renderer process<br />
 same renderer<br />
 process. If two views register different scripts, both views get
 both</li>
+<li><strong>On Windows (BlinkGTK for Windows 1.2.8-build3), a script
+registered with <code>TRUE</code> was not visible to<br />
+the page's first script</strong> (the call itself succeeds). Do not rely
+on it running before the page.<br />
+<code>FALSE</code> (run once on the current page) works on Windows
+too</li>
 </ul></li>
 <li><p>Scripts run in the same variable space as the page itself (the
 main world).<br />

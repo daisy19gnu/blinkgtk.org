@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BlinkGTK for Windows — Test results (v1.2.8-build3) — BlinkGTK
+(Windows)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="docs.css" />
+<meta name="description" content="This page states how far we checked v1.2.8-build3, with the conditions. The entry page (Getting started) carries only the main points.">
+<link rel="canonical" href="https://blinkgtk.org/docs/windows-test-results-en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BlinkGTK for Windows — Test results (v1.2.8-build3) — BlinkGTK (Windows)">
+<meta property="og:description" content="This page states how far we checked v1.2.8-build3, with the conditions. The entry page (Getting started) carries only the main points.">
+<meta property="og:url" content="https://blinkgtk.org/docs/windows-test-results-en.html">
+<meta property="og:site_name" content="BlinkGTK">
+<meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/privacy-consent.js" defer></script>
+<link rel="alternate" hreflang="ja" href="https://blinkgtk.org/docs/windows-test-results-ja.html">
+<link rel="alternate" hreflang="en" href="https://blinkgtk.org/docs/windows-test-results-en.html">
+<link rel="alternate" hreflang="x-default" href="https://blinkgtk.org/docs/windows-test-results-en.html">
+</head>
+<body>
+<div class="wrap"><div class="navbar">
+  <a href="index.html">Documentation</a> ·
+  <a href="../index.html">BlinkGTK</a> ·
+  <span class="langsw"><a href="windows-test-results-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
+</div><div class="card doc"><p class="platbar" data-platform="windows">This page is for <strong>Windows</strong> (BlinkGTK for Windows). On Linux, see the <a href="index.html">Linux documentation</a>. macOS documentation is in preparation.</p>
+<h1 id="blinkgtk-for-windows--test-results-v128-build3">BlinkGTK for
+Windows — Test results (v1.2.8-build3)</h1>
+<p>This page states how far we checked v1.2.8-build3, with the
+conditions. The entry page (<a
+href="windows-getting-started-en.html">Getting started</a>) carries only
+the main points.</p>
+<h2 id="1-post-build-checks">1. Post-build checks</h2>
+<p>This page describes <strong>v1.2.8-build3</strong> (Chromium
+159.0.8154.58). We built it on the Windows 11 build 26300 host on
+2026-12-14 and ran our post-build checks (24 items, including the
+preparation and build-confirmation items): calls to 69 of the 163 public
+API entry points, rendering, default and GPU display paths, window
+operations, the sandbox API, typesetting features, warichu, input
+(mouse, keyboard, Japanese input, context menu, dropping onto a page
+from outside, touch and JIS keyboard keys), display scaling and two
+views in one window. On the first run 22 of the 24 were as expected; the
+2 display checks failed because another project's test application was
+left open on the test desktop and appeared in the screenshots (we judged
+this from the desktop screenshot), and they passed when run again after
+that application was closed. We measured at 125% display scaling, and
+also ran 11 items (including 1 build-preparation item) at 150% and 200%
+on the final build: all passed at 150%. At 200%, two kinds of our checks
+(three runs) did not pass in that measurement; on 2026-12-15 we found
+that both were errors in our checks and fixed them, and they pass at
+200%, 150% and 125% (the product code is unchanged). Except for the
+checks of the portable ZIP, the devel ZIP and the installer, these
+checks used the executable and libraries in the build directory, not the
+finished ZIP. The portable ZIP was also unpacked and run on its own,
+with no DLLs loaded from the build tree. <strong>The known limit of this
+version is that our Japanese input check at 150% and 200% display
+scaling can fail on the first run after the scaling is switched</strong>
+(see <a href="windows-upgrade-notes-en.html">Upgrading from an earlier
+version</a>).</p>
+<h2 id="2-calls-to-the-public-api">2. Calls to the public API</h2>
+<ul>
+<li>How we count: from the public header we take the function names,
+leaving out the declarations that disappear on Windows (inside
+<code>#ifndef _WIN32</code>), and keep the names that are also in the
+export table of <code>blinkgtk.dll</code>. That gives
+<strong>163</strong>.</li>
+<li>We called and confirmed <strong>69 functions (42%)</strong>
+(remeasured on 2026-12-22 on the final build of 1.2.8-build3; all items
+of the check passed). The earlier figure "70 (43%)" counted one check of
+a signal registration as a function, which was an error.</li>
+<li>The other 94 do not mean "broken"; they are not yet part of the
+automatic check. The list of the 94 names goes with the release
+page.</li>
+</ul>
+<h2 id="3-gpu-paths-and-webgl-webgl2-webgpu">3. GPU paths and WebGL,
+WebGL2, WebGPU</h2>
+<p>We measured WebGL, WebGL2 and WebGPU on the default path and on the
+experimental <code>BLINKGTK_WIN_GPU_PATH=vulkan</code>. The conditions
+and the table of results are on <a
+href="windows-gpu-webgl-webgpu-en.html">WebGL, WebGL2 and WebGPU
+measurements</a>.</p>
+<h2 id="4-what-we-did-not-check">4. What we did not check</h2>
+<ul>
+<li>Windows 10, GPUs other than Intel Iris Xe, arm64.</li>
+<li>The SmartScreen screen on a clean Windows (we did not check the
+screen for this version).</li>
+<li>Long-press and pinch on touch, the IME switching keys on a JIS
+keyboard and AltGr, dragging from a page to the outside.</li>
+<li>For Japanese input, only Microsoft IME.</li>
+</ul>
+<hr />
+<h2 id="change-history">Change history</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>Moved the paragraph on test results out of "Getting started" into
+this page. Corrected the number of API calls checked to 69 (42%)</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
+</div></div>

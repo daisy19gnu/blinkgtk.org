@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>WebGL, WebGL2 and WebGPU on Windows (measured) — BlinkGTK
+(Windows)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="docs.css" />
+<meta name="description" content="On BlinkGTK for Windows 1.2.8-build3 (Chromium 159.0.8154.58), we measured whether WebGL, WebGL2 and WebGPU work, and how long it takes to redraw a point cloud ">
+<link rel="canonical" href="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-en.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="WebGL, WebGL2 and WebGPU on Windows (measured) — BlinkGTK (Windows)">
+<meta property="og:description" content="On BlinkGTK for Windows 1.2.8-build3 (Chromium 159.0.8154.58), we measured whether WebGL, WebGL2 and WebGPU work, and how long it takes to redraw a point cloud ">
+<meta property="og:url" content="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-en.html">
+<meta property="og:site_name" content="BlinkGTK">
+<meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/privacy-consent.js" defer></script>
+<link rel="alternate" hreflang="ja" href="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-ja.html">
+<link rel="alternate" hreflang="en" href="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-en.html">
+<link rel="alternate" hreflang="x-default" href="https://blinkgtk.org/docs/windows-gpu-webgl-webgpu-en.html">
+</head>
+<body>
+<div class="wrap"><div class="navbar">
+  <a href="index.html">Documentation</a> ·
+  <a href="../index.html">BlinkGTK</a> ·
+  <span class="langsw"><a href="windows-gpu-webgl-webgpu-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
+</div><div class="card doc"><p class="platbar" data-platform="windows">This page is for <strong>Windows</strong> (BlinkGTK for Windows). On Linux, see the <a href="index.html">Linux documentation</a>. macOS documentation is in preparation.</p>
+<h1 id="webgl-webgl2-and-webgpu-on-windows-measured">WebGL, WebGL2 and
+WebGPU on Windows (measured)</h1>
+<p>On BlinkGTK for Windows 1.2.8-build3 (Chromium 159.0.8154.58), we
+measured whether WebGL, WebGL2 and WebGPU work, and how long it takes to
+redraw a point cloud of one million points on every frame. We compared
+the default path with the path selected by the environment variable
+<code>BLINKGTK_WIN_GPU_PATH=vulkan</code>. The measurement was done on
+2026-12-21 on one machine. We have no results yet for other GPUs or
+drivers.</p>
+<h2 id="results">Results</h2>
+<p>Each condition was measured three times. Values are milliseconds per
+frame; smaller is faster.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Default path</th>
+<th><code>BLINKGTK_WIN_GPU_PATH=vulkan</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WebGL (WebGL1) drawing</td>
+<td>Works (3 of 3). 250.2 / 257.3 / 326.9 ms</td>
+<td>Works (3 of 3). 22.6 / 21.9 / 21.7 ms</td>
+</tr>
+<tr>
+<td>WebGL2 drawing</td>
+<td>Works (3 of 3). 260.4 / 318.9 / 396.1 ms</td>
+<td>Works (3 of 3). 18.9 / 18.8 / 18.6 ms</td>
+</tr>
+<tr>
+<td>WebGPU</td>
+<td>No adapter is returned (3 of 3)</td>
+<td>Adapter, device, compute and drawing all work (3 of 3). 16.4 / 16.5
+/ 16.5 ms</td>
+</tr>
+<tr>
+<td>Renderer reported by the page (WebGL) / adapter (WebGPU)</td>
+<td>WebGL: Microsoft Basic Render Driver (software rendering). WebGPU:
+no adapter</td>
+<td>WebGL: Intel Iris Xe. WebGPU: vendor=intel,
+architecture=gen-12lp</td>
+</tr>
+</tbody>
+</table>
+<p>The three values in a cell are the first, second and third run. With
+both paths, WebGL and WebGL2 passed the context creation and the check
+that draws a red surface and reads one pixel back.</p>
+<p>How to read this:</p>
+<ul>
+<li>With the default path, WebGL and WebGL2 worked. On this machine the
+WebGL renderer was Microsoft Basic Render Driver (software rendering),
+and one million points took more than 250 ms per frame. We have not
+investigated why the default path uses software rendering on this
+machine.</li>
+<li>With <code>BLINKGTK_WIN_GPU_PATH=vulkan</code>, the WebGL and WebGL2
+renderer was reported as Intel Iris Xe and the WebGPU adapter as Intel
+(gen-12lp), and one million points took 16 to 23 ms per frame. We
+measured only one point cloud of one million points; we did not measure
+how the numbers change with the point count, or the difference for light
+drawing.</li>
+<li>WebGPU worked only with the vulkan path. We have not investigated
+why no adapter is returned with the default path.</li>
+<li>The 16.4 ms for WebGPU is close to the display refresh interval (the
+setting on this machine is 59 Hz). The measurement waits for the next
+refresh on every frame, so do not read it as the speed limit of WebGPU
+(we did not measure the actual refresh interval). The 18 to 23 ms of
+WebGL and WebGL2 exceed the refresh interval, so this caution does not
+apply to them.</li>
+<li>"Drawing" in the table means that the drawing commands were issued
+to the end without errors. We did not check the pixels of the drawn
+point cloud.</li>
+</ul>
+<h2 id="measurement-conditions">Measurement conditions</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS</td>
+<td>Windows 11 Pro, build 26300</td>
+</tr>
+<tr>
+<td>CPU and GPU</td>
+<td>Intel Core i5-1140G7, Intel Iris Xe Graphics (driver
+32.0.101.7088)</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>1920x1280, 59 Hz refresh, 125% scaling (the OS setting; the page's
+devicePixelRatio was 1.25)</td>
+</tr>
+<tr>
+<td>BlinkGTK</td>
+<td>1.2.8-build3 (Chromium 159.0.8154.58), from <code>--version</code>
+run in an installation of the installer of the same build, not from the
+measured executable itself</td>
+</tr>
+<tr>
+<td>Test page</td>
+<td>Draws one million points on a spiral shape that rotates on every
+frame (<code>gl.POINTS</code>; point-list for WebGPU). The time for 120
+frames is measured, waiting for <code>requestAnimationFrame</code> on
+each frame</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>The default path uses no environment variable. The vulkan path uses
+only <code>BLINKGTK_WIN_GPU_PATH=vulkan</code></td>
+</tr>
+<tr>
+<td>Run</td>
+<td>In an interactive session (not headless)</td>
+</tr>
+</tbody>
+</table>
+<p>Notes:</p>
+<ul>
+<li>When the page slows down during the measurement and the draw
+notification does not arrive, the page moves on after 250 ms. The number
+of such cases (<code>raf_timeouts</code>, counted over one whole run)
+was 2 to 5 with the default path and 0 to 1 with the vulkan path. We did
+not check by screenshot that the window was not hidden. The count is a
+total over the three measurements, so we cannot tell during which one it
+happened; one occurrence can add about 2 ms per frame (250 ms divided by
+120 frames).</li>
+<li>On the vulkan path, the WebGL renderer name still shows ANGLE
+Direct3D11 (because of an internal setting of this path; see the bundled
+<code>gpu-modes-ja.md</code>). The path hands the GPU-composited result
+to GTK's Vulkan renderer; it does not mean that WebGL ran on
+Vulkan.</li>
+<li>The vulkan path is experimental. For how to use it and for cautions,
+see <code>gpu-modes-ja.md</code> ("Render paths", Japanese only) in the
+bundle.</li>
+<li>In this measurement we recorded that
+<code>BLINKGTK_WIN_GPU_PATH=vulkan</code> was set (the browser output of
+all three vulkan runs has a line showing it recognized the setting; the
+three default runs do not have this line) and the GPU the page reported.
+We did not take the answer of the public API
+<code>blink_web_view_get_render_path()</code> (P4) during the
+measurement.</li>
+</ul>
+<h2 id="not-checked">Not checked</h2>
+<ul>
+<li>That the public API <code>blink_web_view_get_render_path()</code>
+returned <code>P4</code> during the measurement.</li>
+<li>NVIDIA and AMD GPUs, other Intel generations, other driver
+versions.</li>
+<li>Scaling other than 125%, multiple monitors, a hidden window.</li>
+<li>These are three runs on one machine. The run-to-run variation is
+large with the default path (260 to 396 ms for WebGL2), and no
+confidence interval was computed.</li>
+<li>Why no adapter is returned for WebGPU with the default path.</li>
+<li>How the numbers change with the point count (only one million points
+was measured).</li>
+</ul>
+<h2 id="revision-history">Revision history</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-21</td>
+<td>First version. Measured on one machine (default and vulkan, three
+runs each)</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Added that the effect of raf_timeouts on the measurement is unknown,
+and that the WebGL renderer name still shows Direct3D11 on the vulkan
+path. Corrected the title of gpu-modes-ja.md</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
+</div></div>

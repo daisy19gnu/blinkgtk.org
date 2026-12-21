@@ -22,6 +22,71 @@
       vertical-align: middle;
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="docs.css" />
 <meta name="description" content="BlinkGTK for Windows は、Chromium の描画エンジン (Blink) を、GTK4 のウィジェットとして C から使えるようにしたライブラリです。 ZIP を展開して bin\blinkgtk_browser.exe を実行すれば、すぐに動きます (管理者権限は要りません)。 Linux 版と">
@@ -50,41 +115,113 @@
 のウィジェットとして C から使えるようにしたライブラリです。<br />
 ZIP を展開して <code>bin\blinkgtk_browser.exe</code>
 を実行すれば、すぐに動きます (管理者権限は要りません)。<br />
-Linux 版とほぼ同じ API で、同じコードを両方の OS で使えます
-(違いは、下の「Linux 版との違い」にまとめました)。</p>
+Linux 版とほぼ同じ API で、同じコードを両方の OS で使えます。</p>
 <p>この頁は <strong>v1.2.8-build3</strong> (Chromium 159.0.8154.58)
-の内容です。Windows 11 の build 26300 で、2026-12-14
-にビルドし、ビルド後の自動検査 24 項目 (準備とビルド確認を含む)
-を実行しました。内容は、公開 API 163 件のうち 70
-件の呼び出し・描画・既定 / GPU
-の表示経路・ウィンドウ操作・サンドボックス API・組版機能・割注・入力
-(マウス・キーボード・日本語入力・右クリックメニュー・外部から頁へのドロップ・タッチ・JIS
-配列)・拡大率・1 つのウィンドウに 2 つのビューです。初回は 22
-項目が期待どおりで、表示の検査 2
-本は、別のプロジェクトの試験アプリが検査用のデスクトップに残り、撮影に写り込んだことによる不合格と判断しました
-(デスクトップの画面で確認)。そのアプリを閉じたあとの再実行で、2
-本とも合格しました。拡大率は 125% で測り、150% と 200% も最終のビルドで
-11 項目 (ビルドの準備 1 項目を含む) を測りました。150%
-はすべて合格しました。200% は、この測定では 2 種類の検査 (実行は 3 回)
-が合格しませんでしたが、2026-12-15
-に、どちらも検査側の誤りと分かって直し、200%・150%・125% で合格しました
-(製品のコードは変えていません)。ここまでの確認のうち、portable
-ZIP・devel ZIP・インストーラの確認を除くものは、完成した ZIP
-ではなくビルドディレクトリの exe とライブラリで行いました。portable ZIP
-は展開したものだけで起動・描画でき、ビルドツリー由来の DLL
-を読み込まないことも確かめています。<strong>この版の既知の制限は、拡大率
-200%
-の日本語入力の検査が、拡大率を切り替えたあとの最初の実行で不合格になることがある点です</strong>
-(<a href="#前の版から上げる方">前の版から上げる方</a>を参照)。</p>
-<p><strong>目次</strong>: <a href="#どんな方向けか">どんな方向けか</a> /
-<a href="#動かす">動かす</a> / <a
-href="#インストーラを使う場合">インストーラを使う場合</a> / <a
+の内容です。</p>
+<p><strong>目次</strong>: <a href="#何が作れるか">何が作れるか</a> / <a
+href="#画面の例">画面の例</a> / <a href="#確認した環境">確認した環境</a>
+/ <a href="#既知の制限">既知の制限</a> / <a
+href="#どんな方向けか">どんな方向けか</a> / <a href="#動かす">動かす</a>
+/ <a href="#インストーラを使う場合">インストーラを使う場合</a> / <a
 href="#動いたか確かめる">動いたか確かめる</a> / <a
-href="#動作条件">動作条件</a> / <a href="#組み込む方">組み込む方</a> /
-<a href="#前の版から上げる方">前の版から上げる方</a> / <a
-href="#linux-版との違い">Linux 版との違い</a> / <a
-href="#試験段階の-gpu-の経路">試験段階の GPU の経路</a> / <a
-href="#困ったとき">困ったとき</a></p>
+href="#動作条件">動作条件</a> / <a
+href="#見本-頁から-c-の関数を呼ぶ">見本: 頁から C の関数を呼ぶ</a> / <a
+href="#使える言語">使える言語</a> / <a
+href="#windows-で使えない機能">Windows で使えない機能</a> / <a
+href="#組み込む方">組み込む方</a> / <a href="#linux-版との違い">Linux
+版との違い</a> / <a href="#試験段階の-gpu-の経路">試験段階の GPU
+の経路</a> / <a href="#困ったとき">困ったとき</a> / <a
+href="#関連の頁">関連の頁</a></p>
+<hr />
+<h2 id="何が作れるか">何が作れるか</h2>
+<ul>
+<li><strong>GTK4 のアプリの中に、Web ページ (HTML・CSS・JavaScript)
+を表示するビュー。</strong> <code>GtkWidget</code> として置け、C の API
+で操作できます。</li>
+<li><strong>頁の JavaScript から、自分の C
+の関数を呼び、返事を頁に出すアプリ。</strong> 下の <a
+href="#見本-頁から-c-の関数を呼ぶ">見本</a>
+で、実際に動かしました。</li>
+<li><strong>日本語の縦組みの頁。</strong> ぶら下げ
+(行末の句読点を行の外へ出す組版) と、1 行に収まる割注が使えます。</li>
+<li><strong>Linux と Windows で、同じ C のコードを使うアプリ。</strong>
+公開 API 163 件のうち、Linux 版との違いは 1 件だけです (詳しくは <a
+href="#linux-版との違い">Linux 版との違い</a>)。</li>
+<li><strong>Python や .NET から使うアプリ。</strong> 専用の実行ファイル
+<code>blinkgtk_host.exe</code> を経由します
+(サンドボックスは有効のままです)。詳しくは <a
+href="#使える言語">使える言語</a>。</li>
+</ul>
+<h2 id="画面の例">画面の例</h2>
+<p>次は、同梱の <code>blinkgtk_browser.exe</code> で、Web
+ページを表示したところです。</p>
+<p><img src="figs/blinkgtk-browser-window.png"
+alt="blinkgtk_browser が Google のトップページを表示している画面" /></p>
+<p>次は、頁から C の関数を呼んだ見本です。1 枚目は起動直後、2 枚目は C
+が <code>2 + 3</code> を計算して、頁に <code>5</code> を返したあとです
+(2 枚目は、ボタンを押す操作のかわりに、頁の中から呼び出す
+<code>--auto</code> で撮りました)。</p>
+<p><img src="figs/native-call-before.png"
+alt="見本の起動直後。ボタンと「答え: (まだ)」が出ている" /><br />
+<img src="figs/native-call-after.png"
+alt="見本で、C の関数が計算した答え 5 が頁に出ている" /></p>
+<h2 id="確認した環境">確認した環境</h2>
+<table>
+<tbody>
+<tr>
+<td>版</td>
+<td>v1.2.8-build3 (Chromium 159.0.8154.58)</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Windows 11 Pro build 26300。<strong>1 台</strong> (build 26200
+での確認は、前の版の分です)</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Intel Iris Xe。<strong>1 機種</strong></td>
+</tr>
+<tr>
+<td>画面の拡大率</td>
+<td>125%・150%・200%</td>
+</tr>
+<tr>
+<td>日本語入力</td>
+<td>Microsoft IME</td>
+</tr>
+<tr>
+<td>確かめていない</td>
+<td>Windows 10、Intel Iris Xe 以外の GPU、arm64、クリーンな Windows での
+SmartScreen の画面</td>
+</tr>
+</tbody>
+</table>
+<p>検査の項目と結果は、<a
+href="windows-test-results-ja.html">検査の結果</a> にあります。</p>
+<h2 id="既知の制限">既知の制限</h2>
+<ul>
+<li><strong>ZIP とインストーラにコード署名はありません。</strong> 初回に
+SmartScreen の警告が出ることがあります
+(下の「初回は警告が出ることがあります」)。</li>
+<li><strong>既定の経路では、WebGL・WebGL2 が遅く、WebGPU
+は使えませんでした。</strong> 測ったコンピュータ (Intel Iris Xe)
+の既定の経路では、WebGL のレンダラー名が Microsoft Basic Render Driver
+(CPU による描画) で、100 万点の点群は 1 フレームあたり約 250〜400
+ms、WebGPU は adapter を取得できませんでした。試験段階の
+<code>vulkan</code> の経路では、WebGL・WebGL2 が約 19〜23 ms で、WebGPU
+も動きました。条件つきの表は <a
+href="windows-gpu-webgl-webgpu-ja.html">WebGL・WebGL2・WebGPU の測定</a>
+にあります。</li>
+<li><strong>アクセシビリティ (UIA) は未実装です。</strong> 支援技術
+(ナレーター・NVDA) からの見え方は、確かめていません。</li>
+<li><strong>頁の本文より前に実行するユーザースクリプトは使えません。</strong>
+呼んだ時点の頁で実行する形は使えます。</li>
+<li><strong>拡大率 150% と 200%
+の日本語入力の検査が、拡大率を切り替えたあとの最初の実行で、不合格になることがあります</strong>
+(各 5 回中 1 回。原因は特定していません)。</li>
+<li>全体の一覧は、<a href="#windows-で使えない機能">Windows
+で使えない機能</a> にあります。</li>
+</ul>
 <hr />
 <h2 id="どんな方向けか">どんな方向けか</h2>
 <ul>
@@ -379,8 +516,8 @@ href="#困ったとき">困ったとき</a>へ。</li>
 <tr>
 <td>OS</td>
 <td>Windows 10 (64bit) 以降。<strong>確かめたのは Windows 11
-Pro</strong> (build 26200 と 26300) で、Windows 10
-では確かめていません</td>
+Pro</strong> (build 26300。26200 での確認は前の版の分です) で、Windows
+10 では確かめていません</td>
 </tr>
 <tr>
 <td>CPU</td>
@@ -405,6 +542,342 @@ MiB。展開中は両方必要)</td>
 <p>GitHub の Releases の画面は、同じ ZIP を「374
 MB」と表示します。1,000,000 バイト単位で数えるツールでは 392 MB
 と出ます。</p>
+<hr />
+<h2 id="見本-頁から-c-の関数を呼ぶ">見本: 頁から C の関数を呼ぶ</h2>
+<p>頁の JavaScript から <code>window.blinkgtk.postMessage()</code> で C
+の関数を呼び、C が <code>blink_web_view_send_message_to_page()</code>
+で返事を返す見本です。使う API は次の 4 つです。</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blink_web_view_register_message_handler()</code></td>
+<td>頁から C へのハンドラを、名前つきで登録する</td>
+</tr>
+<tr>
+<td><code>blink_web_view_send_message_to_page()</code></td>
+<td>C から頁へ返事を送る</td>
+</tr>
+<tr>
+<td><code>blink_web_view_load_html()</code></td>
+<td>HTML の文字列を読み込む</td>
+</tr>
+<tr>
+<td><code>blink_web_view_unregister_message_handler()</code></td>
+<td>ハンドラを外す</td>
+</tr>
+</tbody>
+</table>
+<p><strong>受け取る <code>data</code> は、JavaScript の文字列を Base64
+にしたものです</strong> (ヘッダの <code>BlinkMessageCallback</code>
+の説明どおり。この見本で、<code>2,3</code> が Base64
+で届くことを確かめました)。<code>g_base64_decode()</code>
+で戻します。ハンドラは、頁を読み込む前に登録します。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * native_call_sample.c — 頁から C の関数を呼び、返事を頁に出す見本 (Windows 版)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"> *                        A page calls a C function and shows the reply (Windows)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"> * 頁のボタンを押すと、JavaScript が window.blinkgtk.postMessage(&quot;add&quot;, &quot;2,3&quot;) を呼びます。</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * C 側のハンドラが 2 + 3 を計算し、blink_web_view_send_message_to_page() で</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"> * 答えを頁へ返します。頁は答えを画面に出します。</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"> * Pressing the button on the page makes JavaScript call</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"> * window.blinkgtk.postMessage(&quot;add&quot;, &quot;2,3&quot;). The C handler computes 2 + 3 and</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"> * returns the answer with blink_web_view_send_message_to_page(); the page shows it.</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"> * 使うのは次の 4 つの API だけです / Only these four APIs are used:</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"> *   blink_web_view_register_message_handler()   頁から C へのハンドラ / page -&gt; C</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"> *   blink_web_view_send_message_to_page()       C から頁への返事    / C -&gt; page</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"> *   blink_web_view_load_html()                  HTML 文字列を読み込む</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"> *   blink_web_view_unregister_message_handler() ハンドラを外す</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"> * 受け取る data は、JavaScript の文字列を **Base64 にしたもの** です</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"> * (ヘッダの BlinkMessageCallback の説明どおり)。g_base64_decode() で戻します。</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"> * The data you receive is the JavaScript string **encoded in Base64**</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co"> * (see BlinkMessageCallback in the header). Decode it with g_base64_decode().</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co"> * ビルドと実行は blinkgtk_browser.c と同じです。build-native-call-sample.bat で</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="co"> * native_call_sample.exe を作り、ポータブル ZIP の bin\ に置いて実行します。</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co"> * --auto を付けると、頁のボタンを押したことにして、結果を標準出力に出して終了します</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co"> * (--keep を足すと終了しません)。</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="co"> * Build and run exactly like blinkgtk_browser.c. With --auto the page presses the</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="co"> * button itself, the result goes to standard output, and the program exits.</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"> * Copyright 2026 BlinkGTK Project</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">SPDX-License-Identifier:</span><span class="co"> BSD-3-Clause</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;blink_gtk/blink_gtk.h&gt;</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;gtk/gtk.h&gt;</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdlib.h&gt;</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string.h&gt;</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> BlinkWebView <span class="op">*</span>g_view <span class="op">=</span> NULL<span class="op">;</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> gboolean g_auto <span class="op">=</span> FALSE<span class="op">;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> gboolean g_keep <span class="op">=</span> FALSE<span class="op">;</span>   <span class="co">/* --keep: 結果が出ても終了しない / do not exit */</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">const</span> <span class="dt">char</span> PAGE<span class="op">[]</span> <span class="op">=</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;title&gt;native call&lt;/title&gt;&quot;</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;body style=&#39;font-size:28px;font-family:sans-serif&#39;&gt;&quot;</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;p&gt;&lt;button id=go style=&#39;font-size:28px&#39;&gt;2 + 3 を C に計算させる&lt;/button&gt;&lt;/p&gt;&quot;</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;p&gt;答え / answer: &lt;b id=out&gt;(まだ)&lt;/b&gt;&lt;/p&gt;&quot;</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;script&gt;&quot;</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* C からの返事。名前 &quot;result&quot; で届く。 */</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;window.blinkgtk.addMessageHandler(&#39;result&#39;, function (data) {&quot;</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  document.getElementById(&#39;out&#39;).textContent = data;&quot;</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  window.blinkgtk.postMessage(&#39;shown&#39;, data);&quot;</span>      <span class="co">/* 画面に出した内容を C へ知らせる */</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;});&quot;</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;function go() { window.blinkgtk.postMessage(&#39;add&#39;, &#39;2,3&#39;); }&quot;</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;document.getElementById(&#39;go&#39;).addEventListener(&#39;click&#39;, go);&quot;</span><span class="op">;</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="co">/* 頁 → C: 名前 &quot;add&quot;。data は &quot;2,3&quot; を Base64 にしたもの。 */</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> on_add<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>name<span class="op">,</span> <span class="dt">const</span> guint8 <span class="op">*</span>data<span class="op">,</span> gsize length<span class="op">,</span> gpointer user_data<span class="op">)</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>user_data<span class="op">;</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    gsize n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* data は終端が保証されない。length 分を文字列にしてから戻す。 */</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>b64 <span class="op">=</span> g_strndup<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>data<span class="op">,</span> length<span class="op">);</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    guchar <span class="op">*</span>raw <span class="op">=</span> g_base64_decode<span class="op">(</span>b64<span class="op">,</span> <span class="op">&amp;</span>n<span class="op">);</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>b64<span class="op">);</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>text <span class="op">=</span> g_strndup<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>raw<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>raw<span class="op">);</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> reply<span class="op">[</span><span class="dv">64</span><span class="op">];</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">**</span>parts <span class="op">=</span> g_strsplit<span class="op">(</span>text<span class="op">,</span> <span class="st">&quot;,&quot;</span><span class="op">,</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>parts<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">&amp;&amp;</span> parts<span class="op">[</span><span class="dv">1</span><span class="op">])</span> <span class="op">{</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>        gint64 a <span class="op">=</span> g_ascii_strtoll<span class="op">(</span>parts<span class="op">[</span><span class="dv">0</span><span class="op">],</span> NULL<span class="op">,</span> <span class="dv">10</span><span class="op">);</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>        gint64 b <span class="op">=</span> g_ascii_strtoll<span class="op">(</span>parts<span class="op">[</span><span class="dv">1</span><span class="op">],</span> NULL<span class="op">,</span> <span class="dv">10</span><span class="op">);</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>        g_snprintf<span class="op">(</span>reply<span class="op">,</span> <span class="kw">sizeof</span> reply<span class="op">,</span> <span class="st">&quot;%&quot;</span> G_GINT64_FORMAT<span class="op">,</span> a <span class="op">+</span> b<span class="op">);</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>        g_snprintf<span class="op">(</span>reply<span class="op">,</span> <span class="kw">sizeof</span> reply<span class="op">,</span> <span class="st">&quot;error&quot;</span><span class="op">);</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>    g_strfreev<span class="op">(</span>parts<span class="op">);</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>    g_print<span class="op">(</span><span class="st">&quot;[NATIVE] C received name=</span><span class="sc">%s</span><span class="st"> data=</span><span class="sc">%s</span><span class="st"> -&gt; reply=</span><span class="sc">%s\n</span><span class="st">&quot;</span><span class="op">,</span> name<span class="op">,</span> text<span class="op">,</span> reply<span class="op">);</span></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>text<span class="op">);</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    blink_web_view_send_message_to_page<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;result&quot;</span><span class="op">,</span> reply<span class="op">);</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="co">/* 頁 → C: 名前 &quot;shown&quot;。頁が答えを画面に出した後に届く。 */</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> on_shown<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>name<span class="op">,</span> <span class="dt">const</span> guint8 <span class="op">*</span>data<span class="op">,</span> gsize length<span class="op">,</span> gpointer user_data<span class="op">)</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>user_data<span class="op">;</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>    gsize n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>b64 <span class="op">=</span> g_strndup<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>data<span class="op">,</span> length<span class="op">);</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>    guchar <span class="op">*</span>raw <span class="op">=</span> g_base64_decode<span class="op">(</span>b64<span class="op">,</span> <span class="op">&amp;</span>n<span class="op">);</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>b64<span class="op">);</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>text <span class="op">=</span> g_strndup<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>raw<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>raw<span class="op">);</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>    g_print<span class="op">(</span><span class="st">&quot;[NATIVE] page showed name=</span><span class="sc">%s</span><span class="st"> data=</span><span class="sc">%s\n</span><span class="st">&quot;</span><span class="op">,</span> name<span class="op">,</span> text<span class="op">);</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>text<span class="op">);</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>g_auto <span class="op">&amp;&amp;</span> <span class="op">!</span>g_keep<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>        blink_gtk_quit_main_loop<span class="op">();</span></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> gboolean on_close_request<span class="op">(</span>GtkWindow <span class="op">*</span>window<span class="op">,</span> gpointer user_data<span class="op">)</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>window<span class="op">;</span></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>user_data<span class="op">;</span></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>    blink_gtk_quit_main_loop<span class="op">();</span></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> FALSE<span class="op">;</span></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="op">**</span>argv<span class="op">)</span></span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> argc<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>g_strcmp0<span class="op">(</span>argv<span class="op">[</span>i<span class="op">],</span> <span class="st">&quot;--auto&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>            g_auto <span class="op">=</span> TRUE<span class="op">;</span></span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>g_strcmp0<span class="op">(</span>argv<span class="op">[</span>i<span class="op">],</span> <span class="st">&quot;--keep&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>            g_keep <span class="op">=</span> TRUE<span class="op">;</span></span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="op">*</span>sandbox_info <span class="op">=</span> blink_gtk_sandbox_init<span class="op">();</span></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>blink_gtk_init_with_sandbox<span class="op">(&amp;</span>argc<span class="op">,</span> <span class="op">&amp;</span>argv<span class="op">,</span> sandbox_info<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>        g_printerr<span class="op">(</span><span class="st">&quot;blink_gtk_init_with_sandbox() に失敗しました / failed</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>    gtk_init<span class="op">();</span></span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>    GtkWidget <span class="op">*</span>window <span class="op">=</span> gtk_window_new<span class="op">();</span></span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>    gtk_window_set_title<span class="op">(</span>GTK_WINDOW<span class="op">(</span>window<span class="op">),</span> <span class="st">&quot;BlinkGTK native call&quot;</span><span class="op">);</span></span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>    gtk_window_set_default_size<span class="op">(</span>GTK_WINDOW<span class="op">(</span>window<span class="op">),</span> <span class="dv">800</span><span class="op">,</span> <span class="dv">400</span><span class="op">);</span></span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>    g_signal_connect<span class="op">(</span>window<span class="op">,</span> <span class="st">&quot;close-request&quot;</span><span class="op">,</span> G_CALLBACK<span class="op">(</span>on_close_request<span class="op">),</span> NULL<span class="op">);</span></span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>    GtkWidget <span class="op">*</span>view <span class="op">=</span> blink_web_view_new<span class="op">();</span></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>    g_view <span class="op">=</span> BLINK_WEB_VIEW<span class="op">(</span>view<span class="op">);</span></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a>    gtk_window_set_child<span class="op">(</span>GTK_WINDOW<span class="op">(</span>window<span class="op">),</span> view<span class="op">);</span></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* ハンドラは、頁を読み込む前に登録する。 */</span></span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a>    blink_web_view_register_message_handler<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;add&quot;</span><span class="op">,</span> on_add<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>    blink_web_view_register_message_handler<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;shown&quot;</span><span class="op">,</span> on_shown<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>    gtk_window_present<span class="op">(</span>GTK_WINDOW<span class="op">(</span>window<span class="op">));</span></span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* --auto のときは、頁の読み込みの 0.5 秒後にボタンの処理を呼ぶ。 */</span></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>full <span class="op">=</span> g_strconcat<span class="op">(</span>PAGE<span class="op">,</span> g_auto <span class="op">?</span> <span class="st">&quot;setTimeout(go, 500);&quot;</span> <span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="st">&quot;&lt;/script&gt;&quot;</span><span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>    blink_web_view_load_html<span class="op">(</span>g_view<span class="op">,</span> full<span class="op">,</span> <span class="st">&quot;about:blank&quot;</span><span class="op">);</span></span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>full<span class="op">);</span></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> rc <span class="op">=</span> blink_gtk_run_main_loop<span class="op">();</span></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>    blink_web_view_unregister_message_handler<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;add&quot;</span><span class="op">);</span></span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>    blink_web_view_unregister_message_handler<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;shown&quot;</span><span class="op">);</span></span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a>    blink_gtk_shutdown<span class="op">();</span></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rc<span class="op">;</span></span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>ビルド</strong>: devel ZIP を展開し、「x64 Native Tools
+Command Prompt for
+VS」を開きます。<code>examples\build-example.bat</code> を
+<code>build-native-call-sample.bat</code> という名前でコピーし、中の
+<code>%~dp0blinkgtk_browser.c</code> と
+<code>/OUT:"%~dp0blinkgtk_browser.exe"</code> の 2 か所を
+<code>native_call_sample</code> に書き換えて、実行します (ほかの
+<code>blinkgtk_browser</code> は、コメントと表示です)
+(<code>examples\</code> に、上のソースを
+<code>native_call_sample.c</code> として置いてください)。</p>
+<p><strong>実行</strong>: できた <code>native_call_sample.exe</code>
+を、展開した portable ZIP の <code>bin\</code>
+に置いて実行します。ウィンドウのボタンを押すと、頁に <code>5</code>
+が出ます。<code>--auto</code>
+を付けると、ボタンを押したことにして、結果を標準出力に出して終了します。</p>
+<pre><code>&gt; native_call_sample.exe --auto
+[NATIVE] C received name=add data=2,3 -&gt; reply=5
+[NATIVE] page showed name=shown data=5</code></pre>
+<p><strong>確かめたこと</strong> (2026-12-21、Windows 11 build
+26300、v1.2.8-build3。devel ZIP を展開したものだけで、VS Build Tools
+2026 でビルドし、対話セッションで実行): 上の 2 行が出ること (2
+回)、画面に <code>5</code> が出ること
+(上の画面)。<strong>確かめていないこと</strong>:
+マウスでボタンを押す操作 (<code>--auto</code>
+は、頁の中の呼び出しで、ボタンを押したことにしています)、日本語以外の文字や長い文字列を渡したときの動作、他のコンピュータ。</p>
+<h2 id="使える言語">使える言語</h2>
+<table>
+<thead>
+<tr>
+<th>言語</th>
+<th>状態</th>
+<th>確かめたこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td><strong>確認済み</strong></td>
+<td>上の見本と、同梱の <code>examples\blinkgtk_browser.c</code> を、MSVC
+(<code>/MD</code>) でビルドして実行</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><strong>確認済み (2026-11-01 の前の版。1.2.8-build3
+では再実行していません)</strong></td>
+<td><code>blinkgtk_host.exe python hello_python.py</code>。Python 3.12
+(python.org 版)、ctypes 経由、サンドボックス有効 (2026-11-01)</td>
+</tr>
+<tr>
+<td>.NET Framework 4.x</td>
+<td><strong>確認済み (同上)</strong></td>
+<td><code>blinkgtk_host.exe netfx HelloHost.exe</code> (2026-11-01)</td>
+</tr>
+<tr>
+<td>.NET 6 以降</td>
+<td><strong>確認済み (.NET 8 だけ。同上)</strong></td>
+<td><code>blinkgtk_host.exe dotnet HelloHost.dll</code>
+(2026-11-01)</td>
+</tr>
+<tr>
+<td>C++</td>
+<td>未確認</td>
+<td>当方では、C++ のコンパイラでビルドしていません</td>
+</tr>
+<tr>
+<td>Rust・Go・Node.js・Java など</td>
+<td>未確認</td>
+<td></td>
+</tr>
+<tr>
+<td>Python 3.12 以外、PyGObject、仮想環境</td>
+<td>未確認</td>
+<td></td>
+</tr>
+<tr>
+<td>.NET 8 以外、self-contained の .NET アプリ</td>
+<td>未確認</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Python と .NET の使い方は、同梱の
+<code>docs\python-dotnet-guide-ja.md</code> にあります。</p>
+<h2 id="windows-で使えない機能">Windows で使えない機能</h2>
+<table>
+<thead>
+<tr>
+<th>機能</th>
+<th>状態</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EGL の描画経路</td>
+<td><strong>ありません。</strong> 環境変数
+<code>BLINKGTK_GPU_MODE=egl</code>
+を指定しても、描画の渡し方は変わりません。かわりに、試験段階の <a
+href="#試験段階の-gpu-の経路"><code>BLINKGTK_WIN_GPU_PATH=vulkan</code></a>
+があります</td>
+</tr>
+<tr>
+<td><code>blink_web_view_attach_to_external_surface()</code></td>
+<td><strong>ありません</strong> (Wayland 専用。Windows
+のヘッダには宣言がありません)</td>
+</tr>
+<tr>
+<td>実行中の描画経路の切り替え
+(<code>blink_web_view_switch_render_path()</code>)</td>
+<td>切り替える経路が無いので、0 を返します</td>
+</tr>
+<tr>
+<td>頁の本文より前に実行するユーザースクリプト
+(<code>blink_web_view_inject_user_script()</code> の
+<code>at_document_start</code> が <code>TRUE</code>)</td>
+<td><strong>使えません。</strong> 呼び出しは通りますが、頁には入りません
+(実測)。<code>FALSE</code> なら、呼んだ時点の頁で実行されます</td>
+</tr>
+<tr>
+<td>アクセシビリティ (UIA)</td>
+<td><strong>未実装。</strong>
+<code>blink_gtk_set_accessibility_enabled()</code> などの 3
+関数は呼べますが、支援技術からの見え方は確かめていません</td>
+</tr>
+<tr>
+<td>頁から外へのドラッグ (ドラッグ元)</td>
+<td><strong>未実装。</strong> 外から頁へのドロップは使えます</td>
+</tr>
+<tr>
+<td>デスクトップ統合 (ファイルの関連付け・プロトコルハンドラ)</td>
+<td><strong>未実装</strong></td>
+</tr>
+<tr>
+<td>MSI</td>
+<td><strong>ありません。</strong> ZIP と、Inno Setup のインストーラ
+(任意) があります</td>
+</tr>
+<tr>
+<td>環境変数の大半</td>
+<td>1 つずつ通したわけではなく、<strong>未確認</strong>です (同梱の
+<code>docs\environment-variables-ja.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Linux 版との違いの全体は、<a href="#linux-版との違い">Linux
+版との違い</a> にあります。</p>
 <hr />
 <h2 id="組み込む方">組み込む方</h2>
 <p>devel ZIP (<code>blinkgtk-devel-1.2.8-build3-windows-x64.zip</code>)
@@ -469,270 +942,10 @@ alt="Visual Studio Installer の「変更」の画面。左の一覧の「C++ �
 <code>blink_web_view_attach_to_external_surface</code> が Windows
 にありません (上のサンドボックスの <code>blink_gtk_sandbox_init()</code>
 は Windows 専用で、この数に入りません)。<br />
-そのうち実際に呼んで通ることを確かめたのは 70
-本です。数え方と、確かめていない API の一覧の出し方は、同梱の
-<code>docs\api-windows-notes-ja.md</code> の §0 にあります。</p>
-<hr />
-<h2 id="前の版から上げる方">前の版から上げる方</h2>
-<p><strong>どの版から上げる場合も、手順は同じです。</strong></p>
-<ol type="1">
-<li>新しい ZIP
-を、別のフォルダに展開して試し、問題がなければ古いフォルダを置き換えます。</li>
-<li>自分のアプリに組み込んでいる場合は、新しい devel ZIP
-のヘッダとライブラリで<strong>再ビルドしてください</strong> (前の版の
-<code>blinkgtk.dll</code> との互換は確かめていません)。</li>
-</ol>
-<p>版ごとの注意は、次のとおりです。</p>
-<p><strong>1.2.8-build2 から 1.2.8-build3 へ上げる場合:</strong></p>
-<ul>
-<li><strong>公開 API の変更はありません</strong> (163
-件のまま。呼び出しの検査は 70 件)。アプリの作り直しは要りません。</li>
-<li><strong>試験段階の GPU の経路
-(<code>BLINKGTK_WIN_GPU_PATH=vulkan</code>) の、拡大率 125%
-でウィンドウの大きさを変えたあとに内容が広がらない問題を直しました。</strong>
-取得範囲と共有バッファ (SharedImage) の大きさを DIP (論理ピクセル)
-で渡していたのが原因で、物理ピクセルで渡すようにしました。ウィンドウ操作の検査は、GPU
-経路で 125% と 150% で合格しました。200%
-は、当初は自動判定が不合格でしたが、画面に収まらないウィンドウを作っていた検査側の誤りで、直した
-2026-12-15 の再測定で、既定の経路と GPU
-の経路の両方が合格しました。</li>
-<li><strong>割注: 1.2.8-build2
-の不合格の原因は、割注のエンジンではなく検査の側にありました。</strong>
-検査が CSS px
-の位置を物理ピクセルの撮影画像にそのまま当てており、拡大率が 100%
-でないと別の位置を測っていました。検査を直し
-(幅の許容に、物理ピクセルの丸めの分を加えています)、拡大率 125%
-で全場面合格しました。100% でも合格しています。150% と 200%
-でも、2026-12-15
-に検査の対照と本番の場面が合格しました。割注のエンジンは変えていません。</li>
-<li><strong>Linux 版 1.2.8-build3 の EGL
-に関する修正と、実行中の描画経路の切り替えの修正は、Windows
-には該当しません。</strong> Windows には EGL
-の表示経路が無く、<code>blink_web_view_switch_render_path()</code> は 0
-を返します (切り替えの経路が無いためです)。</li>
-<li><strong>既知の制限:</strong> 拡大率 200%
-の日本語入力の検査が、不合格になることがあります。2026-12-15
-に最終のビルドで 5 回実行して 1
-回が不合格で、不合格は、その拡大率に切り替えて最初に実行した日本語入力の検査でした。150%
-も 5 回中 1 回 (同様に最初の実行)、125% は 5 回中 0 回でした
-(最初の実行も合格)。原因は特定していません (IME
-が有効になる前に入力が始まった疑いがありますが、確かめていません)。2026-12-14
-の最終のビルドの測定で 200% で不合格だった 2 種類の検査 (実行は 3 回)
-は、どちらも検査側の誤りで、2026-12-15 に直して再測定しました
-(ビルドは同じです)。(a) ウィンドウ操作の検査: 200%
-では、既定の大きさも固定の大きさも画面に収まらず
-(下がタスクバーの下、右が画面の外)、隅が黒く撮影されて不合格になっていました。ウィンドウを作業領域に収めるよう直し、隅の判定の余白も拡大率に比例させ、200%・150%・125%
-の既定と GPU の経路で合格しました。(b) 右クリックメニューの検査:
-頁の原点を固定の位置と仮定しており、200%
-では入力欄のクリックが外れていました。原点を測って合わせる形に直し、200%・150%・125%
-で全項目が合格しました。製品のコードは変えていません。150%
-は、最終のビルドで 11 項目 (ビルドの準備 1 項目を含む)
-がすべて合格しました。割注は 100%・125%・150%・200%
-で合格しています。</li>
-<li>確認は、Windows 11 build 26300 の 1 台 (Intel Iris Xe) です。Windows
-10 と他の GPU
-は、この版では確認していません。タッチの長押しとピンチ、JIS 配列の IME
-切り替えキーと AltGr、頁から外へのドラッグも確認していません。</li>
-</ul>
-<p><strong>1.2.7-build1 から 1.2.8-build2 へ上げる場合</strong> (Windows
-版では 1.2.8-build1
-を出さなかったため、そのときの変更もここに含みます。1.2.8-build3
-の変更は、上の項です):</p>
-<ul>
-<li><strong>Chromium を 158.0.8127.36 から 159.0.8154.58
-に更新しました。</strong> 共通の変更は、1.2.8-build1 から build2 までの
-Linux 版のリリースノートを参照してください。</li>
-<li><strong>公開 API が 154 件から 163 件に増えました</strong>
-(アクセシビリティの 3 関数と、右クリックメニューの 6
-関数)。既存の関数の変更はありません。呼び出しの検査は 66 件から 70
-件になりました。アクセシビリティの関数は、状態の設定と取得の往復を確認しました。スクリーンリーダーでの読み上げは確認していません。右クリックメニューは、取得関数の値・メニューを出さない設定・ハンドラでの項目の追加を、本物の右クリックで確認しました
-(拡大率 125%)。</li>
-<li><strong>撮影の要求</strong>
-(<code>blink_web_view_capture_screenshot_async()</code>):
-撮影の待ちをビューごとに持つようにしました (1 つのプロセスで最大 16
-件)。同じビューで前の撮影が終わる前に次を頼むと、前の要求に失敗
-(<code>success=FALSE</code>) が返ります。待ちが 16
-件で埋まっているときは、新しい要求がすぐ失敗で返ります。取り込み済みですが、Windows
-では、要求を重ねた試験はまだ行っていません。EGL で 2
-つ以上のビューを使うときの撮影の拒否と表示の件 (Linux の既知の問題)
-は、Windows には EGL の表示経路が無いため該当しません。</li>
-<li><strong>拡大率 125% で、頁が OS
-の拡大率に合わせて拡大されるようになりました</strong>
-(分数の拡大率への対応。2026-12-01 の測定では、対応前のビルドは 125%
-でも頁が拡大されませんでした。1.2.7-build1
-自体では測っていません)。この版では、125% で
-<code>devicePixelRatio</code> が 1.25 になること、クリック位置のずれが 0
-であることを確認しました。150% は、最終のビルドで、拡大率の検査を含む 11
-項目 (ビルドの準備 1 項目を含む) がすべて合格しました。200%
-は、2026-12-14 の測定で不合格だった 2
-種類の検査が検査側の誤りで、直した再測定で合格しました (上の項)。</li>
-<li><strong>この版の既知の制限 2 件 (GPU
-経路でのウィンドウの大きさの変更と、割注) は、1.2.8-build3
-で解消しました</strong> (上の項)。</li>
-<li>この版の確認は、Windows 11 build 26300 の 1 台 (Intel Iris Xe)
-で、拡大率 125%、150%、200% で行いました (200% の結果は上の項)。Windows
-10 と他の GPU
-は、この版では確認していません。タッチの長押しとピンチ、JIS 配列の IME
-切り替えキーと AltGr、頁から外へのドラッグも確認していません。</li>
-</ul>
-<p><strong>1.2.6-build4 から 1.2.7-build1 へ上げる場合:</strong></p>
-<ul>
-<li><strong>Chromium を 157.0.8103.38 から 158.0.8127.36
-に更新しました。</strong></li>
-<li><strong>公開 API は変わっていません</strong> (154 件。66
-件の呼び出しを確認)。</li>
-<li>前版で使えるようになった hanging punctuation と 1
-行の割注は引き続き使えます。組版機能の申告・実動作、既定 / GPU
-の表示経路、ウィンドウ操作も確認しました。GPU 経路の確認は Intel Iris Xe
-の 1 機種です。</li>
-</ul>
-<p><strong>1.2.5-build5 から 1.2.6-build4 へ上げる場合:</strong></p>
-<ul>
-<li><strong>Chromium を 156.0.8078.79 から 157.0.8103.38
-に更新しました。</strong> 以前の Windows
-版をご利用の方は、上の共通の手順で更新してください。縦組みや組版の表示は、自分の頁で見比べてください。</li>
-<li><strong>公開 API は変わっていません</strong> (公開 API 154
-件。呼び出しの検査は、2026-11-06 に 66 件で確認)。</li>
-<li><strong>静止した頁で、CPU を使い続ける問題を直しました。</strong>
-頁が変わっていなくても、50
-ミリ秒ごとに画面全体を読み戻す処理が動いていたためです。16
-秒の間のブラウザ本体の CPU 時間は、静止した頁で約 6.5〜7.1 秒から約
-0.5〜0.7 秒に下がりました (2026-11-06、1.2.5-build5
-と、同じビルドで修正を切った場合・入れた場合を、各 2
-回の測定で比較)。頁が変わったときは、これまでどおり再描画されます
-(静止してから色が変わる頁で確認)。</li>
-</ul>
-<p><strong>1.2.5-build3 から 1.2.5-build5 へ上げる場合</strong> (Windows
-版は build4 を単独では公開していないので、build4
-の内容もここに含みます):</p>
-<ul>
-<li><strong>Chromium を 156.0.8078.73 から 156.0.8078.79
-に更新し、セキュリティ修正 21 件を取り込みました。</strong> 以前の
-Windows
-版をご利用の方は、上の共通の手順で更新してください。修正の一覧は、リリースのページにあります。</li>
-<li><strong>File System Access
-で、開いてはいけない場所を止めるようになりました。</strong>
-<code>showOpenFilePicker()</code> や <code>showDirectoryPicker()</code>
-で選んだ場所が、<code>C:\Windows</code>、<code>C:\Program Files</code>
-系、<code>%APPDATA%</code>・<code>%LOCALAPPDATA%</code>・<code>C:\ProgramData</code>、ホームの
-<code>.ssh</code>・<code>.gnupg</code>・<code>.config</code>
-とシェルの起動ファイル、BlinkGTK 自身の実行ファイルのフォルダと
-profile、ローカルを指す UNC パスの中にあるときは、ページに渡さず
-<code>AbortError</code>
-で拒否します。ホーム・デスクトップ・ドキュメント・ダウンロードのフォルダ自身も渡しませんが、その中は選べます。確認:
-ピッカーを実際に開いて、保護された場所の拒否と通常の場所の選択を確かめました
-(Windows 11
-Pro、2026-11-02)。ドラッグ・アンド・ドロップで受け取った場所は、まだ確かめていません。</li>
-</ul>
-<p><strong>1.2.5-build2 から 1.2.5-build3 へ上げる場合:</strong></p>
-<ul>
-<li><strong>Chromium を 156.0.8078.47 から 156.0.8078.73
-に更新し、セキュリティ修正を取り込みました。</strong> 以前の Windows
-版をご利用の方は、上の共通の手順で更新してください。</li>
-<li>build2
-のテーマ追従、自動終了処理、子プロセス用の実行ファイルは引き続き含みます。設定の説明は、下の
-build1 から build2 への注意を参照してください。</li>
-</ul>
-<p><strong>1.2.5-build1 から 1.2.5-build2 へ上げる場合:</strong></p>
-<ul>
-<li><strong>Chromium は 156.0.8078.47 のままです。</strong>
-組版・レイアウトのエンジンの変更はありません。</li>
-<li><strong>頁の配色が、GTK のテーマの明暗に合います</strong>
-(既定)。頁の <code>prefers-color-scheme</code> が対象です。環境変数
-<code>BLINKGTK_FOLLOW_GTK_THEME=0</code>
-で、従来どおり常に明るい配色に戻せます。確認:
-<code>prefers-color-scheme</code> で色を切り替える頁を 1
-つ使い、<code>GTK_THEME=Adwaita:dark</code>
-のとき暗い配色、<code>GTK_THEME=Adwaita</code>
-のとき明るい配色、<code>0</code> を指定すると <code>Adwaita:dark</code>
-でも明るいまま (Windows 11 Pro、Intel Iris Xe の 1
-機種、2026-10-27)。<code>color-scheme</code>
-を指定していない頁の地の色、スクロールバーなどの標準の部品、Windows
-のシステム設定の明暗への GTK の追従は、Windows
-では確かめていません。</li>
-<li><strong>メインループが戻ったときの終了処理が、自動で行われるようになりました。</strong>
-1.2.5-build1 までは、<code>blink_gtk_shutdown()</code>
-を呼ばないと、終了に 20 秒以上かかり、最後に異常終了しました。確認:
-呼ばない 1.2.5-build1 のサンプルを 1.2.5-build2 の DLL
-で動かし、<code>about:blank</code> を開いてウィンドウを閉じると、約 1
-秒で終了コード 0 で終わる (Intel Iris Xe の 1 機種、1
-回)。明示的に呼ぶ形は、引き続きすすめます
-(重ねて呼んでも安全です)。止めたいときは
-<code>BLINKGTK_NO_AUTO_SHUTDOWN=1</code>。</li>
-<li><strong>ZIP に <code>bin\blinkgtk_subprocess.exe</code>
-が加わりました。</strong> 主プログラムが <code>blinkgtk.dll</code>
-を直接リンクしていない場合にだけ、BlinkGTK
-が子プロセス用に使う実行ファイルです。<code>blinkgtk_browser.exe</code>
-のように <code>blinkgtk.dll</code>
-を直接リンクする通常のアプリでは使われず、直接実行するものでもありません。</li>
-<li><strong>公開 API は増減していません</strong> (154 本のまま)。</li>
-</ul>
-<p><strong>1.2.4-build4 から 1.2.5-build1 へ上げる場合:</strong></p>
-<ul>
-<li><strong>Chromium が 155 から 156 に変わりました</strong>
-(156.0.8078.47)。縦組みや組版の表示を、自分の頁で見比べてください。</li>
-<li><strong>ぶら下げと、1
-行に収まる割注が使えるようになりました。</strong>
-<code>blink_gtk_has_typesetting_feature()</code>
-は、<code>"hanging-punctuation:allow-end"</code> と
-<code>"warichu:single-line"</code> の両方で TRUE を返します
-(実際の動作と合うことを確かめています)。FALSE
-を前提に、自前で代替の処理を入れていた場合は、見直してください。</li>
-<li><strong>Linux 版の 1.2.5 の変更を取り込みました。Windows
-でも動作を確かめました</strong> (2026-10-26、1.2.5-build1 の配布物で、各
-1 回):
-<ul>
-<li><code>load-failed</code> のエラー番号が、整数 (int)
-で渡ります。確認: 引数が整数で、読み込みを別の頁に切り替えると
-<code>-3</code> が渡る。</li>
-<li>読み込みが終わると、<code>is-loading</code> が偽に戻ります。確認:
-読み込みの前後で、真・偽の通知が出る。</li>
-<li><code>set_user_agent()</code> が、<code>load_uri()</code>
-で開いた頁にも、<code>reload()</code> にも反映されます。確認:
-どちらの後も <code>navigator.userAgent</code> が指定した値。</li>
-<li>拡大率 (<code>set_zoom_level()</code>) が、倍率 (1.0 = 100%)
-になります。確認: 2.0 を指定すると、<code>get_zoom_level()</code> が 2.0
-で、<code>window.devicePixelRatio</code> が 2 倍。</li>
-</ul></li>
-<li><strong>終了処理を確認してください</strong> (既存のアプリ向け):
-メインループ (<code>blink_gtk_run_main_loop()</code>)
-が戻ったあとで、<code>blink_gtk_shutdown()</code>
-を呼んでいるか確かめてください。呼んでいないと、1.2.5-build1 までの
-Windows 版では、終了に 20
-秒以上かかり、最後に異常終了します。1.2.5-build2
-からは自動で行いますが、明示的に呼ぶ形を、引き続きすすめます。</li>
-<li><strong>公開 API は増減していません</strong> (154 本のまま)。</li>
-</ul>
-<p><strong>1.2.4-build2 から 1.2.4-build4 へ上げる場合:</strong></p>
-<ul>
-<li><strong>公開 API は増減していません</strong> (154
-本のまま。ヘッダの宣言も同じで、説明文だけが変わりました)。</li>
-<li><strong><code>blink_gtk_has_typesetting_feature()</code>
-で判断していた場合</strong>: 1.2.4-build2 の Windows
-版は、<code>"hanging-punctuation:allow-end"</code> で TRUE
-を返していましたが、これは誤りでした。Windows
-のエンジンにはぶら下げの組版が入っておらず、動作しません。<strong>この版は、両方の名前
-(<code>allow-end</code> と <code>warichu:single-line</code>) で FALSE
-を返します。</strong> <code>CSS.supports</code>
-や計算値で判定しないでください
-(組版が入っていなくても真になります)。</li>
-<li><strong>スクリーンショットを取る API</strong>
-(<code>blink_web_view_capture_screenshot_async()</code> など): Linux
-版の 1.2.4-build3 で、software
-の経路では「要求した時点の内容を返す」形に変わりました。この変更は取り込んでありますが、Windows
-では確かめていません。</li>
-<li><strong>GPU の経路</strong>:
-既定では無効なので、何もしなくて構いません (下の <a
-href="#試験段階の-gpu-の経路">試験段階の GPU の経路</a>)。</li>
-<li><strong>同梱の GTK が変わりました</strong>: Vulkan を有効にした
-<code>gtk-4-1.dll</code> に差し替わっています (約 1 MB
-大きくなりました)。環境変数を指定しない既定の経路は変わりません。</li>
-</ul>
-<p><strong>1.2.3 以前から上げる場合</strong>:
-上の共通の手順をそのまま使ってください。Windows 版は 1.2.4-build2
-が最初の 1.2.4 で、Chromium が 154 から 155 に変わりました。1.2.3-build4
-までは、内部の前提が崩れる場面でプロセスが異常終了することがありました。1.2.4
-からは、その検査を無効にしてビルドしています。</p>
+そのうち実際に呼んで通ることを確かめたのは 69 本です。数え方は、同梱の
+<code>docs\api-windows-notes-ja.md</code> の §0 にあります。呼んでいない
+94 件の名前の一覧は、リリースのページに添えます
+(一覧を出す検査は、配布物には入っていません)。</p>
 <hr />
 <h2 id="linux-版との違い">Linux 版との違い</h2>
 <table>
@@ -830,7 +1043,7 @@ GPU・ドライバーでは未確認です。既定では無効です。</li>
 回コピーします (GPU を約 14% 使います)。</li>
 <li>Vulkan が使えない場合 (標準の GTK を使う場合と、Vulkan
 のドライバーを存在しないファイルへ向けた疑似条件)
-でも、異常終了せず、表示は崩れませんでした。実際にドライバーが無い機械では確かめていません。</li>
+でも、異常終了せず、表示は崩れませんでした。実際にドライバーが無いコンピュータでは確かめていません。</li>
 <li>使い方、確かめたこと、制限は、同梱の
 <code>docs\gpu-modes-ja.md</code> の §1 にあります。</li>
 </ul>
@@ -857,6 +1070,29 @@ GPU・ドライバーでは未確認です。既定では無効です。</li>
 href="https://github.com/daisy19gnu/blinkgtk-dist/issues">blinkgtk-dist
 の Issues</a> へ。版 (<code>--version</code> の出力)、Windows の build
 番号、再現の手順を書いてください。</li>
+</ul>
+<hr />
+<h2 id="関連の頁">関連の頁</h2>
+<ul>
+<li><a href="windows-test-results-ja.html">検査の結果</a>:
+この版でどこまで確かめたか。</li>
+<li><a href="windows-upgrade-notes-ja.html">前の版から上げる方</a>:
+版ごとの変更と注意。</li>
+<li><a href="windows-gpu-webgl-webgpu-ja.html">WebGL・WebGL2・WebGPU
+の測定</a>: 既定の経路と <code>vulkan</code>
+の経路の、条件つきの表。</li>
+<li>同梱の文書 (<code>docs\00-index-ja.md</code> が入口): API の Windows
+注記 (<code>api-windows-notes-ja.md</code>)、組み込む側のガイド
+(<code>consumer-integration-guide-ja.md</code>)、Python と .NET
+(<code>python-dotnet-guide-ja.md</code>)。</li>
+<li>本体 (Linux 版) の頁: <a href="./api-reference/00-index-ja.html">API
+の目次</a> (API の目次)、<a
+href="./api-reference/app-integration-api-ja.html#js--c-メッセージング">JS
+↔︎ C メッセージング</a> (メッセージのやり取り)、<a
+href="./migration/webkitgtk-to-blinkgtk-ja.html">WebKitGTK から</a>・<a
+href="./migration/cef-electron-to-blinkgtk-ja.html">CEF・Electron
+から</a>・<a href="./migration/tauri-to-blinkgtk-ja.html">Tauri から</a>
+(乗り換えガイド)。</li>
 </ul>
 <hr />
 <h2 id="更新履歴">更新履歴</h2>
@@ -986,6 +1222,13 @@ ZIP・API・描画・表示・窓操作の確認結果を反映</td>
 (ウィンドウ操作・右クリックメニュー)
 は検査側の誤りで、直して合格した。日本語入力の頻度と、150%・200%
 の割注の結果を足した</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>頁の構成を改めた。冒頭を「何が作れるか・画面の例・確認した環境・既知の制限」にし、検査の結果と前の版から上げる方を別の頁に分けた。頁から
+C の関数を呼ぶ見本、使える言語の表、Windows
+で使えない機能の一覧、関連の頁を足した。呼び出しの検査の件数を 69
+件に直した</td>
 </tr>
 </tbody>
 </table>

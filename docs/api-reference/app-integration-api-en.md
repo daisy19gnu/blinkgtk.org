@@ -520,6 +520,9 @@ void blink_web_view_inject_user_script(BlinkWebView* web_view,
     (a warning is logged when this happens)
   - Scripts are shared by every `BlinkWebView` served by the same renderer
     process. If two views register different scripts, both views get both
+  - **On Windows (BlinkGTK for Windows 1.2.8-build3), a script registered with `TRUE` was not visible to
+    the page's first script** (the call itself succeeds). Do not rely on it running before the page.
+    `FALSE` (run once on the current page) works on Windows too
 
 - Scripts run in the same variable space as the page itself (the main world).
   You can read and write the page's variables — and the page can touch yours.

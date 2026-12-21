@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BlinkGTK for Windows — 前の版から上げる方 — BlinkGTK (Windows
+版)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="docs.css" />
+<meta name="description" content="1.2.8-build2 から 1.2.8-build3 へ上げる場合:">
+<link rel="canonical" href="https://blinkgtk.org/docs/windows-upgrade-notes-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BlinkGTK for Windows — 前の版から上げる方 — BlinkGTK (Windows 版)">
+<meta property="og:description" content="1.2.8-build2 から 1.2.8-build3 へ上げる場合:">
+<meta property="og:url" content="https://blinkgtk.org/docs/windows-upgrade-notes-ja.html">
+<meta property="og:site_name" content="BlinkGTK">
+<meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/privacy-consent.js" defer></script>
+<link rel="alternate" hreflang="en" href="https://blinkgtk.org/docs/windows-upgrade-notes-en.html">
+<link rel="alternate" hreflang="ja" href="https://blinkgtk.org/docs/windows-upgrade-notes-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://blinkgtk.org/docs/windows-upgrade-notes-ja.html">
+</head>
+<body>
+<div class="wrap"><div class="navbar">
+  <a href="index.html">Documentation</a> ·
+  <a href="../index.html">BlinkGTK</a> ·
+  <span class="langsw"><strong>日本語</strong> / <a href="windows-upgrade-notes-en.html" hreflang="en" lang="en">English</a></span>
+</div><div class="card doc"><p class="platbar" data-platform="windows">この頁は <strong>Windows 版</strong> (BlinkGTK for Windows) の説明です。Linux をお使いの方は <a href="index.html">Linux 版の文書</a>へ。macOS 版の文書は準備中です。</p>
+<h1 id="blinkgtk-for-windows--前の版から上げる方">BlinkGTK for Windows —
+前の版から上げる方</h1>
+<p><strong>どの版から上げる場合も、手順は同じです。</strong></p>
+<ol type="1">
+<li>新しい ZIP
+を、別のフォルダに展開して試し、問題がなければ古いフォルダを置き換えます。</li>
+<li>自分のアプリに組み込んでいる場合は、新しい devel ZIP
+のヘッダとライブラリで<strong>再ビルドしてください</strong> (前の版の
+<code>blinkgtk.dll</code> との互換は確かめていません)。</li>
+</ol>
+<p>版ごとの注意は、次のとおりです。</p>
+<p><strong>1.2.8-build2 から 1.2.8-build3 へ上げる場合:</strong></p>
+<ul>
+<li><strong>公開 API の変更はありません</strong> (163
+件のまま。呼び出しの検査は、数え方を直した値で 69
+件)。<strong>ソースの書き換えは要りません。</strong> ただし、前の版の
+<code>blinkgtk.dll</code> との互換は確かめていないので、上の共通の手順 2
+のとおり、新しい devel ZIP
+のヘッダとライブラリで再ビルドしてください。</li>
+<li><strong>試験段階の GPU の経路
+(<code>BLINKGTK_WIN_GPU_PATH=vulkan</code>) の、拡大率 125%
+でウィンドウの大きさを変えたあとに内容が広がらない問題を直しました。</strong>
+取得範囲と共有バッファ (SharedImage) の大きさを DIP (論理ピクセル)
+で渡していたのが原因で、物理ピクセルで渡すようにしました。ウィンドウ操作の検査は、GPU
+経路で 125% と 150% で合格しました。200%
+は、当初は自動判定が不合格でしたが、画面に収まらないウィンドウを作っていた検査側の誤りで、直した
+2026-12-15 の再測定で、既定の経路と GPU
+の経路の両方が合格しました。</li>
+<li><strong>割注: 1.2.8-build2
+の不合格の原因は、割注のエンジンではなく検査の側にありました。</strong>
+検査が CSS px
+の位置を物理ピクセルの撮影画像にそのまま当てており、拡大率が 100%
+でないと別の位置を測っていました。検査を直し
+(幅の許容に、物理ピクセルの丸めの分を加えています)、拡大率 125%
+で全場面合格しました。100% でも合格しています。150% と 200%
+でも、2026-12-15
+に検査の対照と本番の場面が合格しました。割注のエンジンは変えていません。</li>
+<li><strong>Linux 版 1.2.8-build3 の EGL
+に関する修正と、実行中の描画経路の切り替えの修正は、Windows
+には該当しません。</strong> Windows には EGL
+の表示経路が無く、<code>blink_web_view_switch_render_path()</code> は 0
+を返します (切り替えの経路が無いためです)。</li>
+<li><strong>既知の制限:</strong> 拡大率 200%
+の日本語入力の検査が、不合格になることがあります。2026-12-15
+に最終のビルドで 5 回実行して 1
+回が不合格で、不合格は、その拡大率に切り替えて最初に実行した日本語入力の検査でした。150%
+も 5 回中 1 回 (同様に最初の実行)、125% は 5 回中 0 回でした
+(最初の実行も合格)。原因は特定していません (IME
+が有効になる前に入力が始まった疑いがありますが、確かめていません)。2026-12-14
+の最終のビルドの測定で 200% で不合格だった 2 種類の検査 (実行は 3 回)
+は、どちらも検査側の誤りで、2026-12-15 に直して再測定しました
+(ビルドは同じです)。(a) ウィンドウ操作の検査: 200%
+では、既定の大きさも固定の大きさも画面に収まらず
+(下がタスクバーの下、右が画面の外)、隅が黒く撮影されて不合格になっていました。ウィンドウを作業領域に収めるよう直し、隅の判定の余白も拡大率に比例させ、200%・150%・125%
+の既定と GPU の経路で合格しました。(b) 右クリックメニューの検査:
+頁の原点を固定の位置と仮定しており、200%
+では入力欄のクリックが外れていました。原点を測って合わせる形に直し、200%・150%・125%
+で全項目が合格しました。製品のコードは変えていません。150%
+は、最終のビルドで 11 項目 (ビルドの準備 1 項目を含む)
+がすべて合格しました。割注は 100%・125%・150%・200%
+で合格しています。</li>
+<li>確認は、Windows 11 build 26300 の 1 台 (Intel Iris Xe) です。Windows
+10 と他の GPU
+は、この版では確認していません。タッチの長押しとピンチ、JIS 配列の IME
+切り替えキーと AltGr、頁から外へのドラッグも確認していません。</li>
+</ul>
+<p><strong>1.2.7-build1 から 1.2.8-build2 へ上げる場合</strong> (Windows
+版では 1.2.8-build1
+を出さなかったため、そのときの変更もここに含みます。1.2.8-build3
+の変更は、上の項です):</p>
+<ul>
+<li><strong>Chromium を 158.0.8127.36 から 159.0.8154.58
+に更新しました。</strong> 共通の変更は、1.2.8-build1 から build2 までの
+Linux 版のリリースノートを参照してください。</li>
+<li><strong>公開 API が 154 件から 163 件に増えました</strong>
+(アクセシビリティの 3 関数と、右クリックメニューの 6
+関数)。既存の関数の変更はありません。呼び出しの検査は 66 件から 70
+件になりました (この 2 つの件数には、関数ではないシグナルの確認 1
+件が入っていました。上の 1.2.8-build3 の項の 69
+件が、同じ数え方を直した値です)。アクセシビリティの関数は、状態の設定と取得の往復を確認しました。スクリーンリーダーでの読み上げは確認していません。右クリックメニューは、取得関数の値・メニューを出さない設定・ハンドラでの項目の追加を、本物の右クリックで確認しました
+(拡大率 125%)。</li>
+<li><strong>撮影の要求</strong>
+(<code>blink_web_view_capture_screenshot_async()</code>):
+撮影の待ちをビューごとに持つようにしました (1 つのプロセスで最大 16
+件)。同じビューで前の撮影が終わる前に次を頼むと、前の要求に失敗
+(<code>success=FALSE</code>) が返ります。待ちが 16
+件で埋まっているときは、新しい要求がすぐ失敗で返ります。取り込み済みですが、Windows
+では、要求を重ねた試験はまだ行っていません。EGL で 2
+つ以上のビューを使うときの撮影の拒否と表示の件 (Linux の既知の問題)
+は、Windows には EGL の表示経路が無いため該当しません。</li>
+<li><strong>拡大率 125% で、頁が OS
+の拡大率に合わせて拡大されるようになりました</strong>
+(分数の拡大率への対応。2026-12-01 の測定では、対応前のビルドは 125%
+でも頁が拡大されませんでした。1.2.7-build1
+自体では測っていません)。この版では、125% で
+<code>devicePixelRatio</code> が 1.25 になること、クリック位置のずれが 0
+であることを確認しました。150% は、最終のビルドで、拡大率の検査を含む 11
+項目 (ビルドの準備 1 項目を含む) がすべて合格しました。200%
+は、2026-12-14 の測定で不合格だった 2
+種類の検査が検査側の誤りで、直した再測定で合格しました (上の項)。</li>
+<li><strong>この版の既知の制限 2 件 (GPU
+経路でのウィンドウの大きさの変更と、割注) は、1.2.8-build3
+で解消しました</strong> (上の項)。</li>
+<li>この版の確認は、Windows 11 build 26300 の 1 台 (Intel Iris Xe)
+で、拡大率 125%、150%、200% で行いました (200% の結果は上の項)。Windows
+10 と他の GPU
+は、この版では確認していません。タッチの長押しとピンチ、JIS 配列の IME
+切り替えキーと AltGr、頁から外へのドラッグも確認していません。</li>
+</ul>
+<p><strong>1.2.6-build4 から 1.2.7-build1 へ上げる場合:</strong></p>
+<ul>
+<li><strong>Chromium を 157.0.8103.38 から 158.0.8127.36
+に更新しました。</strong></li>
+<li><strong>公開 API は変わっていません</strong> (154 件。66
+件の呼び出しを確認。この件数にもシグナルの確認 1
+件が入っていた可能性がありますが、この版では数え直していません)。</li>
+<li>前版で使えるようになった hanging punctuation と 1
+行の割注は引き続き使えます。組版機能の申告・実動作、既定 / GPU
+の表示経路、ウィンドウ操作も確認しました。GPU 経路の確認は Intel Iris Xe
+の 1 機種です。</li>
+</ul>
+<p><strong>1.2.5-build5 から 1.2.6-build4 へ上げる場合:</strong></p>
+<ul>
+<li><strong>Chromium を 156.0.8078.79 から 157.0.8103.38
+に更新しました。</strong> 以前の Windows
+版をご利用の方は、上の共通の手順で更新してください。縦組みや組版の表示は、自分の頁で見比べてください。</li>
+<li><strong>公開 API は変わっていません</strong> (公開 API 154
+件。呼び出しの検査は、2026-11-06 に 66 件で確認)。</li>
+<li><strong>静止した頁で、CPU を使い続ける問題を直しました。</strong>
+頁が変わっていなくても、50
+ミリ秒ごとに画面全体を読み戻す処理が動いていたためです。16
+秒の間のブラウザ本体の CPU 時間は、静止した頁で約 6.5〜7.1 秒から約
+0.5〜0.7 秒に下がりました (2026-11-06、1.2.5-build5
+と、同じビルドで修正を切った場合・入れた場合を、各 2
+回の測定で比較)。頁が変わったときは、これまでどおり再描画されます
+(静止してから色が変わる頁で確認)。</li>
+</ul>
+<p><strong>1.2.5-build3 から 1.2.5-build5 へ上げる場合</strong> (Windows
+版は build4 を単独では公開していないので、build4
+の内容もここに含みます):</p>
+<ul>
+<li><strong>Chromium を 156.0.8078.73 から 156.0.8078.79
+に更新し、セキュリティ修正 21 件を取り込みました。</strong> 以前の
+Windows
+版をご利用の方は、上の共通の手順で更新してください。修正の一覧は、リリースのページにあります。</li>
+<li><strong>File System Access
+で、開いてはいけない場所を止めるようになりました。</strong>
+<code>showOpenFilePicker()</code> や <code>showDirectoryPicker()</code>
+で選んだ場所が、<code>C:\Windows</code>、<code>C:\Program Files</code>
+系、<code>%APPDATA%</code>・<code>%LOCALAPPDATA%</code>・<code>C:\ProgramData</code>、ホームの
+<code>.ssh</code>・<code>.gnupg</code>・<code>.config</code>
+とシェルの起動ファイル、BlinkGTK 自身の実行ファイルのフォルダと
+profile、ローカルを指す UNC パスの中にあるときは、ページに渡さず
+<code>AbortError</code>
+で拒否します。ホーム・デスクトップ・ドキュメント・ダウンロードのフォルダ自身も渡しませんが、その中は選べます。確認:
+ピッカーを実際に開いて、保護された場所の拒否と通常の場所の選択を確かめました
+(Windows 11
+Pro、2026-11-02)。ドラッグ・アンド・ドロップで受け取った場所は、まだ確かめていません。</li>
+</ul>
+<p><strong>1.2.5-build2 から 1.2.5-build3 へ上げる場合:</strong></p>
+<ul>
+<li><strong>Chromium を 156.0.8078.47 から 156.0.8078.73
+に更新し、セキュリティ修正を取り込みました。</strong> 以前の Windows
+版をご利用の方は、上の共通の手順で更新してください。</li>
+<li>build2
+のテーマ追従、自動終了処理、子プロセス用の実行ファイルは引き続き含みます。設定の説明は、下の
+build1 から build2 への注意を参照してください。</li>
+</ul>
+<p><strong>1.2.5-build1 から 1.2.5-build2 へ上げる場合:</strong></p>
+<ul>
+<li><strong>Chromium は 156.0.8078.47 のままです。</strong>
+組版・レイアウトのエンジンの変更はありません。</li>
+<li><strong>頁の配色が、GTK のテーマの明暗に合います</strong>
+(既定)。頁の <code>prefers-color-scheme</code> が対象です。環境変数
+<code>BLINKGTK_FOLLOW_GTK_THEME=0</code>
+で、従来どおり常に明るい配色に戻せます。確認:
+<code>prefers-color-scheme</code> で色を切り替える頁を 1
+つ使い、<code>GTK_THEME=Adwaita:dark</code>
+のとき暗い配色、<code>GTK_THEME=Adwaita</code>
+のとき明るい配色、<code>0</code> を指定すると <code>Adwaita:dark</code>
+でも明るいまま (Windows 11 Pro、Intel Iris Xe の 1
+機種、2026-10-27)。<code>color-scheme</code>
+を指定していない頁の地の色、スクロールバーなどの標準の部品、Windows
+のシステム設定の明暗への GTK の追従は、Windows
+では確かめていません。</li>
+<li><strong>メインループが戻ったときの終了処理が、自動で行われるようになりました。</strong>
+1.2.5-build1 までは、<code>blink_gtk_shutdown()</code>
+を呼ばないと、終了に 20 秒以上かかり、最後に異常終了しました。確認:
+呼ばない 1.2.5-build1 のサンプルを 1.2.5-build2 の DLL
+で動かし、<code>about:blank</code> を開いてウィンドウを閉じると、約 1
+秒で終了コード 0 で終わる (Intel Iris Xe の 1 機種、1
+回)。明示的に呼ぶ形は、引き続きすすめます
+(重ねて呼んでも安全です)。止めたいときは
+<code>BLINKGTK_NO_AUTO_SHUTDOWN=1</code>。</li>
+<li><strong>ZIP に <code>bin\blinkgtk_subprocess.exe</code>
+が加わりました。</strong> 主プログラムが <code>blinkgtk.dll</code>
+を直接リンクしていない場合にだけ、BlinkGTK
+が子プロセス用に使う実行ファイルです。<code>blinkgtk_browser.exe</code>
+のように <code>blinkgtk.dll</code>
+を直接リンクする通常のアプリでは使われず、直接実行するものでもありません。</li>
+<li><strong>公開 API は増減していません</strong> (154 本のまま)。</li>
+</ul>
+<p><strong>1.2.4-build4 から 1.2.5-build1 へ上げる場合:</strong></p>
+<ul>
+<li><strong>Chromium が 155 から 156 に変わりました</strong>
+(156.0.8078.47)。縦組みや組版の表示を、自分の頁で見比べてください。</li>
+<li><strong>ぶら下げと、1
+行に収まる割注が使えるようになりました。</strong>
+<code>blink_gtk_has_typesetting_feature()</code>
+は、<code>"hanging-punctuation:allow-end"</code> と
+<code>"warichu:single-line"</code> の両方で TRUE を返します
+(実際の動作と合うことを確かめています)。FALSE
+を前提に、自前で代替の処理を入れていた場合は、見直してください。</li>
+<li><strong>Linux 版の 1.2.5 の変更を取り込みました。Windows
+でも動作を確かめました</strong> (2026-10-26、1.2.5-build1 の配布物で、各
+1 回):
+<ul>
+<li><code>load-failed</code> のエラー番号が、整数 (int)
+で渡ります。確認: 引数が整数で、読み込みを別の頁に切り替えると
+<code>-3</code> が渡る。</li>
+<li>読み込みが終わると、<code>is-loading</code> が偽に戻ります。確認:
+読み込みの前後で、真・偽の通知が出る。</li>
+<li><code>set_user_agent()</code> が、<code>load_uri()</code>
+で開いた頁にも、<code>reload()</code> にも反映されます。確認:
+どちらの後も <code>navigator.userAgent</code> が指定した値。</li>
+<li>拡大率 (<code>set_zoom_level()</code>) が、倍率 (1.0 = 100%)
+になります。確認: 2.0 を指定すると、<code>get_zoom_level()</code> が 2.0
+で、<code>window.devicePixelRatio</code> が 2 倍。</li>
+</ul></li>
+<li><strong>終了処理を確認してください</strong> (既存のアプリ向け):
+メインループ (<code>blink_gtk_run_main_loop()</code>)
+が戻ったあとで、<code>blink_gtk_shutdown()</code>
+を呼んでいるか確かめてください。呼んでいないと、1.2.5-build1 までの
+Windows 版では、終了に 20
+秒以上かかり、最後に異常終了します。1.2.5-build2
+からは自動で行いますが、明示的に呼ぶ形を、引き続きすすめます。</li>
+<li><strong>公開 API は増減していません</strong> (154 本のまま)。</li>
+</ul>
+<p><strong>1.2.4-build2 から 1.2.4-build4 へ上げる場合:</strong></p>
+<ul>
+<li><strong>公開 API は増減していません</strong> (154
+本のまま。ヘッダの宣言も同じで、説明文だけが変わりました)。</li>
+<li><strong><code>blink_gtk_has_typesetting_feature()</code>
+で判断していた場合</strong>: 1.2.4-build2 の Windows
+版は、<code>"hanging-punctuation:allow-end"</code> で TRUE
+を返していましたが、これは誤りでした。Windows
+のエンジンにはぶら下げの組版が入っておらず、動作しません。<strong>この版は、両方の名前
+(<code>allow-end</code> と <code>warichu:single-line</code>) で FALSE
+を返します。</strong> <code>CSS.supports</code>
+や計算値で判定しないでください
+(組版が入っていなくても真になります)。</li>
+<li><strong>スクリーンショットを取る API</strong>
+(<code>blink_web_view_capture_screenshot_async()</code> など): Linux
+版の 1.2.4-build3 で、software
+の経路では「要求した時点の内容を返す」形に変わりました。この変更は取り込んでありますが、Windows
+では確かめていません。</li>
+<li><strong>GPU の経路</strong>:
+既定では無効なので、何もしなくて構いません (下の <a
+href="windows-getting-started-ja.html#試験段階の-gpu-の経路">試験段階の
+GPU の経路</a>)。</li>
+<li><strong>同梱の GTK が変わりました</strong>: Vulkan を有効にした
+<code>gtk-4-1.dll</code> に差し替わっています (約 1 MB
+大きくなりました)。環境変数を指定しない既定の経路は変わりません。</li>
+</ul>
+<p><strong>1.2.3 以前から上げる場合</strong>:
+上の共通の手順をそのまま使ってください。Windows 版は 1.2.4-build2
+が最初の 1.2.4 で、Chromium が 154 から 155 に変わりました。1.2.3-build4
+までは、内部の前提が崩れる場面でプロセスが異常終了することがありました。1.2.4
+からは、その検査を無効にしてビルドしています。</p>
+<hr />
+<p>入口の頁は <a href="windows-getting-started-ja.html">はじめかた</a>
+です。この版の検査の結果は <a
+href="windows-test-results-ja.html">検査の結果</a> にあります。</p>
+<h2 id="更新履歴">更新履歴</h2>
+<table>
+<thead>
+<tr>
+<th>日付</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>「はじめかた」から、前の版から上げる手順を、この頁に分けた。1.2.8-build3
+の項の「アプリの作り直しは要りません」と「再ビルドしてください」の食い違いを直し、呼び出しの検査の件数の数え方の訂正
+(70 件を 69 件に) を足した</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
+</div></div>

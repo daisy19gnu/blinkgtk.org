@@ -22,6 +22,71 @@
       vertical-align: middle;
     }
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="docs.css" />
 <meta name="description" content="BlinkGTK for Windows lets you use Chromium&#x27;s rendering engine (Blink) as a GTK4 widget, from C. Unpack the ZIP and run bin\blinkgtk_browser.exe and it works at ">
@@ -51,44 +116,121 @@ as a GTK4 widget, from C.<br />
 Unpack the ZIP and run <code>bin\blinkgtk_browser.exe</code> and it
 works at once (no administrator rights needed).<br />
 The API is nearly the same as the Linux version, so you can use the same
-code on both operating systems (the differences are collected in
-"Differences from the Linux version" below).</p>
+code on both operating systems.</p>
 <p>This page describes <strong>v1.2.8-build3</strong> (Chromium
-159.0.8154.58). We built it on the Windows 11 build 26300 host on
-2026-12-14 and ran our post-build checks (24 items, including the
-preparation and build-confirmation items): calls to 70 of the 163 public
-API entry points, rendering, default and GPU display paths, window
-operations, the sandbox API, typesetting features, warichu, input
-(mouse, keyboard, Japanese input, context menu, dropping onto a page
-from outside, touch and JIS keyboard keys), display scaling and two
-views in one window. On the first run 22 of the 24 were as expected; the
-2 display checks failed because another project's test application was
-left open on the test desktop and appeared in the screenshots (we judged
-this from the desktop screenshot), and they passed when run again after
-that application was closed. We measured at 125% display scaling, and
-also ran 11 items (including 1 build-preparation item) at 150% and 200%
-on the final build: all passed at 150%. At 200%, two kinds of our checks
-(three runs) did not pass in that measurement; on 2026-12-15 we found
-that both were errors in our checks and fixed them, and they pass at
-200%, 150% and 125% (the product code is unchanged). Except for the
-checks of the portable ZIP, the devel ZIP and the installer, these
-checks used the executable and libraries in the build directory, not the
-finished ZIP. The portable ZIP was also unpacked and run on its own,
-with no DLLs loaded from the build tree. <strong>The known limit of this
-version is that our Japanese input check at 200% display scaling can
-fail on the first run after the scaling is switched</strong> (see <a
-href="#upgrading-from-an-earlier-version">Upgrading from an earlier
-version</a>).</p>
-<p><strong>Contents</strong>: <a href="#who-it-is-for">Who it is for</a>
-/ <a href="#run-it">Run it</a> / <a href="#using-the-installer">Using
-the installer</a> / <a href="#check-that-it-works">Check that it
-works</a> / <a href="#requirements">Requirements</a> / <a
-href="#embedding-it-in-your-app">Embedding it in your app</a> / <a
-href="#upgrading-from-an-earlier-version">Upgrading from an earlier
-version</a> / <a href="#differences-from-the-linux-version">Differences
-from the Linux version</a> / <a href="#the-experimental-gpu-path">The
+159.0.8154.58).</p>
+<p><strong>Contents</strong>: <a href="#what-you-can-build">What you can
+build</a> / <a href="#screenshots">Screenshots</a> / <a
+href="#environment-we-checked">Environment we checked</a> / <a
+href="#known-limits">Known limits</a> / <a href="#who-it-is-for">Who it
+is for</a> / <a href="#run-it">Run it</a> / <a
+href="#using-the-installer">Using the installer</a> / <a
+href="#check-that-it-works">Check that it works</a> / <a
+href="#requirements">Requirements</a> / <a
+href="#sample-calling-a-c-function-from-a-page">Sample: calling a C
+function from a page</a> / <a href="#languages">Languages</a> / <a
+href="#what-is-not-available-on-windows">What is not available on
+Windows</a> / <a href="#embedding-it-in-your-app">Embedding it in your
+app</a> / <a href="#differences-from-the-linux-version">Differences from
+the Linux version</a> / <a href="#the-experimental-gpu-path">The
 experimental GPU path</a> / <a href="#if-something-goes-wrong">If
-something goes wrong</a></p>
+something goes wrong</a> / <a href="#related-pages">Related
+pages</a></p>
+<hr />
+<h2 id="what-you-can-build">What you can build</h2>
+<ul>
+<li><strong>A view that shows a web page (HTML, CSS, JavaScript) inside
+a GTK4 app.</strong> It is a <code>GtkWidget</code> and is controlled
+through the C API.</li>
+<li><strong>An app in which JavaScript on the page calls your own C
+function and shows the reply on the page.</strong> We ran this for real
+in the <a href="#sample-calling-a-c-function-from-a-page">sample</a>
+below.</li>
+<li><strong>Japanese vertical text.</strong> Hanging punctuation
+(punctuation at the end of a line placed outside the line) and warichu
+that fits on one line are available.</li>
+<li><strong>An app that uses the same C code on Linux and
+Windows.</strong> Of the 163 public APIs, only one differs from the
+Linux version (see <a
+href="#differences-from-the-linux-version">Differences from the Linux
+version</a>).</li>
+<li><strong>An app that uses it from Python or .NET.</strong> This goes
+through a dedicated executable, <code>blinkgtk_host.exe</code>, with the
+sandbox kept on. See <a href="#languages">Languages</a>.</li>
+</ul>
+<h2 id="screenshots">Screenshots</h2>
+<p>This is the bundled <code>blinkgtk_browser.exe</code> showing a web
+page.</p>
+<p><img src="figs/blinkgtk-browser-window.png"
+alt="blinkgtk_browser showing the Google home page" /></p>
+<p>This is the sample that calls a C function from the page. The first
+picture is right after start; the second is after C computed
+<code>2 + 3</code> and returned <code>5</code> to the page (the second
+picture was taken with <code>--auto</code>, which makes the call from
+inside the page instead of pressing the button).</p>
+<p><img src="figs/native-call-before.png"
+alt="The sample right after start: a button and &quot;answer: (not yet)&quot;" /><br />
+<img src="figs/native-call-after.png"
+alt="The sample after the C function computed the answer, 5, shown on the page" /></p>
+<h2 id="environment-we-checked">Environment we checked</h2>
+<table>
+<tbody>
+<tr>
+<td>Version</td>
+<td>v1.2.8-build3 (Chromium 159.0.8154.58)</td>
+</tr>
+<tr>
+<td>OS</td>
+<td>Windows 11 Pro build 26300. <strong>One machine</strong> (the checks
+on build 26200 belong to earlier versions)</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Intel Iris Xe. <strong>One model</strong></td>
+</tr>
+<tr>
+<td>Display scaling</td>
+<td>125%, 150%, 200%</td>
+</tr>
+<tr>
+<td>Japanese input</td>
+<td>Microsoft IME</td>
+</tr>
+<tr>
+<td>Not checked</td>
+<td>Windows 10, GPUs other than Intel Iris Xe, arm64, the SmartScreen
+screen on a clean Windows</td>
+</tr>
+</tbody>
+</table>
+<p>The items checked and the results are on <a
+href="windows-test-results-en.html">Test results</a>.</p>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li><strong>The ZIP and the installer are not code-signed.</strong>
+SmartScreen may warn on first run (see "A warning may appear the first
+time" below).</li>
+<li><strong>On the default path, WebGL and WebGL2 are slow, and WebGPU
+did not work.</strong> On the machine we measured (Intel Iris Xe), the
+WebGL renderer name on the default path was Microsoft Basic Render
+Driver (rendering on the CPU); a 1-million-point cloud took about 250 to
+400 ms per frame, and WebGPU could not get an adapter. On the
+experimental <code>vulkan</code> path, WebGL and WebGL2 took about 19 to
+23 ms, and WebGPU worked. The table with its conditions is on <a
+href="windows-gpu-webgl-webgpu-en.html">WebGL, WebGL2 and WebGPU
+measurements</a>.</li>
+<li><strong>Accessibility (UIA) is not implemented.</strong> We have not
+checked how assistive technology (Narrator, NVDA) sees the page.</li>
+<li><strong>User scripts that run before the page body cannot be
+used.</strong> The form that runs in the page as it is when you call it
+works.</li>
+<li><strong>Our Japanese input check at 150% and 200% display scaling
+can fail on the first run after the scaling is switched</strong> (1 of 5
+runs at each; the cause is not identified).</li>
+<li>The whole list is in <a
+href="#what-is-not-available-on-windows">What is not available on
+Windows</a>.</li>
+</ul>
 <hr />
 <h2 id="who-it-is-for">Who it is for</h2>
 <ul>
@@ -393,8 +535,8 @@ BlinkGTK 1.2.8-build3 (Chromium 159.0.8154.58)</code></pre>
 <tr>
 <td>OS</td>
 <td>Windows 10 (64-bit) or later. <strong>We verified on Windows 11
-Pro</strong> (builds 26200 and 26300); we have not verified on Windows
-10</td>
+Pro</strong> (build 26300; the checks on build 26200 belong to earlier
+versions); we have not verified on Windows 10</td>
 </tr>
 <tr>
 <td>CPU</td>
@@ -419,6 +561,352 @@ one)</td>
 </table>
 <p>The GitHub Releases page shows the same ZIP as "374 MB". Tools that
 count in units of 1,000,000 bytes show 392 MB.</p>
+<hr />
+<h2 id="sample-calling-a-c-function-from-a-page">Sample: calling a C
+function from a page</h2>
+<p>JavaScript on the page calls a C function with
+<code>window.blinkgtk.postMessage()</code>, and C returns the reply with
+<code>blink_web_view_send_message_to_page()</code>. The sample uses
+these four APIs.</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blink_web_view_register_message_handler()</code></td>
+<td>Registers a named entry point from the page into C</td>
+</tr>
+<tr>
+<td><code>blink_web_view_send_message_to_page()</code></td>
+<td>Sends a reply from C to the page</td>
+</tr>
+<tr>
+<td><code>blink_web_view_load_html()</code></td>
+<td>Loads an HTML string</td>
+</tr>
+<tr>
+<td><code>blink_web_view_unregister_message_handler()</code></td>
+<td>Removes the entry point</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The <code>data</code> you receive is the JavaScript string
+encoded in Base64</strong> (as the description of
+<code>BlinkMessageCallback</code> in the header says; in this sample we
+confirmed that <code>2,3</code> arrives as Base64). Decode it with
+<code>g_base64_decode()</code>. Register the entry points before loading
+the page.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">/*</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"> * native_call_sample.c — 頁から C の関数を呼び、返事を頁に出す見本 (Windows 版)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"> *                        A page calls a C function and shows the reply (Windows)</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="co"> * 頁のボタンを押すと、JavaScript が window.blinkgtk.postMessage(&quot;add&quot;, &quot;2,3&quot;) を呼びます。</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"> * C 側のハンドラが 2 + 3 を計算し、blink_web_view_send_message_to_page() で</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="co"> * 答えを頁へ返します。頁は答えを画面に出します。</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"> * Pressing the button on the page makes JavaScript call</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"> * window.blinkgtk.postMessage(&quot;add&quot;, &quot;2,3&quot;). The C handler computes 2 + 3 and</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="co"> * returns the answer with blink_web_view_send_message_to_page(); the page shows it.</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"> * 使うのは次の 4 つの API だけです / Only these four APIs are used:</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="co"> *   blink_web_view_register_message_handler()   頁から C へのハンドラ / page -&gt; C</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"> *   blink_web_view_send_message_to_page()       C から頁への返事    / C -&gt; page</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"> *   blink_web_view_load_html()                  HTML 文字列を読み込む</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="co"> *   blink_web_view_unregister_message_handler() ハンドラを外す</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"> * 受け取る data は、JavaScript の文字列を **Base64 にしたもの** です</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"> * (ヘッダの BlinkMessageCallback の説明どおり)。g_base64_decode() で戻します。</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"> * The data you receive is the JavaScript string **encoded in Base64**</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a><span class="co"> * (see BlinkMessageCallback in the header). Decode it with g_base64_decode().</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co"> * ビルドと実行は blinkgtk_browser.c と同じです。build-native-call-sample.bat で</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="co"> * native_call_sample.exe を作り、ポータブル ZIP の bin\ に置いて実行します。</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co"> * --auto を付けると、頁のボタンを押したことにして、結果を標準出力に出して終了します</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="co"> * (--keep を足すと終了しません)。</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="co"> * Build and run exactly like blinkgtk_browser.c. With --auto the page presses the</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="co"> * button itself, the result goes to standard output, and the program exits.</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="co"> *</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"> * Copyright 2026 BlinkGTK Project</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="co"> * </span><span class="an">SPDX-License-Identifier:</span><span class="co"> BSD-3-Clause</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co"> */</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;blink_gtk/blink_gtk.h&gt;</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;gtk/gtk.h&gt;</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdlib.h&gt;</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string.h&gt;</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> BlinkWebView <span class="op">*</span>g_view <span class="op">=</span> NULL<span class="op">;</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> gboolean g_auto <span class="op">=</span> FALSE<span class="op">;</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> gboolean g_keep <span class="op">=</span> FALSE<span class="op">;</span>   <span class="co">/* --keep: 結果が出ても終了しない / do not exit */</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">const</span> <span class="dt">char</span> PAGE<span class="op">[]</span> <span class="op">=</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;!doctype html&gt;&lt;meta charset=utf-8&gt;&lt;title&gt;native call&lt;/title&gt;&quot;</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;body style=&#39;font-size:28px;font-family:sans-serif&#39;&gt;&quot;</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;p&gt;&lt;button id=go style=&#39;font-size:28px&#39;&gt;2 + 3 を C に計算させる&lt;/button&gt;&lt;/p&gt;&quot;</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;p&gt;答え / answer: &lt;b id=out&gt;(まだ)&lt;/b&gt;&lt;/p&gt;&quot;</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;script&gt;&quot;</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* C からの返事。名前 &quot;result&quot; で届く。 */</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;window.blinkgtk.addMessageHandler(&#39;result&#39;, function (data) {&quot;</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  document.getElementById(&#39;out&#39;).textContent = data;&quot;</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  window.blinkgtk.postMessage(&#39;shown&#39;, data);&quot;</span>      <span class="co">/* 画面に出した内容を C へ知らせる */</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;});&quot;</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;function go() { window.blinkgtk.postMessage(&#39;add&#39;, &#39;2,3&#39;); }&quot;</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;document.getElementById(&#39;go&#39;).addEventListener(&#39;click&#39;, go);&quot;</span><span class="op">;</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="co">/* 頁 → C: 名前 &quot;add&quot;。data は &quot;2,3&quot; を Base64 にしたもの。 */</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> on_add<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>name<span class="op">,</span> <span class="dt">const</span> guint8 <span class="op">*</span>data<span class="op">,</span> gsize length<span class="op">,</span> gpointer user_data<span class="op">)</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>user_data<span class="op">;</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>    gsize n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* data は終端が保証されない。length 分を文字列にしてから戻す。 */</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>b64 <span class="op">=</span> g_strndup<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>data<span class="op">,</span> length<span class="op">);</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>    guchar <span class="op">*</span>raw <span class="op">=</span> g_base64_decode<span class="op">(</span>b64<span class="op">,</span> <span class="op">&amp;</span>n<span class="op">);</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>b64<span class="op">);</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>text <span class="op">=</span> g_strndup<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>raw<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>raw<span class="op">);</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> reply<span class="op">[</span><span class="dv">64</span><span class="op">];</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">**</span>parts <span class="op">=</span> g_strsplit<span class="op">(</span>text<span class="op">,</span> <span class="st">&quot;,&quot;</span><span class="op">,</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>parts<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">&amp;&amp;</span> parts<span class="op">[</span><span class="dv">1</span><span class="op">])</span> <span class="op">{</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>        gint64 a <span class="op">=</span> g_ascii_strtoll<span class="op">(</span>parts<span class="op">[</span><span class="dv">0</span><span class="op">],</span> NULL<span class="op">,</span> <span class="dv">10</span><span class="op">);</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>        gint64 b <span class="op">=</span> g_ascii_strtoll<span class="op">(</span>parts<span class="op">[</span><span class="dv">1</span><span class="op">],</span> NULL<span class="op">,</span> <span class="dv">10</span><span class="op">);</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>        g_snprintf<span class="op">(</span>reply<span class="op">,</span> <span class="kw">sizeof</span> reply<span class="op">,</span> <span class="st">&quot;%&quot;</span> G_GINT64_FORMAT<span class="op">,</span> a <span class="op">+</span> b<span class="op">);</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a>        g_snprintf<span class="op">(</span>reply<span class="op">,</span> <span class="kw">sizeof</span> reply<span class="op">,</span> <span class="st">&quot;error&quot;</span><span class="op">);</span></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>    g_strfreev<span class="op">(</span>parts<span class="op">);</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>    g_print<span class="op">(</span><span class="st">&quot;[NATIVE] C received name=</span><span class="sc">%s</span><span class="st"> data=</span><span class="sc">%s</span><span class="st"> -&gt; reply=</span><span class="sc">%s\n</span><span class="st">&quot;</span><span class="op">,</span> name<span class="op">,</span> text<span class="op">,</span> reply<span class="op">);</span></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>text<span class="op">);</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    blink_web_view_send_message_to_page<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;result&quot;</span><span class="op">,</span> reply<span class="op">);</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a><span class="co">/* 頁 → C: 名前 &quot;shown&quot;。頁が答えを画面に出した後に届く。 */</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> on_shown<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>name<span class="op">,</span> <span class="dt">const</span> guint8 <span class="op">*</span>data<span class="op">,</span> gsize length<span class="op">,</span> gpointer user_data<span class="op">)</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>user_data<span class="op">;</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>    gsize n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>b64 <span class="op">=</span> g_strndup<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>data<span class="op">,</span> length<span class="op">);</span></span>
+<span id="cb3-93"><a href="#cb3-93" aria-hidden="true" tabindex="-1"></a>    guchar <span class="op">*</span>raw <span class="op">=</span> g_base64_decode<span class="op">(</span>b64<span class="op">,</span> <span class="op">&amp;</span>n<span class="op">);</span></span>
+<span id="cb3-94"><a href="#cb3-94" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>b64<span class="op">);</span></span>
+<span id="cb3-95"><a href="#cb3-95" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>text <span class="op">=</span> g_strndup<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>raw<span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb3-96"><a href="#cb3-96" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>raw<span class="op">);</span></span>
+<span id="cb3-97"><a href="#cb3-97" aria-hidden="true" tabindex="-1"></a>    g_print<span class="op">(</span><span class="st">&quot;[NATIVE] page showed name=</span><span class="sc">%s</span><span class="st"> data=</span><span class="sc">%s\n</span><span class="st">&quot;</span><span class="op">,</span> name<span class="op">,</span> text<span class="op">);</span></span>
+<span id="cb3-98"><a href="#cb3-98" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>text<span class="op">);</span></span>
+<span id="cb3-99"><a href="#cb3-99" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>g_auto <span class="op">&amp;&amp;</span> <span class="op">!</span>g_keep<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-100"><a href="#cb3-100" aria-hidden="true" tabindex="-1"></a>        blink_gtk_quit_main_loop<span class="op">();</span></span>
+<span id="cb3-101"><a href="#cb3-101" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-102"><a href="#cb3-102" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-103"><a href="#cb3-103" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-104"><a href="#cb3-104" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> gboolean on_close_request<span class="op">(</span>GtkWindow <span class="op">*</span>window<span class="op">,</span> gpointer user_data<span class="op">)</span></span>
+<span id="cb3-105"><a href="#cb3-105" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-106"><a href="#cb3-106" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>window<span class="op">;</span></span>
+<span id="cb3-107"><a href="#cb3-107" aria-hidden="true" tabindex="-1"></a>    <span class="op">(</span><span class="dt">void</span><span class="op">)</span>user_data<span class="op">;</span></span>
+<span id="cb3-108"><a href="#cb3-108" aria-hidden="true" tabindex="-1"></a>    blink_gtk_quit_main_loop<span class="op">();</span></span>
+<span id="cb3-109"><a href="#cb3-109" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> FALSE<span class="op">;</span></span>
+<span id="cb3-110"><a href="#cb3-110" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-111"><a href="#cb3-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-112"><a href="#cb3-112" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="op">**</span>argv<span class="op">)</span></span>
+<span id="cb3-113"><a href="#cb3-113" aria-hidden="true" tabindex="-1"></a><span class="op">{</span></span>
+<span id="cb3-114"><a href="#cb3-114" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> argc<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb3-115"><a href="#cb3-115" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>g_strcmp0<span class="op">(</span>argv<span class="op">[</span>i<span class="op">],</span> <span class="st">&quot;--auto&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-116"><a href="#cb3-116" aria-hidden="true" tabindex="-1"></a>            g_auto <span class="op">=</span> TRUE<span class="op">;</span></span>
+<span id="cb3-117"><a href="#cb3-117" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-118"><a href="#cb3-118" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>g_strcmp0<span class="op">(</span>argv<span class="op">[</span>i<span class="op">],</span> <span class="st">&quot;--keep&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-119"><a href="#cb3-119" aria-hidden="true" tabindex="-1"></a>            g_keep <span class="op">=</span> TRUE<span class="op">;</span></span>
+<span id="cb3-120"><a href="#cb3-120" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb3-121"><a href="#cb3-121" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-122"><a href="#cb3-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-123"><a href="#cb3-123" aria-hidden="true" tabindex="-1"></a>    <span class="dt">void</span> <span class="op">*</span>sandbox_info <span class="op">=</span> blink_gtk_sandbox_init<span class="op">();</span></span>
+<span id="cb3-124"><a href="#cb3-124" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>blink_gtk_init_with_sandbox<span class="op">(&amp;</span>argc<span class="op">,</span> <span class="op">&amp;</span>argv<span class="op">,</span> sandbox_info<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb3-125"><a href="#cb3-125" aria-hidden="true" tabindex="-1"></a>        g_printerr<span class="op">(</span><span class="st">&quot;blink_gtk_init_with_sandbox() に失敗しました / failed</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb3-126"><a href="#cb3-126" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-127"><a href="#cb3-127" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-128"><a href="#cb3-128" aria-hidden="true" tabindex="-1"></a>    gtk_init<span class="op">();</span></span>
+<span id="cb3-129"><a href="#cb3-129" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-130"><a href="#cb3-130" aria-hidden="true" tabindex="-1"></a>    GtkWidget <span class="op">*</span>window <span class="op">=</span> gtk_window_new<span class="op">();</span></span>
+<span id="cb3-131"><a href="#cb3-131" aria-hidden="true" tabindex="-1"></a>    gtk_window_set_title<span class="op">(</span>GTK_WINDOW<span class="op">(</span>window<span class="op">),</span> <span class="st">&quot;BlinkGTK native call&quot;</span><span class="op">);</span></span>
+<span id="cb3-132"><a href="#cb3-132" aria-hidden="true" tabindex="-1"></a>    gtk_window_set_default_size<span class="op">(</span>GTK_WINDOW<span class="op">(</span>window<span class="op">),</span> <span class="dv">800</span><span class="op">,</span> <span class="dv">400</span><span class="op">);</span></span>
+<span id="cb3-133"><a href="#cb3-133" aria-hidden="true" tabindex="-1"></a>    g_signal_connect<span class="op">(</span>window<span class="op">,</span> <span class="st">&quot;close-request&quot;</span><span class="op">,</span> G_CALLBACK<span class="op">(</span>on_close_request<span class="op">),</span> NULL<span class="op">);</span></span>
+<span id="cb3-134"><a href="#cb3-134" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-135"><a href="#cb3-135" aria-hidden="true" tabindex="-1"></a>    GtkWidget <span class="op">*</span>view <span class="op">=</span> blink_web_view_new<span class="op">();</span></span>
+<span id="cb3-136"><a href="#cb3-136" aria-hidden="true" tabindex="-1"></a>    g_view <span class="op">=</span> BLINK_WEB_VIEW<span class="op">(</span>view<span class="op">);</span></span>
+<span id="cb3-137"><a href="#cb3-137" aria-hidden="true" tabindex="-1"></a>    gtk_window_set_child<span class="op">(</span>GTK_WINDOW<span class="op">(</span>window<span class="op">),</span> view<span class="op">);</span></span>
+<span id="cb3-138"><a href="#cb3-138" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-139"><a href="#cb3-139" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* ハンドラは、頁を読み込む前に登録する。 */</span></span>
+<span id="cb3-140"><a href="#cb3-140" aria-hidden="true" tabindex="-1"></a>    blink_web_view_register_message_handler<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;add&quot;</span><span class="op">,</span> on_add<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-141"><a href="#cb3-141" aria-hidden="true" tabindex="-1"></a>    blink_web_view_register_message_handler<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;shown&quot;</span><span class="op">,</span> on_shown<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-142"><a href="#cb3-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-143"><a href="#cb3-143" aria-hidden="true" tabindex="-1"></a>    gtk_window_present<span class="op">(</span>GTK_WINDOW<span class="op">(</span>window<span class="op">));</span></span>
+<span id="cb3-144"><a href="#cb3-144" aria-hidden="true" tabindex="-1"></a>    <span class="co">/* --auto のときは、頁の読み込みの 0.5 秒後にボタンの処理を呼ぶ。 */</span></span>
+<span id="cb3-145"><a href="#cb3-145" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>full <span class="op">=</span> g_strconcat<span class="op">(</span>PAGE<span class="op">,</span> g_auto <span class="op">?</span> <span class="st">&quot;setTimeout(go, 500);&quot;</span> <span class="op">:</span> <span class="st">&quot;&quot;</span><span class="op">,</span> <span class="st">&quot;&lt;/script&gt;&quot;</span><span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-146"><a href="#cb3-146" aria-hidden="true" tabindex="-1"></a>    blink_web_view_load_html<span class="op">(</span>g_view<span class="op">,</span> full<span class="op">,</span> <span class="st">&quot;about:blank&quot;</span><span class="op">);</span></span>
+<span id="cb3-147"><a href="#cb3-147" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>full<span class="op">);</span></span>
+<span id="cb3-148"><a href="#cb3-148" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-149"><a href="#cb3-149" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> rc <span class="op">=</span> blink_gtk_run_main_loop<span class="op">();</span></span>
+<span id="cb3-150"><a href="#cb3-150" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-151"><a href="#cb3-151" aria-hidden="true" tabindex="-1"></a>    blink_web_view_unregister_message_handler<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;add&quot;</span><span class="op">);</span></span>
+<span id="cb3-152"><a href="#cb3-152" aria-hidden="true" tabindex="-1"></a>    blink_web_view_unregister_message_handler<span class="op">(</span>g_view<span class="op">,</span> <span class="st">&quot;shown&quot;</span><span class="op">);</span></span>
+<span id="cb3-153"><a href="#cb3-153" aria-hidden="true" tabindex="-1"></a>    blink_gtk_shutdown<span class="op">();</span></span>
+<span id="cb3-154"><a href="#cb3-154" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rc<span class="op">;</span></span>
+<span id="cb3-155"><a href="#cb3-155" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><strong>Build</strong>: unpack the devel ZIP and open "x64 Native
+Tools Command Prompt for VS". Copy
+<code>examples\build-example.bat</code> as
+<code>build-native-call-sample.bat</code>, change the two places
+<code>%~dp0blinkgtk_browser.c</code> and
+<code>/OUT:"%~dp0blinkgtk_browser.exe"</code> to
+<code>native_call_sample</code> (the other <code>blinkgtk_browser</code>
+strings are comments and messages), and run it. Put the source above in
+<code>examples\</code> as <code>native_call_sample.c</code>.</p>
+<p><strong>Run</strong>: put the resulting
+<code>native_call_sample.exe</code> in <code>bin\</code> of the unpacked
+portable ZIP and run it. Pressing the button in the window shows
+<code>5</code> on the page. With <code>--auto</code>, the page acts as
+if the button was pressed, prints the result to standard output and
+exits.</p>
+<pre><code>&gt; native_call_sample.exe --auto
+[NATIVE] C received name=add data=2,3 -&gt; reply=5
+[NATIVE] page showed name=shown data=5</code></pre>
+<p><strong>What we checked</strong> (2026-12-21, Windows 11 build 26300,
+v1.2.8-build3; built from the unpacked devel ZIP alone with VS Build
+Tools 2026, and run in an interactive session): the two lines above
+appear (twice), and <code>5</code> appears on the screen (the screenshot
+above). <strong>What we did not check</strong>: pressing the button with
+the mouse (<code>--auto</code> makes a call inside the page, as if the
+button was pressed), behavior with non-ASCII text or long strings, other
+machines.</p>
+<h2 id="languages">Languages</h2>
+<table>
+<thead>
+<tr>
+<th>Language</th>
+<th>Status</th>
+<th>What we checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C</td>
+<td><strong>Confirmed</strong></td>
+<td>The sample above and the bundled
+<code>examples\blinkgtk_browser.c</code>, built with MSVC
+(<code>/MD</code>) and run</td>
+</tr>
+<tr>
+<td>Python</td>
+<td><strong>Confirmed (2026-11-01, on an earlier version; not rerun on
+1.2.8-build3)</strong></td>
+<td><code>blinkgtk_host.exe python hello_python.py</code>. Python 3.12
+(python.org), through ctypes, sandbox on (2026-11-01)</td>
+</tr>
+<tr>
+<td>.NET Framework 4.x</td>
+<td><strong>Confirmed (same)</strong></td>
+<td><code>blinkgtk_host.exe netfx HelloHost.exe</code> (2026-11-01)</td>
+</tr>
+<tr>
+<td>.NET 6 or later</td>
+<td><strong>Confirmed (.NET 8 only; same)</strong></td>
+<td><code>blinkgtk_host.exe dotnet HelloHost.dll</code>
+(2026-11-01)</td>
+</tr>
+<tr>
+<td>C++</td>
+<td>Not checked</td>
+<td>We have not built with a C++ compiler</td>
+</tr>
+<tr>
+<td>Rust, Go, Node.js, Java and others</td>
+<td>Not checked</td>
+<td></td>
+</tr>
+<tr>
+<td>Python other than 3.12, PyGObject, virtual environments</td>
+<td>Not checked</td>
+<td></td>
+</tr>
+<tr>
+<td>.NET other than 8, self-contained .NET apps</td>
+<td>Not checked</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>How to use Python and .NET is in the bundled
+<code>docs\python-dotnet-guide-en.md</code>.</p>
+<h2 id="what-is-not-available-on-windows">What is not available on
+Windows</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EGL rendering path</td>
+<td><strong>Not available.</strong> Setting the environment variable
+<code>BLINKGTK_GPU_MODE=egl</code> does not change how rendering is
+handed over. There is the experimental <a
+href="#the-experimental-gpu-path"><code>BLINKGTK_WIN_GPU_PATH=vulkan</code></a>
+instead</td>
+</tr>
+<tr>
+<td><code>blink_web_view_attach_to_external_surface()</code></td>
+<td><strong>Not available</strong> (Wayland only; the Windows header has
+no declaration)</td>
+</tr>
+<tr>
+<td>Switching the render path while running
+(<code>blink_web_view_switch_render_path()</code>)</td>
+<td>Returns 0, because there is no path to switch to</td>
+</tr>
+<tr>
+<td>User scripts that run before the page body
+(<code>blink_web_view_inject_user_script()</code> with
+<code>at_document_start</code> set to <code>TRUE</code>)</td>
+<td><strong>Cannot be used.</strong> The call succeeds, but the script
+does not get into the page (measured). With <code>FALSE</code>, the
+script runs in the page as it is when you call it</td>
+</tr>
+<tr>
+<td>Accessibility (UIA)</td>
+<td><strong>Not implemented.</strong> The three functions such as
+<code>blink_gtk_set_accessibility_enabled()</code> can be called, but we
+have not checked how assistive technology sees the page</td>
+</tr>
+<tr>
+<td>Dragging from a page to the outside (drag source)</td>
+<td><strong>Not implemented.</strong> Dropping from the outside onto a
+page works</td>
+</tr>
+<tr>
+<td>Desktop integration (file associations, protocol handlers)</td>
+<td><strong>Not implemented</strong></td>
+</tr>
+<tr>
+<td>MSI</td>
+<td><strong>Not available.</strong> There is the ZIP and an optional
+Inno Setup installer</td>
+</tr>
+<tr>
+<td>Most environment variables</td>
+<td>We did not run each one, so they are <strong>not checked</strong>
+(the bundled <code>docs\environment-variables-ja.md</code>, Japanese
+only)</td>
+</tr>
+</tbody>
+</table>
+<p>The whole list of differences from Linux is in <a
+href="#differences-from-the-linux-version">Differences from the Linux
+version</a>.</p>
 <hr />
 <h2 id="embedding-it-in-your-app">Embedding it in your app</h2>
 <p>The devel ZIP
@@ -486,280 +974,10 @@ the only difference from Linux is one entry point:
 <code>blink_web_view_attach_to_external_surface</code> (Wayland only) is
 not on Windows (<code>blink_gtk_sandbox_init()</code> above is
 Windows-only and is not counted in that number).<br />
-We have called 70 of them and confirmed they work. How they are counted,
-and how to list the ones not yet called, is in §0 of the bundled
-<code>docs\api-windows-notes-en.md</code>.</p>
-<hr />
-<h2 id="upgrading-from-an-earlier-version">Upgrading from an earlier
-version</h2>
-<p><strong>The steps are the same from any version.</strong></p>
-<ol type="1">
-<li>Unpack the new ZIP into a separate folder and try it; if it is fine,
-replace the old folder.</li>
-<li>If you embed BlinkGTK in your own app, <strong>rebuild it</strong>
-with the headers and libraries from the new devel ZIP (compatibility
-with the previous <code>blinkgtk.dll</code> was not checked).</li>
-</ol>
-<p>Notes for each version:</p>
-<p><strong>From 1.2.8-build2 to 1.2.8-build3:</strong></p>
-<ul>
-<li><strong>There are no changes to the public API</strong> (still 163;
-calls to 70 are checked). You do not need to rebuild your
-application.</li>
-<li><strong>We fixed the experimental GPU path
-(<code>BLINKGTK_WIN_GPU_PATH=vulkan</code>) problem where, at 125%
-display scaling, the content did not fill the window after the window
-was resized.</strong> The capture area and the shared buffer
-(SharedImage) were sized in DIPs (logical pixels); they are now sized in
-physical pixels. The window-operation check passes on the GPU path at
-125% and 150%. At 200% the automatic check first failed because our
-check created windows that did not fit on the screen; after we fixed it,
-the re-measurement on 2026-12-15 passed on both the default path and the
-GPU path.</li>
-<li><strong>Warichu: the failure in 1.2.8-build2 came from our check,
-not from the warichu engine.</strong> The check compared positions in
-CSS pixels with a screenshot in physical pixels, so it measured the
-wrong place whenever the display scaling was not 100%. We fixed the
-check (its width tolerance now includes the rounding to physical
-pixels), and warichu passes all scenes at 125%, and at 100% as well. It
-also passes at 150% and 200% (control and real scenes, measured on
-2026-12-15). The warichu engine is unchanged.</li>
-<li><strong>The Linux 1.2.8-build3 fixes for EGL and for switching the
-render path at run time do not apply to Windows.</strong> Windows has no
-EGL display path, and <code>blink_web_view_switch_render_path()</code>
-returns 0 because there is no render-path switch.</li>
-<li><strong>Known limit:</strong> our Japanese input check at 200%
-display scaling can fail. Of 5 runs on the final build on 2026-12-15, 1
-failed, and the failure was the first Japanese input check we ran after
-switching to that scaling. At 150%, 1 of 5 failed (also the first run);
-at 125%, 0 of 5 (the first run also passed). We have not identified the
-cause (we suspect input started before the IME became active, but have
-not confirmed it). The two kinds of checks (three runs) that failed at
-200% in the 2026-12-14 measurement on the final build were both errors
-in our checks; we fixed them on 2026-12-15 and measured again (same
-build). (a) The window-operation check: at 200% the default and the
-fixed window sizes did not fit on the screen (the bottom was under the
-taskbar and the right side was off-screen), so the corners were captured
-as black and the check failed. We changed it to keep the window inside
-the work area and made the corner-check margins proportional to the
-scaling, and it passes on the default and GPU paths at 200%, 150% and
-125%. (b) The context-menu check: it assumed the page origin was at a
-fixed position, so at 200% the click on the input field missed. We
-changed it to measure the origin, and all items pass at 200%, 150% and
-125%. The product code is unchanged. At 150%, 11 items (1 of them a
-build-preparation item) all passed on the final build. Warichu passes at
-100%, 125%, 150% and 200%.</li>
-<li>We checked on one Windows 11 build 26300 machine (Intel Iris Xe). We
-did not check Windows 10 or other GPUs in this version. We also did not
-check touch long-press and pinch, JIS keyboard IME-switch keys and
-AltGr, or dragging out of a page.</li>
-</ul>
-<p><strong>From 1.2.7-build1 to 1.2.8-build2</strong> (the Windows
-version did not publish 1.2.8-build1, so this section includes the
-1.2.8-build1 changes; for the 1.2.8-build3 changes see the section
-above):</p>
-<ul>
-<li><strong>Chromium is updated from 158.0.8127.36 to
-159.0.8154.58.</strong> For the shared changes, see the Linux release
-notes from 1.2.8-build1 to build2.</li>
-<li><strong>The public API grew from 154 to 163 entry points</strong> (3
-accessibility functions and 6 context menu functions). No existing
-function changed. The number of API calls we check went from 66 to 70.
-For the accessibility functions we checked that the state can be set and
-read back; we did not check reading by a screen reader. For the context
-menu we checked, with real right-clicks, the values of the getter
-functions, the setting that suppresses the menu, and adding items in the
-handler (at 125% display scaling).</li>
-<li><strong>Capture requests</strong>
-(<code>blink_web_view_capture_screenshot_async()</code>): each view now
-keeps its own pending capture (at most 16 per process). If you request a
-capture on a view before the previous one finishes, the previous request
-receives a failure (<code>success=FALSE</code>). If 16 are already
-pending, the new request fails immediately. This is included, but we
-have not tested overlapping requests on Windows. The Linux known issue
-about refusing capture and displaying with two or more views in EGL mode
-does not apply to Windows, which has no EGL display path.</li>
-<li><strong>At 125% display scaling, pages are now scaled to match the
-OS scaling</strong> (support for fractional scaling. In our measurement
-on 2026-12-01, a build before this support did not scale pages even at
-125%; we did not measure 1.2.7-build1 itself). In this version we
-checked that <code>devicePixelRatio</code> is 1.25 at 125% and that the
-click position error is 0. At 150%, 11 items including the
-display-scaling check (1 of them a build-preparation item) all passed on
-the final build. At 200%, the two kinds of checks that failed in the
-2026-12-14 measurement were errors in our checks; they pass after the
-fix (see the section above).</li>
-<li><strong>The two known limits of this version (the window resize on
-the GPU path, and warichu) were resolved in 1.2.8-build3</strong> (see
-the section above).</li>
-<li>For this version we checked on one Windows 11 build 26300 machine
-(Intel Iris Xe) at 125%, 150% and 200% display scaling (see the 200%
-result above). We did not check Windows 10 or other GPUs in this
-version. We also did not check touch long-press and pinch, JIS keyboard
-IME-switch keys and AltGr, or dragging out of a page.</li>
-</ul>
-<p><strong>From 1.2.6-build4 to 1.2.7-build1:</strong></p>
-<ul>
-<li><strong>Chromium is updated from 157.0.8103.38 to
-158.0.8127.36.</strong></li>
-<li><strong>The public API is unchanged</strong> (154 entry points; 66
-API calls were checked).</li>
-<li>Hanging punctuation and one-line warichu from the previous release
-remain available. The reported and actual typesetting features, default
-and GPU display paths, and window operations were checked. The GPU path
-was checked on one Intel Iris Xe machine.</li>
-</ul>
-<p><strong>From 1.2.5-build5 to 1.2.6-build4:</strong></p>
-<ul>
-<li><strong>Chromium is updated from 156.0.8078.79 to
-157.0.8103.38.</strong> Users of earlier Windows releases should update
-with the common steps above. Compare how vertical text and typesetting
-look on your own pages.</li>
-<li><strong>The public API is unchanged</strong> (154 public API
-functions; the call check covered 66 of them on 2026-11-06).</li>
-<li><strong>A problem where a static page kept using CPU is
-fixed.</strong> A process that reads the whole screen back ran every 50
-milliseconds even when the page had not changed. Over a 16-second window
-on a static page, the browser process's CPU time fell from about 6.5-7.1
-seconds to about 0.5-0.7 seconds (2026-11-06, comparing 1.2.5-build5
-with the same build with the fix switched off and on, two measurements
-each). When the page does change, it is redrawn as before (checked with
-a page whose color changes after it has been static).</li>
-</ul>
-<p><strong>From 1.2.5-build3 to 1.2.5-build5</strong> (the Windows build
-did not publish build4 separately, so build4's content is included
-here):</p>
-<ul>
-<li><strong>Chromium is updated from 156.0.8078.73 to 156.0.8078.79,
-incorporating 21 security fixes.</strong> Users of earlier Windows
-releases should update using the common steps above. The list of fixes
-is on the release page.</li>
-<li><strong>File System Access now stops sensitive locations.</strong>
-If a location picked with <code>showOpenFilePicker()</code> or
-<code>showDirectoryPicker()</code> is inside <code>C:\Windows</code>,
-the <code>C:\Program Files</code> folders, <code>%APPDATA%</code>,
-<code>%LOCALAPPDATA%</code>, <code>C:\ProgramData</code>,
-<code>.ssh</code>, <code>.gnupg</code>, <code>.config</code> or the
-shell startup files in your home folder, the folder of the BlinkGTK
-executable or its profile, or is a UNC path that points to the local
-machine, it is not passed to the page and is rejected with
-<code>AbortError</code>. The home, Desktop, Documents and Downloads
-folders themselves are not passed either, but files and folders inside
-them can be picked. Checked: we opened the real picker and confirmed
-that protected locations are rejected and ordinary locations can be
-picked (Windows 11 Pro, 2026-11-02). Locations received by drag and drop
-have not been checked yet.</li>
-</ul>
-<p><strong>From 1.2.5-build2 to 1.2.5-build3:</strong></p>
-<ul>
-<li><strong>Chromium is updated from 156.0.8078.47 to 156.0.8078.73,
-incorporating security fixes.</strong> Users of earlier Windows releases
-should update using the common steps above.</li>
-<li>Theme following, automatic shutdown and the child-process executable
-from build2 are retained. For configuration, see the build1-to-build2
-notes below.</li>
-</ul>
-<p><strong>From 1.2.5-build1 to 1.2.5-build2:</strong></p>
-<ul>
-<li><strong>Chromium stays at 156.0.8078.47.</strong> There are no
-changes to the typesetting and layout engine.</li>
-<li><strong>The page color scheme now follows the light/dark setting of
-the GTK theme</strong> (default). This covers the page's
-<code>prefers-color-scheme</code>. Set the environment variable
-<code>BLINKGTK_FOLLOW_GTK_THEME=0</code> to go back to always-light
-pages. Checked, with one page that switches colors by
-<code>prefers-color-scheme</code>: with
-<code>GTK_THEME=Adwaita:dark</code> the page is dark, with
-<code>GTK_THEME=Adwaita</code> it is light, and with <code>0</code> it
-stays light even under <code>Adwaita:dark</code> (Windows 11 Pro, one
-Intel Iris Xe machine, 2026-10-27). We did not check on Windows: the
-background of pages that do not specify <code>color-scheme</code>,
-standard parts such as scrollbars, or whether GTK follows the light/dark
-setting of the Windows system.</li>
-<li><strong>The shutdown when the main loop returns is now done
-automatically.</strong> Up to 1.2.5-build1, leaving out
-<code>blink_gtk_shutdown()</code> made the process take more than 20
-seconds to exit and end abnormally. Checked: the 1.2.5-build1 sample,
-which does not call it, run with the 1.2.5-build2 DLLs exits in about 1
-second with exit code 0 when it opens <code>about:blank</code> and its
-window is closed (one Intel Iris Xe machine, one run). Calling it
-explicitly is still recommended (calling it twice is safe). To stop the
-automatic shutdown, set <code>BLINKGTK_NO_AUTO_SHUTDOWN=1</code>.</li>
-<li><strong>The ZIP now contains
-<code>bin\blinkgtk_subprocess.exe</code>.</strong> It is the executable
-that BlinkGTK uses for child processes only when the main program does
-not link <code>blinkgtk.dll</code> directly. Normal apps that link
-<code>blinkgtk.dll</code> directly, such as
-<code>blinkgtk_browser.exe</code>, do not use it, and it is not meant to
-be run directly.</li>
-<li><strong>The public API did not change</strong> (still 154 entry
-points).</li>
-</ul>
-<p><strong>From 1.2.4-build4 to 1.2.5-build1:</strong></p>
-<ul>
-<li><strong>Chromium moved from 155 to 156</strong> (156.0.8078.47).
-Compare how vertical text and typesetting look on your own pages.</li>
-<li><strong>Hanging punctuation and one-line warichu now work.</strong>
-<code>blink_gtk_has_typesetting_feature()</code> returns TRUE for both
-<code>"hanging-punctuation:allow-end"</code> and
-<code>"warichu:single-line"</code> (we checked that the answers match
-the actual behavior). If you wrote your own fallback on the assumption
-of FALSE, review it.</li>
-<li><strong>The Linux 1.2.5 changes are included, and we checked them on
-Windows too</strong> (2026-10-26, once each, on the 1.2.5-build1
-package):
-<ul>
-<li>The <code>load-failed</code> error number is passed as an integer
-(int). Checked: the argument is an integer, and <code>-3</code> is
-passed when a load is replaced by another page.</li>
-<li><code>is-loading</code> returns to false when loading ends. Checked:
-true and false are notified around a load.</li>
-<li><code>set_user_agent()</code> also applies to a page opened with
-<code>load_uri()</code> and to <code>reload()</code>. Checked:
-<code>navigator.userAgent</code> is the specified value after both.</li>
-<li>The zoom level (<code>set_zoom_level()</code>) is a factor (1.0 =
-100%). Checked: after setting 2.0, <code>get_zoom_level()</code> returns
-2.0 and <code>window.devicePixelRatio</code> doubles.</li>
-</ul></li>
-<li><strong>Check your shutdown code</strong> (for existing apps): check
-that your app calls <code>blink_gtk_shutdown()</code> after the main
-loop (<code>blink_gtk_run_main_loop()</code>) returns. If it does not,
-with Windows versions up to 1.2.5-build1 the process takes more than 20
-seconds to exit and ends abnormally. From 1.2.5-build2 it is done
-automatically, but calling it explicitly is still recommended.</li>
-<li><strong>The public API did not change</strong> (still 154 entry
-points).</li>
-</ul>
-<p><strong>From 1.2.4-build2 to 1.2.4-build4:</strong></p>
-<ul>
-<li><strong>The public API did not change</strong> (still 154 entry
-points; the header declarations are the same, only the comments
-changed).</li>
-<li><strong>If you decide based on
-<code>blink_gtk_has_typesetting_feature()</code></strong>: the Windows
-1.2.4-build2 returned TRUE for
-<code>"hanging-punctuation:allow-end"</code>, which was wrong; the
-Windows engine does not include hanging punctuation and it does not
-work. <strong>This version returns FALSE for both names
-(<code>allow-end</code> and <code>warichu:single-line</code>).</strong>
-Do not decide with <code>CSS.supports</code> or computed values (they
-return true even where the typesetting is not included).</li>
-<li><strong>The screenshot API</strong>
-(<code>blink_web_view_capture_screenshot_async()</code> and similar): in
-Linux 1.2.4-build3, a screenshot on the software path changed to return
-the content at the time of the request. This change is included, but we
-have not checked it on Windows.</li>
-<li><strong>GPU path</strong>: it is off by default, so you need to do
-nothing (see <a href="#the-experimental-gpu-path">The experimental GPU
-path</a>).</li>
-<li><strong>The bundled GTK changed</strong>: <code>gtk-4-1.dll</code>
-is now a Vulkan-enabled build (about 1 MB larger). The default path,
-without the environment variable, does not change.</li>
-</ul>
-<p><strong>From 1.2.3 or earlier</strong>: use the steps above as they
-are. The first Windows 1.2.4 is 1.2.4-build2 (Chromium moved from 154 to
-155). Up to 1.2.3-build4, a process could crash when an internal
-assumption failed. From 1.2.4 that check is disabled in the build.</p>
+We have called 69 of them and confirmed they work. How they are counted
+is in §0 of the bundled <code>docs\api-windows-notes-en.md</code>. The
+list of the 94 names not yet called goes with the release page (the
+check that produces it is not in the package).</p>
 <hr />
 <h2 id="differences-from-the-linux-version">Differences from the Linux
 version</h2>
@@ -894,6 +1112,30 @@ blinkgtk-dist</a>. Include the version (the output of
 reproduce.</li>
 </ul>
 <hr />
+<h2 id="related-pages">Related pages</h2>
+<ul>
+<li><a href="windows-test-results-en.html">Test results</a>: how far we
+checked this version.</li>
+<li><a href="windows-upgrade-notes-en.html">Upgrading from an earlier
+version</a>: changes and notes per version.</li>
+<li><a href="windows-gpu-webgl-webgpu-en.html">WebGL, WebGL2 and WebGPU
+measurements</a>: the table, with conditions, for the default path and
+the <code>vulkan</code> path.</li>
+<li>The bundled documents (<code>docs\00-index-en.md</code> is the
+entry): the Windows notes on the API
+(<code>api-windows-notes-en.md</code>), the guide for the embedding side
+(<code>consumer-integration-guide-ja.md</code>, Japanese only), Python
+and .NET (<code>python-dotnet-guide-en.md</code>).</li>
+<li>Pages of the main (Linux) project: <a
+href="./api-reference/00-index-en.html">API index</a> (API index), <a
+href="./api-reference/app-integration-api-en.html#js--c-messaging">JS ↔︎ C
+messaging</a> (message passing), <a
+href="./migration/webkitgtk-to-blinkgtk-en.html">from WebKitGTK</a>, <a
+href="./migration/cef-electron-to-blinkgtk-en.html">from CEF or
+Electron</a>, <a href="./migration/tauri-to-blinkgtk-en.html">from
+Tauri</a> (migration guide).</li>
+</ul>
+<hr />
 <h2 id="change-history">Change history</h2>
 <table>
 <thead>
@@ -1023,6 +1265,15 @@ version numbers</td>
 checks that failed (window operations, context menu) were errors in our
 checks and pass after the fix. Added how often the Japanese input check
 fails, and the warichu results at 150% and 200%</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Restructured the page. The top now covers what you can build,
+screenshots, the environment we checked and known limits; the test
+results and the upgrade notes moved to separate pages. Added the sample
+that calls a C function from a page, the table of languages, the list of
+features not available on Windows, and the related pages. Corrected the
+number of API calls checked to 69</td>
 </tr>
 </tbody>
 </table>

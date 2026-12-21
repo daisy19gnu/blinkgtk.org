@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>BlinkGTK for Windows — 検査の結果 (v1.2.8-build3) — BlinkGTK
+(Windows 版)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="docs.css" />
+<meta name="description" content="この頁は、v1.2.8-build3 でどこまで確かめたかを、条件つきで書いたものです。入口の頁 (はじめかた) には、要点だけを載せています。">
+<link rel="canonical" href="https://blinkgtk.org/docs/windows-test-results-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BlinkGTK for Windows — 検査の結果 (v1.2.8-build3) — BlinkGTK (Windows 版)">
+<meta property="og:description" content="この頁は、v1.2.8-build3 でどこまで確かめたかを、条件つきで書いたものです。入口の頁 (はじめかた) には、要点だけを載せています。">
+<meta property="og:url" content="https://blinkgtk.org/docs/windows-test-results-ja.html">
+<meta property="og:site_name" content="BlinkGTK">
+<meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/privacy-consent.js" defer></script>
+<link rel="alternate" hreflang="en" href="https://blinkgtk.org/docs/windows-test-results-en.html">
+<link rel="alternate" hreflang="ja" href="https://blinkgtk.org/docs/windows-test-results-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://blinkgtk.org/docs/windows-test-results-ja.html">
+</head>
+<body>
+<div class="wrap"><div class="navbar">
+  <a href="index.html">Documentation</a> ·
+  <a href="../index.html">BlinkGTK</a> ·
+  <span class="langsw"><strong>日本語</strong> / <a href="windows-test-results-en.html" hreflang="en" lang="en">English</a></span>
+</div><div class="card doc"><p class="platbar" data-platform="windows">この頁は <strong>Windows 版</strong> (BlinkGTK for Windows) の説明です。Linux をお使いの方は <a href="index.html">Linux 版の文書</a>へ。macOS 版の文書は準備中です。</p>
+<h1 id="blinkgtk-for-windows--検査の結果-v128-build3">BlinkGTK for
+Windows — 検査の結果 (v1.2.8-build3)</h1>
+<p>この頁は、v1.2.8-build3
+でどこまで確かめたかを、条件つきで書いたものです。入口の頁 (<a
+href="windows-getting-started-ja.html">はじめかた</a>)
+には、要点だけを載せています。</p>
+<h2 id="1-ビルド後の自動検査">1. ビルド後の自動検査</h2>
+<p>この頁は <strong>v1.2.8-build3</strong> (Chromium 159.0.8154.58)
+の内容です。Windows 11 の build 26300 で、2026-12-14
+にビルドし、ビルド後の自動検査 24 項目 (準備とビルド確認を含む)
+を実行しました。内容は、公開 API 163 件のうち 69
+件の呼び出し・描画・既定 / GPU
+の表示経路・ウィンドウ操作・サンドボックス API・組版機能・割注・入力
+(マウス・キーボード・日本語入力・右クリックメニュー・外部から頁へのドロップ・タッチ・JIS
+配列)・拡大率・1 つのウィンドウに 2 つのビューです。初回は 22
+項目が期待どおりで、表示の検査 2
+本は、別のプロジェクトの試験アプリが検査用のデスクトップに残り、撮影に写り込んだことによる不合格と判断しました
+(デスクトップの画面で確認)。そのアプリを閉じたあとの再実行で、2
+本とも合格しました。拡大率は 125% で測り、150% と 200% も最終のビルドで
+11 項目 (ビルドの準備 1 項目を含む) を測りました。150%
+はすべて合格しました。200% は、この測定では 2 種類の検査 (実行は 3 回)
+が合格しませんでしたが、2026-12-15
+に、どちらも検査側の誤りと分かって直し、200%・150%・125% で合格しました
+(製品のコードは変えていません)。ここまでの確認のうち、portable
+ZIP・devel ZIP・インストーラの確認を除くものは、完成した ZIP
+ではなくビルドディレクトリの exe とライブラリで行いました。portable ZIP
+は展開したものだけで起動・描画でき、ビルドツリー由来の DLL
+を読み込まないことも確かめています。<strong>この版の既知の制限は、拡大率
+150% と 200%
+の日本語入力の検査が、拡大率を切り替えたあとの最初の実行で不合格になることがある点です</strong>
+(<a
+href="windows-upgrade-notes-ja.html">前の版から上げる方</a>を参照)。</p>
+<h2 id="2-公開-api-の呼び出し">2. 公開 API の呼び出し</h2>
+<ul>
+<li>数え方: 公開ヘッダから、Windows で消える宣言
+(<code>#ifndef _WIN32</code> の中)
+を除いて関数名を抜き、<code>blinkgtk.dll</code> の export
+表と突き合わせて、両方にあるものを数えます。<strong>163
+件</strong>です。</li>
+<li>呼んで確かめたのは、<strong>関数 69 件 (42%)</strong> です
+(2026-12-22 に、1.2.8-build3
+の最終のビルドで再測定。検査は全項目合格)。これまで「70 件
+(43%)」と書いていたのは、シグナルの登録の確認 1
+件を関数として数えた誤りです。</li>
+<li>残りの 94
+件は、壊れているという意味ではなく、自動検査に組み込んでいないものです。名前の一覧
+(94 行) は、リリースのページに添えます。</li>
+</ul>
+<h2 id="3-gpu-の経路と-webglwebgl2webgpu-の測定">3. GPU の経路と
+WebGL・WebGL2・WebGPU の測定</h2>
+<p>既定の経路と、試験段階の <code>BLINKGTK_WIN_GPU_PATH=vulkan</code>
+で、WebGL・WebGL2・WebGPU を測りました。条件と結果の表は、<a
+href="windows-gpu-webgl-webgpu-ja.html">WebGL・WebGL2・WebGPU の測定</a>
+にあります。</p>
+<h2 id="4-確かめていないこと">4. 確かめていないこと</h2>
+<ul>
+<li>Windows 10、Intel Iris Xe 以外の GPU、arm64。</li>
+<li>クリーンな Windows での SmartScreen の画面
+(この版では、画面を確認していません)。</li>
+<li>タッチの長押しとピンチ、JIS 配列の IME 切り替えキーと
+AltGr、頁から外へのドラッグ。</li>
+<li>日本語入力は Microsoft IME だけです。</li>
+</ul>
+<hr />
+<h2 id="更新履歴">更新履歴</h2>
+<table>
+<thead>
+<tr>
+<th>日付</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-12-22</td>
+<td>「はじめかた」から、検査の結果の段落を、この頁に分けた。呼び出しの検査の件数を
+69 件 (42%) に直した</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>
+</div></div>
