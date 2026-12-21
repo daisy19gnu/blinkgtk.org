@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Tauri からの乗り換えガイド — BlinkGTK (Linux 版)</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="../docs.css" />
+<meta name="description" content="Tauri で作ったアプリを BlinkGTK に移すかどうかを判断し、移すときに何を何に置き換えるかを まとめたガイドです。いちばん手間がかかる invoke の置き換えは、そのまま動く例で示します。 最後に、同じ PC・同じ頁で両方を動かして測った数字を載せています。">
+<link rel="canonical" href="https://blinkgtk.org/docs/migration/tauri-to-blinkgtk-ja.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tauri からの乗り換えガイド — BlinkGTK (Linux 版)">
+<meta property="og:description" content="Tauri で作ったアプリを BlinkGTK に移すかどうかを判断し、移すときに何を何に置き換えるかを まとめたガイドです。いちばん手間がかかる invoke の置き換えは、そのまま動く例で示します。 最後に、同じ PC・同じ頁で両方を動かして測った数字を載せています。">
+<meta property="og:url" content="https://blinkgtk.org/docs/migration/tauri-to-blinkgtk-ja.html">
+<meta property="og:site_name" content="BlinkGTK">
+<meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/privacy-consent.js" defer></script>
+<link rel="alternate" hreflang="en" href="https://blinkgtk.org/docs/migration/tauri-to-blinkgtk-en.html">
+<link rel="alternate" hreflang="ja" href="https://blinkgtk.org/docs/migration/tauri-to-blinkgtk-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://blinkgtk.org/docs/migration/tauri-to-blinkgtk-ja.html">
+</head>
+<body>
+<div class="wrap"><div class="navbar">
+  <a href="../index.html">Documentation</a> ·
+  <a href="../../index.html">BlinkGTK</a> ·
+  <span class="langsw"><strong>日本語</strong> / <a href="tauri-to-blinkgtk-en.html" hreflang="en" lang="en">English</a></span>
+</div><div class="card doc"><p class="platbar" data-platform="linux">この頁は <strong>Linux 版</strong> (BlinkGTK) の説明です。Windows をお使いの方は <a href="../windows-getting-started-ja.html">BlinkGTK for Windows の文書</a>へ。macOS 版の文書は準備中です。</p>
+<h1 id="tauri-からの乗り換えガイド">Tauri からの乗り換えガイド</h1>
+<p><strong>作成者</strong>: BlinkGTK Project<br />
+<strong>対象の版</strong>: BlinkGTK 1.2.8-build4 (Chromium
+159.0.8154.58)</p>
+<p><a href="./tauri-to-blinkgtk-en.html">English</a></p>
+<p>Tauri で作ったアプリを BlinkGTK
+に移すかどうかを判断し、移すときに何を何に置き換えるかを<br />
+まとめたガイドです。いちばん手間がかかる <code>invoke</code>
+の置き換えは、そのまま動く例で示します。<br />
+最後に、同じ PC・同じ頁で両方を動かして測った数字を載せています。</p>
+<h2 id="どんな方向けか">どんな方向けか</h2>
+<ul>
+<li>Tauri のアプリを、Linux でもどの環境でも同じエンジン (Blink)
+で動かしたい方</li>
+<li>Linux で WebKitGTK の描画や Web 機能の対応の差に困っている方</li>
+<li>移す前に、何が変わり何が無くなるかを知りたい方</li>
+</ul>
+<h2 id="先に確かめること">先に確かめること</h2>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>Tauri 2</th>
+<th>BlinkGTK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>エンジン</td>
+<td>OS の WebView を使う。Linux は WebKitGTK、Windows は WebView2
+(Microsoft Edge のエンジン)、macOS は WebKit</td>
+<td>Blink (Chromium) をアプリと一緒に配る。Linux と Windows
+で同じエンジン</td>
+</tr>
+<tr>
+<td>対応 OS</td>
+<td>Linux・Windows・macOS、iOS・Android</td>
+<td>Linux (Wayland のみ)・Windows (BlinkGTK for Windows)。macOS
+版は準備中で、まだ配布していない。モバイルは対象外</td>
+</tr>
+<tr>
+<td>アプリの言語</td>
+<td>Rust</td>
+<td>C。GObject Introspection を通して Python などからも使える (<a
+href="../tutorials/rust-tutorial-ja.html">Rust で作る</a>)</td>
+</tr>
+<tr>
+<td>ツールキット</td>
+<td>Linux では GTK3</td>
+<td>GTK4</td>
+</tr>
+<tr>
+<td>配る大きさ</td>
+<td>エンジンを含まないので小さい。エンジンの版は利用者の環境で決まる</td>
+<td>エンジンを含むので大きい (Linux のパッケージで約 670
+MB)。エンジンの版はアプリと一緒に決まる</td>
+</tr>
+</tbody>
+</table>
+<p>エンジンの列は、Tauri 2.12.7 が使う wry 0.57.4
+の依存で確かめました。Linux は <code>webkit2gtk</code>、<br />
+Windows は <code>webview2-com</code>、Apple の OS は
+<code>objc2-web-kit</code> です。ビルドした実行ファイルが<br />
+<code>libwebkit2gtk-4.1</code> を読み込むことも確かめています。</p>
+<p>iOS・Android や macOS に今すぐ配ることが要件なら、BlinkGTK
+には移らないでください。</p>
+<h2 id="考え方の違い">考え方の違い</h2>
+<ol type="1">
+<li><strong>ネイティブ側は Rust のコマンドではなく C
+のハンドラです。</strong> <code>#[tauri::command]</code>
+の関数は、<br />
+<code>blink_web_view_register_message_handler()</code> で登録する C
+の関数に置き換わります。</li>
+<li><strong><code>invoke</code> は Promise を返しますが、BlinkGTK
+のメッセージは一方向です。</strong> ページから C へは<br />
+<code>window.blinkgtk.postMessage()</code>、C からページへは
+<code>blink_web_view_send_message_to_page()</code> で<br />
+別々に送ります。要求と応答を結ぶには、下の「invoke
+を置き換える」の小さな橋渡しを置きます。</li>
+<li><strong>権限の仕組み (capabilities) はありません。</strong>
+<code>postMessage</code> は頁のどのスクリプトからも呼べます。<br />
+受け取る C の側で、コマンド名と引数を必ず確かめてください。</li>
+<li><strong>頁の配り方はアプリが決めます。</strong> Tauri の
+<code>frontendDist</code> と資産の配信は、BlinkGTK では<br />
+独自スキーム (<code>app://</code> など) のハンドラで行います。</li>
+</ol>
+<h2 id="対応表">対応表</h2>
+<table>
+<thead>
+<tr>
+<th>Tauri でしていること</th>
+<th>BlinkGTK で使うもの</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#[tauri::command]</code> と <code>invoke_handler</code></td>
+<td><code>blink_web_view_register_message_handler()</code> で受ける C
+の関数</td>
+</tr>
+<tr>
+<td>ページの <code>invoke('cmd', args)</code></td>
+<td>下の橋渡し (<code>postMessage</code> と
+<code>addMessageHandler</code> を ID で結ぶ)</td>
+</tr>
+<tr>
+<td><code>emit</code> (ネイティブ → ページ) と <code>listen</code></td>
+<td><code>blink_web_view_send_message_to_page()</code> と
+<code>window.blinkgtk.addMessageHandler()</code></td>
+</tr>
+<tr>
+<td><code>frontendDist</code> (ビルドした頁を配る)</td>
+<td><code>blink_web_view_register_custom_scheme_full()</code> で
+<code>dist/</code> のファイルを返す</td>
+</tr>
+<tr>
+<td><code>devUrl</code> (開発サーバー)</td>
+<td><code>blink_web_view_load_uri(view, "http://localhost:5173/")</code></td>
+</tr>
+<tr>
+<td><code>tauri.conf.json</code> の <code>windows</code></td>
+<td>C で <code>GtkWindow</code> を作る
+(<code>gtk_window_set_default_size()</code> など)</td>
+</tr>
+<tr>
+<td><code>withGlobalTauri</code> / <code>@tauri-apps/api</code></td>
+<td>頁の JavaScript に用意される <code>window.blinkgtk</code>。型は
+<code>blinkgtk.d.ts</code></td>
+</tr>
+<tr>
+<td>capabilities・permissions</td>
+<td>相当するものは無い。C の側で入力を確かめる</td>
+</tr>
+<tr>
+<td><code>app.exit()</code></td>
+<td><code>blink_gtk_quit_main_loop()</code> のあと
+<code>blink_gtk_shutdown()</code></td>
+</tr>
+</tbody>
+</table>
+<p>関数の詳しい説明は <a
+href="../api-reference/app-integration-api-ja.html">アプリ連携 API</a>
+にあります。</p>
+<h2 id="invoke-を置き換える">invoke を置き換える</h2>
+<p>ページ側に、要求に ID を付けて送り、同じ ID の応答で Promise
+を解決する橋渡しを置きます。<br />
+次のファイルを <code>blinkgtk-invoke.js</code>
+としてアプリのソースに置きます。読み込まれた時点で応答のハンドラを<br />
+登録するので、このファイルを import
+する頁なら、頁を読み込み直しても使えます。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// blinkgtk-invoke.js — @tauri-apps/api/core の invoke と同じ形で使う</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> pending <span class="op">=</span> <span class="kw">new</span> <span class="bu">Map</span>()<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> seq <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">window</span><span class="op">.</span><span class="at">blinkgtk</span><span class="op">.</span><span class="fu">addMessageHandler</span>(<span class="st">&#39;invoke-reply&#39;</span><span class="op">,</span> (data) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">parse</span>(data)<span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> p <span class="op">=</span> pending<span class="op">.</span><span class="fu">get</span>(r<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="op">!</span>p) <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  pending<span class="op">.</span><span class="fu">delete</span>(r<span class="op">.</span><span class="at">id</span>)<span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  r<span class="op">.</span><span class="at">ok</span> <span class="op">?</span> p<span class="op">.</span><span class="fu">resolve</span>(r<span class="op">.</span><span class="at">value</span>) <span class="op">:</span> p<span class="op">.</span><span class="fu">reject</span>(<span class="kw">new</span> <span class="bu">Error</span>(r<span class="op">.</span><span class="at">error</span>))<span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>})<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">export</span> <span class="kw">function</span> <span class="fu">invoke</span>(cmd<span class="op">,</span> args <span class="op">=</span> {}) {</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">new</span> <span class="bu">Promise</span>((resolve<span class="op">,</span> reject) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> id <span class="op">=</span> <span class="op">++</span>seq<span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    pending<span class="op">.</span><span class="fu">set</span>(id<span class="op">,</span> { resolve<span class="op">,</span> reject })<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="co">// オブジェクトは文字列にしてから渡す (日本語を含むときの 1.2.8 の注意)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="bu">window</span><span class="op">.</span><span class="at">blinkgtk</span><span class="op">.</span><span class="fu">postMessage</span>(<span class="st">&#39;invoke&#39;</span><span class="op">,</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({ id<span class="op">,</span> cmd<span class="op">,</span> args }))<span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  })<span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<p>呼ぶ側は import の 1 行だけを変えます。</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// 元: import { invoke } from &#39;@tauri-apps/api/core&#39;;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> { invoke } <span class="im">from</span> <span class="st">&#39;./blinkgtk-invoke.js&#39;</span><span class="op">;</span></span></code></pre></div>
+<p>C の側は <code>invoke</code> チャネルで <code>{id, cmd, args}</code>
+を受け、<code>invoke-reply</code> チャネルで<br />
+<code>{id, ok, value}</code> を返します。JSON は json-glib
+で扱います。次の例は、頁が <code>greet</code> を呼び、<br />
+返ってきた文字列を表示してから <code>done</code>
+を呼ぶと終わります。確かめやすいよう、橋渡しを頁の中に直接書いています。</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;blink_gtk/blink_gtk.h&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;gtk/gtk.h&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;json-glib/json-glib.h&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>PAGE <span class="op">=</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&#39;utf-8&#39;&gt;&lt;script&gt;&quot;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;const pending = new Map(); let seq = 0;&quot;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;window.blinkgtk.addMessageHandler(&#39;invoke-reply&#39;, (data) =&gt; {&quot;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  const r = JSON.parse(data); const p = pending.get(r.id);&quot;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  if (!p) return; pending.delete(r.id);&quot;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  r.ok ? p.resolve(r.value) : p.reject(new Error(r.error));&quot;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;});&quot;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;function invoke(cmd, args) {&quot;</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  return new Promise((resolve, reject) =&gt; {&quot;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;    const id = ++seq; pending.set(id, { resolve, reject });&quot;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;    window.blinkgtk.postMessage(&#39;invoke&#39;,&quot;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;      JSON.stringify({ id: id, cmd: cmd, args: args || {} }));&quot;</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  });&quot;</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;}&quot;</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;window.addEventListener(&#39;load&#39;, async () =&gt; {&quot;</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  const text = await invoke(&#39;greet&#39;, { name: &#39;世界&#39; });&quot;</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  document.body.textContent = text;&quot;</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;  await invoke(&#39;done&#39;, { shown: text });&quot;</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;});&quot;</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">&quot;&lt;/script&gt;&lt;/head&gt;&lt;body&gt;…&lt;/body&gt;&lt;/html&gt;&quot;</span><span class="op">;</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">char</span> <span class="op">*</span>on_app<span class="op">(</span>BlinkWebView <span class="op">*</span>view<span class="op">,</span> <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>uri<span class="op">,</span> gpointer data<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> g_strdup<span class="op">(</span>PAGE<span class="op">);</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co">/* 返事は 1 行の JSON で送る */</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> reply<span class="op">(</span>BlinkWebView <span class="op">*</span>view<span class="op">,</span> gint64 id<span class="op">,</span> <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>value<span class="op">,</span> <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>error<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    JsonBuilder <span class="op">*</span>b <span class="op">=</span> json_builder_new<span class="op">();</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>    json_builder_begin_object<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    json_builder_set_member_name<span class="op">(</span>b<span class="op">,</span> <span class="st">&quot;id&quot;</span><span class="op">);</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    json_builder_add_int_value<span class="op">(</span>b<span class="op">,</span> id<span class="op">);</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    json_builder_set_member_name<span class="op">(</span>b<span class="op">,</span> <span class="st">&quot;ok&quot;</span><span class="op">);</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>    json_builder_add_boolean_value<span class="op">(</span>b<span class="op">,</span> error <span class="op">==</span> NULL<span class="op">);</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>    json_builder_set_member_name<span class="op">(</span>b<span class="op">,</span> error <span class="op">?</span> <span class="st">&quot;error&quot;</span> <span class="op">:</span> <span class="st">&quot;value&quot;</span><span class="op">);</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>    json_builder_add_string_value<span class="op">(</span>b<span class="op">,</span> error <span class="op">?</span> error <span class="op">:</span> value<span class="op">);</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>    json_builder_end_object<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>    JsonNode <span class="op">*</span>root <span class="op">=</span> json_builder_get_root<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>text <span class="op">=</span> json_to_string<span class="op">(</span>root<span class="op">,</span> FALSE<span class="op">);</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>    blink_web_view_send_message_to_page<span class="op">(</span>view<span class="op">,</span> <span class="st">&quot;invoke-reply&quot;</span><span class="op">,</span> text<span class="op">);</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>text<span class="op">);</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>    json_node_unref<span class="op">(</span>root<span class="op">);</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>    g_object_unref<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">void</span> on_invoke<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>name<span class="op">,</span> <span class="dt">const</span> guint8 <span class="op">*</span>data<span class="op">,</span> gsize length<span class="op">,</span> gpointer user_data<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>    BlinkWebView <span class="op">*</span>view <span class="op">=</span> BLINK_WEB_VIEW<span class="op">(</span>user_data<span class="op">);</span></span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>    gsize n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>    guchar <span class="op">*</span>json <span class="op">=</span> g_base64_decode<span class="op">((</span><span class="dt">const</span> gchar <span class="op">*)</span>data<span class="op">,</span> <span class="op">&amp;</span>n<span class="op">);</span>   <span class="co">/* ページから届くのは Base64 */</span></span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>    JsonNode <span class="op">*</span>node <span class="op">=</span> json_from_string<span class="op">((</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*)</span>json<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>json<span class="op">);</span></span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>node <span class="op">||</span> <span class="op">!</span>JSON_NODE_HOLDS_OBJECT<span class="op">(</span>node<span class="op">))</span> <span class="op">{</span> <span class="cf">if</span> <span class="op">(</span>node<span class="op">)</span> json_node_unref<span class="op">(</span>node<span class="op">);</span> <span class="cf">return</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>    JsonObject <span class="op">*</span>req <span class="op">=</span> json_node_get_object<span class="op">(</span>node<span class="op">);</span></span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>    gint64 id <span class="op">=</span> json_object_get_int_member<span class="op">(</span>req<span class="op">,</span> <span class="st">&quot;id&quot;</span><span class="op">);</span></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>cmd <span class="op">=</span> json_object_get_string_member<span class="op">(</span>req<span class="op">,</span> <span class="st">&quot;cmd&quot;</span><span class="op">);</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>    JsonObject <span class="op">*</span>args <span class="op">=</span> json_object_get_object_member<span class="op">(</span>req<span class="op">,</span> <span class="st">&quot;args&quot;</span><span class="op">);</span></span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>g_strcmp0<span class="op">(</span>cmd<span class="op">,</span> <span class="st">&quot;greet&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>        <span class="co">/* ページのどのスクリプトからも呼べるので、引数は必ず確かめる */</span></span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>        <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>who <span class="op">=</span> json_object_get_string_member_with_default<span class="op">(</span>args<span class="op">,</span> <span class="st">&quot;name&quot;</span><span class="op">,</span> <span class="st">&quot;&quot;</span><span class="op">);</span></span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span> <span class="op">*</span>text <span class="op">=</span> g_strdup_printf<span class="op">(</span><span class="st">&quot;こんにちは、</span><span class="sc">%s</span><span class="st">&quot;</span><span class="op">,</span> who<span class="op">);</span></span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>        reply<span class="op">(</span>view<span class="op">,</span> id<span class="op">,</span> text<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>        g_free<span class="op">(</span>text<span class="op">);</span></span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>g_strcmp0<span class="op">(</span>cmd<span class="op">,</span> <span class="st">&quot;done&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>        g_print<span class="op">(</span><span class="st">&quot;ページの表示: </span><span class="sc">%s\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a>                json_object_get_string_member_with_default<span class="op">(</span>args<span class="op">,</span> <span class="st">&quot;shown&quot;</span><span class="op">,</span> <span class="st">&quot;&quot;</span><span class="op">));</span></span>
+<span id="cb3-71"><a href="#cb3-71" aria-hidden="true" tabindex="-1"></a>        reply<span class="op">(</span>view<span class="op">,</span> id<span class="op">,</span> <span class="st">&quot;&quot;</span><span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-72"><a href="#cb3-72" aria-hidden="true" tabindex="-1"></a>        blink_gtk_quit_main_loop<span class="op">();</span></span>
+<span id="cb3-73"><a href="#cb3-73" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb3-74"><a href="#cb3-74" aria-hidden="true" tabindex="-1"></a>        reply<span class="op">(</span>view<span class="op">,</span> id<span class="op">,</span> NULL<span class="op">,</span> <span class="st">&quot;unknown command&quot;</span><span class="op">);</span></span>
+<span id="cb3-75"><a href="#cb3-75" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-76"><a href="#cb3-76" aria-hidden="true" tabindex="-1"></a>    json_node_unref<span class="op">(</span>node<span class="op">);</span></span>
+<span id="cb3-77"><a href="#cb3-77" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-78"><a href="#cb3-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-79"><a href="#cb3-79" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="op">**</span>argv<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-80"><a href="#cb3-80" aria-hidden="true" tabindex="-1"></a>    blink_gtk_init<span class="op">(&amp;</span>argc<span class="op">,</span> <span class="op">&amp;</span>argv<span class="op">);</span></span>
+<span id="cb3-81"><a href="#cb3-81" aria-hidden="true" tabindex="-1"></a>    GtkWidget <span class="op">*</span>win <span class="op">=</span> gtk_window_new<span class="op">();</span></span>
+<span id="cb3-82"><a href="#cb3-82" aria-hidden="true" tabindex="-1"></a>    gtk_window_set_default_size<span class="op">(</span>GTK_WINDOW<span class="op">(</span>win<span class="op">),</span> <span class="dv">800</span><span class="op">,</span> <span class="dv">600</span><span class="op">);</span></span>
+<span id="cb3-83"><a href="#cb3-83" aria-hidden="true" tabindex="-1"></a>    GtkWidget <span class="op">*</span>view <span class="op">=</span> blink_web_view_new<span class="op">();</span></span>
+<span id="cb3-84"><a href="#cb3-84" aria-hidden="true" tabindex="-1"></a>    gtk_window_set_child<span class="op">(</span>GTK_WINDOW<span class="op">(</span>win<span class="op">),</span> view<span class="op">);</span></span>
+<span id="cb3-85"><a href="#cb3-85" aria-hidden="true" tabindex="-1"></a>    blink_web_view_register_custom_scheme<span class="op">(</span>BLINK_WEB_VIEW<span class="op">(</span>view<span class="op">),</span> <span class="st">&quot;app&quot;</span><span class="op">,</span> on_app<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb3-86"><a href="#cb3-86" aria-hidden="true" tabindex="-1"></a>    blink_web_view_register_message_handler<span class="op">(</span>BLINK_WEB_VIEW<span class="op">(</span>view<span class="op">),</span> <span class="st">&quot;invoke&quot;</span><span class="op">,</span> on_invoke<span class="op">,</span> view<span class="op">);</span></span>
+<span id="cb3-87"><a href="#cb3-87" aria-hidden="true" tabindex="-1"></a>    gtk_window_present<span class="op">(</span>GTK_WINDOW<span class="op">(</span>win<span class="op">));</span></span>
+<span id="cb3-88"><a href="#cb3-88" aria-hidden="true" tabindex="-1"></a>    blink_web_view_load_uri<span class="op">(</span>BLINK_WEB_VIEW<span class="op">(</span>view<span class="op">),</span> <span class="st">&quot;app://localhost/&quot;</span><span class="op">);</span></span>
+<span id="cb3-89"><a href="#cb3-89" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> rc <span class="op">=</span> blink_gtk_run_main_loop<span class="op">();</span></span>
+<span id="cb3-90"><a href="#cb3-90" aria-hidden="true" tabindex="-1"></a>    blink_gtk_shutdown<span class="op">();</span></span>
+<span id="cb3-91"><a href="#cb3-91" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rc<span class="op">;</span></span>
+<span id="cb3-92"><a href="#cb3-92" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>ビルドの前に、開発用パッケージを 2 つ入れます。BlinkGTK のもの (<a
+href="../installation/INSTALLATION-ja.html">インストール</a>) と、<br />
+json-glib のもの (Fedora は <code>json-glib-devel</code>、Debian と
+Ubuntu は <code>libjson-glib-dev</code>) です。<br />
+上の例を <code>invoke-bridge.c</code>
+として保存し、次のように実行します。</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cc</span> <span class="at">-o</span> invoke-bridge invoke-bridge.c <span class="va">$(</span><span class="ex">pkg-config</span> <span class="at">--cflags</span> <span class="at">--libs</span> blinkgtk-0.1 json-glib-1.0<span class="va">)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./invoke-bridge</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># ページの表示: こんにちは、世界</span></span></code></pre></div>
+<p>1.2.8 で動かして、上の 1
+行が出て終わることを確かめています。気をつける点は 3 つです。</p>
+<ul>
+<li><strong>応答は改行を含まない 1 行で送ります。</strong> 1.2.8
+では、改行を含むデータは頁に届きません。<br />
+<code>json_to_string(root, FALSE)</code> は改行を入れません</li>
+<li><strong>頁を移ると、頁の側の <code>addMessageHandler</code>
+は消えます。</strong> <code>blinkgtk-invoke.js</code> を import
+する頁では、<br />
+読み込むたびに登録し直されます。C の側のハンドラは残ります</li>
+<li><strong>応答を返す前に頁を移ると、Promise
+は解決されません。</strong> 長い処理は、完了を別のメッセージで<br />
+知らせる形にしてください</li>
+</ul>
+<h2 id="頁の置き場所と開発サーバー">頁の置き場所と開発サーバー</h2>
+<p>Vite などでビルドした <code>dist/</code>
+は、独自スキームでそのまま配れます。<br />
+<code>&lt;script type="module" crossorigin src="/assets/index-xxxx.js"&gt;</code>
+とモジュールの <code>import</code> が<br />
+動くことを、1.2.8 で確かめています。<br />
+頁から受け取った URI
+はパスにつなげる前に復号せず、つないだ後は実パスに解決して
+<code>dist/</code> の中かを<br />
+確かめます。<code>..</code> を断るだけでは、<code>dist/</code>
+の中のシンボリックリンクから外のファイルが読めます<br />
+(1.2.8 で試して読めました。下の形では読めません)。</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdlib.h&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;string.h&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">char</span> <span class="op">*</span>dist_root<span class="op">;</span>   <span class="co">/* 起動時に dist_root = realpath(&quot;/path/to/dist&quot;, NULL); */</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> GBytes <span class="op">*</span>on_app_files<span class="op">(</span>BlinkWebView <span class="op">*</span>view<span class="op">,</span> <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>uri<span class="op">,</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>                            <span class="dt">char</span> <span class="op">**</span>out_mime<span class="op">,</span> gpointer data<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>p <span class="op">=</span> strstr<span class="op">(</span>uri<span class="op">,</span> <span class="st">&quot;://&quot;</span><span class="op">);</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> p <span class="op">?</span> strchr<span class="op">(</span>p <span class="op">+</span> <span class="dv">3</span><span class="op">,</span> <span class="ch">&#39;/&#39;</span><span class="op">)</span> <span class="op">:</span> NULL<span class="op">;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>p <span class="op">||</span> <span class="op">!</span>p<span class="op">[</span><span class="dv">1</span><span class="op">])</span> p <span class="op">=</span> <span class="st">&quot;/index.html&quot;</span><span class="op">;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>rel <span class="op">=</span> g_strndup<span class="op">(</span>p <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> strcspn<span class="op">(</span>p <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> <span class="st">&quot;?#&quot;</span><span class="op">));</span>   <span class="co">/* 復号はしない */</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>path <span class="op">=</span> g_build_filename<span class="op">(</span>dist_root<span class="op">,</span> rel<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> <span class="op">*</span>real <span class="op">=</span> realpath<span class="op">(</span>path<span class="op">,</span> NULL<span class="op">);</span>             <span class="co">/* シンボリックリンクも解決する */</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    gsize n <span class="op">=</span> strlen<span class="op">(</span>dist_root<span class="op">);</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    gchar <span class="op">*</span>buf <span class="op">=</span> NULL<span class="op">;</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    gsize len <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    gboolean ok <span class="op">=</span> real <span class="op">&amp;&amp;</span> strncmp<span class="op">(</span>real<span class="op">,</span> dist_root<span class="op">,</span> n<span class="op">)</span> <span class="op">==</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> real<span class="op">[</span>n<span class="op">]</span> <span class="op">==</span> <span class="ch">&#39;/&#39;</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>                  <span class="op">&amp;&amp;</span> g_file_get_contents<span class="op">(</span>real<span class="op">,</span> <span class="op">&amp;</span>buf<span class="op">,</span> <span class="op">&amp;</span>len<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    free<span class="op">(</span>real<span class="op">);</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>path<span class="op">);</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    g_free<span class="op">(</span>rel<span class="op">);</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ok <span class="op">?</span> g_bytes_new_take<span class="op">(</span>buf<span class="op">,</span> len<span class="op">)</span> <span class="op">:</span> NULL<span class="op">;</span>   <span class="co">/* dist/ の外は空の応答 */</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="co">/* blink_web_view_register_custom_scheme_full(view, &quot;app&quot;, on_app_files, NULL); */</span></span></code></pre></div>
+<p>開発中は、Tauri の <code>devUrl</code> と同じく開発サーバーの URL
+を読み込みます。</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>blink_web_view_load_uri<span class="op">(</span>BLINK_WEB_VIEW<span class="op">(</span>view<span class="op">),</span> <span class="st">&quot;http://localhost:5173/&quot;</span><span class="op">);</span></span></code></pre></div>
+<p>TypeScript では <code>window.blinkgtk</code> の型定義
+<code>blinkgtk.d.ts</code> を使えます<br />
+(<a
+href="../api-reference/app-integration-api-ja.html#typescript-で使う">アプリ連携
+API の「TypeScript で使う」</a>)。<br />
+開発サーバーの自動の再読み込み (HMR) は確かめていません。</p>
+<h2 id="同じ条件で測った数字">同じ条件で測った数字</h2>
+<p>最小の Tauri 2 のアプリと最小の BlinkGTK
+のアプリに同じ頁を出させ、同じ PCで交互に動かして<br />
+測りました。頁は 100 行のリストを作り、load で
+<code>invoke('loaded')</code> を呼びます。</p>
+<p>測った PC: Intel Core i5-10310U (8 スレッド)・メモリ 38 GB、Fedora
+45。<br />
+Tauri 2.12.7 (WebKitGTK 2.54.5、GTK 3.24.52)、BlinkGTK 1.2.8 (Chromium
+159.0.8154.58、GTK 4.24.2)。<br />
+表示は weston (headless、GL)。どちらも既定の設定です。測ったときの CPU
+は 90℃ 前後で、周波数は 3.7〜4.0 GHz でした。</p>
+<p>別の時刻に測った 5 回ずつの組でも、起動の差 (137 ms) と往復の差 (35
+ms) は同じ向きに出ました。</p>
+<table>
+<thead>
+<tr>
+<th>測ったもの</th>
+<th>Tauri 2</th>
+<th>BlinkGTK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>起動してから頁の load がネイティブ側に届くまで (中央値、7 回)</td>
+<td>376 ms</td>
+<td>536 ms</td>
+</tr>
+<tr>
+<td>待機中のメモリ (プロセス全体の PSS、load の 10 秒後、5
+回の中央値)</td>
+<td>214 MB (6 プロセス)</td>
+<td>329 MB (6 プロセス)</td>
+</tr>
+<tr>
+<td>invoke 1,000 回の往復 (中央値、7 回)</td>
+<td>291 ms</td>
+<td>254 ms</td>
+</tr>
+<tr>
+<td>アプリを空の状態から release でビルド</td>
+<td>172 秒・182 秒 (依存の取得は除く)</td>
+<td>0.4 秒 (エンジンはビルド済みのものを使う)</td>
+</tr>
+<tr>
+<td><code>main</code> の 1 ファイルを変えて作り直す (3 回)</td>
+<td>27 秒</td>
+<td>0.4 秒</td>
+</tr>
+<tr>
+<td>アプリの実行ファイル</td>
+<td>7.2 MB (strip 済み)</td>
+<td>20 KB</td>
+</tr>
+<tr>
+<td>エンジンの大きさ (インストール後)</td>
+<td>WebKitGTK 4.1 と JavaScriptCore で 132 MB。OS
+のパッケージで、アプリは含めない</td>
+<td>671 MB。アプリと一緒に配る</td>
+</tr>
+</tbody>
+</table>
+<p>読み方:</p>
+<ul>
+<li><strong>メモリは Tauri のほうが少なく済みます。</strong>
+この頁、この条件で 115 MB の差でした。どちらも 6 プロセスです。<br />
+差がどの部分から来るかは分けて測っていません。PSS
+は、共有のページを使うプロセスの数で割った値です</li>
+<li><strong>ビルドの時間の差は、エンジンの差ではなくアプリの言語の差です。</strong>
+Tauri は Rust の依存<br />
+(今回は 263 個の crate) を最初にコンパイルします。BlinkGTK のアプリは C
+の 1 ファイルで、<br />
+エンジンはコンパイルしません</li>
+<li><strong>Tauri の実行ファイルが小さいのは、エンジンを OS
+から借りるからです。</strong> その代わり、<br />
+エンジンの版は利用者のディストリビューションで決まります</li>
+</ul>
+<p>測っていないこと: Windows と macOS、GPU で描く頁 (WebGL など)
+や大きな頁、長く使ったときの<br />
+メモリの増え方、ウィンドウが画面に出るまでの時間。数字は 1 台の PC
+で測ったものなので、<br />
+ほかの PCでは変わります。測り方の道具 (頁・2 つのアプリ・スクリプト)
+は手元で回せる形で<br />
+残しています。</p>
+<h2
+id="対応していない機能と違うところ">対応していない機能と違うところ</h2>
+<ul>
+<li><strong>macOS・iOS・Android には配れません。</strong> macOS
+版は準備中です</li>
+<li><strong>パッケージを作る道具 (<code>tauri build</code> のバンドラ)
+はありません。</strong> RPM・DEB・tarball は<br />
+自分で作ります。依存の書き方は <a
+href="../portable-app-guide-ja.html">ポータブルアプリの作り方</a> と<br />
+<a href="../installation/INSTALLATION-ja.html">インストール</a>
+を見てください</li>
+<li><strong>Tauri のプラグイン (更新・ファイル・通知など)
+に当たるものはありません。</strong> C と GLib・GTK の<br />
+API で書きます</li>
+<li><strong>権限の仕組みはありません。</strong> 頁から届く要求は C
+の側で確かめます</li>
+<li><strong>X11 では動きません。</strong> Linux は Wayland
+のセッションだけです</li>
+</ul>
+<h2 id="次に読むページ">次に読むページ</h2>
+<ul>
+<li><a href="../api-reference/app-integration-api-ja.html">アプリ連携
+API</a>: 独自スキームとメッセージの詳しい説明</li>
+<li><a href="./cef-electron-to-blinkgtk-ja.html">CEF・Electron
+からの乗り換えガイド</a>: ほかの機能の対応表</li>
+<li><a
+href="../building-with-blinkgtk-ja.html">最初のアプリをビルドして動かす</a></li>
+</ul>
+<h2 id="変更履歴">変更履歴</h2>
+<ul>
+<li>2026-12-21: 初版</li>
+</ul>
+</body>
+</html>
+</div></div>
