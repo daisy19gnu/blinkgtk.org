@@ -372,6 +372,33 @@ other Blink-based engines too.</p>
 <p>Where the quality of Japanese typesetting is part of the product —
 e-book<br />
 readers, for instance — this can be the deciding factor.</p>
+<h2 id="how-electron-and-tauri-fit-in">How Electron and Tauri fit
+in</h2>
+<p>Electron and Tauri are frameworks for building desktop applications
+with web technology. They are not<br />
+engines themselves, so they are not columns in the tables above.</p>
+<ul>
+<li><strong>Electron</strong> ships Chromium and Node.js with the
+application. It renders with Blink, as CEF and<br />
+BlinkGTK do</li>
+<li><strong>Tauri</strong> uses the operating system's WebView:
+WebKitGTK on Linux, WebView2 (the Microsoft Edge engine)<br />
+on Windows, and WebKit on macOS. On Linux it renders the same way as
+WebKitGTK</li>
+</ul>
+<p>Putting performance numbers side by side for products with different
+engines cannot tell whether a<br />
+gap comes from the engine or from how the application is built. This
+page therefore gives no<br />
+performance numbers and compares what each can do and how it is
+shipped.</p>
+<p>If you are moving over, these guides show what replaces what:</p>
+<ul>
+<li><a href="./migration/cef-electron-to-blinkgtk-en.html">Switching from
+CEF or Electron</a></li>
+<li><a href="./migration/tauri-to-blinkgtk-en.html">Switching from
+Tauri</a></li>
+</ul>
 <h2 id="choosing">Choosing</h2>
 <table>
 <thead>
@@ -416,6 +443,10 @@ readers, for instance — this can be the deciding factor.</p>
 <tr>
 <td>You are moving from WebKitGTK</td>
 <td>BlinkGTK (porting is close to mechanical)</td>
+</tr>
+<tr>
+<td>You are moving from CEF, Electron or Tauri</td>
+<td>BlinkGTK (the switching guides show what replaces what)</td>
 </tr>
 </tbody>
 </table>

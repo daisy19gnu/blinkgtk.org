@@ -367,6 +367,27 @@ DevTools</strong> がそのまま使えます。WebKitGTK は Web Inspector
 提案しており、その成果は Blink を使う他のエンジンにも及びます。</p>
 <p>電子書籍リーダーのように日本語組版の質が製品価値に直結する用途では、<br />
 ここが選定理由になり得ます。</p>
+<h2 id="electrontauri-との関係">Electron・Tauri との関係</h2>
+<p>Electron と Tauri は、Web
+の技術でデスクトップアプリを作るための枠組みです。エンジンそのものでは<br />
+ないので、上の表には入れていません。</p>
+<ul>
+<li><strong>Electron</strong> は Chromium と Node.js
+をアプリと一緒に配ります。描画は CEF や BlinkGTK と同じ Blink です</li>
+<li><strong>Tauri</strong> は OS の WebView を使います。Linux では
+WebKitGTK、Windows では WebView2 (Microsoft Edge の<br />
+エンジン)、macOS では WebKit です。Linux での描画は WebKitGTK
+と同じです</li>
+</ul>
+<p>エンジンが違う製品どうしで性能の数字を並べても、差がエンジンから来るのかアプリの作りから来るのかを<br />
+分けられません。この頁は性能の数字を載せず、できることと配り方の違いで比べています。</p>
+<p>移る方には、置き換え方をまとめたガイドがあります。</p>
+<ul>
+<li><a href="./migration/cef-electron-to-blinkgtk-ja.html">CEF・Electron
+からの乗り換えガイド</a></li>
+<li><a href="./migration/tauri-to-blinkgtk-ja.html">Tauri
+からの乗り換えガイド</a></li>
+</ul>
 <h2 id="選び方のまとめ">選び方のまとめ</h2>
 <table>
 <thead>
@@ -411,6 +432,10 @@ DevTools</strong> がそのまま使えます。WebKitGTK は Web Inspector
 <tr>
 <td>WebKitGTK から移りたい</td>
 <td>BlinkGTK (移行はほぼ機械的)</td>
+</tr>
+<tr>
+<td>CEF・Electron・Tauri から移りたい</td>
+<td>BlinkGTK (乗り換えガイドに置き換え方)</td>
 </tr>
 </tbody>
 </table>

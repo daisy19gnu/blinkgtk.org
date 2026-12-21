@@ -177,6 +177,26 @@ has the mapping table.</p>
 <p>This is not a question of which is better. BlinkGTK suits you if you
 want to<br />
 develop against Chrome as your reference, or want Chrome DevTools.</p>
+<h3 id="how-does-it-differ-from-cef-electron-and-tauri">How does it
+differ from CEF, Electron and Tauri?</h3>
+<p>CEF and Electron render with the same Blink as BlinkGTK. What differs
+is how they are embedded: CEF has<br />
+its own window management, and Electron ships Chromium and Node.js with
+the application. BlinkGTK goes<br />
+in as a GTK4 widget.</p>
+<p>Tauri uses the operating system's WebView: WebKitGTK on Linux,
+WebView2 (the Microsoft Edge engine) on<br />
+Windows, and WebKit on macOS. BlinkGTK uses the same Blink on Linux and
+Windows.</p>
+<p>If you are moving over, these guides show what replaces what:</p>
+<ul>
+<li><a href="./migration/cef-electron-to-blinkgtk-en.html">Switching from
+CEF or Electron</a></li>
+<li><a href="./migration/tauri-to-blinkgtk-en.html">Switching from
+Tauri</a></li>
+</ul>
+<p>The differences between engines are summarised in the <a
+href="./ENGINE_COMPARISON_DETAILED-en.html">engine comparison</a>.</p>
 <h3 id="how-long-has-this-been-around">How long has this been
 around?</h3>
 <p>Development began in 2025 and BlinkGTK went public in 2026. The

@@ -173,6 +173,27 @@ href="./migration/webkitgtk-to-blinkgtk-ja.html">WebKitGTK
 を基準に確認しながら<br />
 作りたい、Chrome DevTools を使いたい、という場合に BlinkGTK
 が向いています。</p>
+<h3 id="cefelectrontauri-とどう違いますか">CEF・Electron・Tauri
+とどう違いますか</h3>
+<p>CEF と Electron は BlinkGTK と同じ Blink
+で描きます。違うのは組み込み方です。CEF は独自の<br />
+ウィンドウ管理を持ち、Electron は Chromium と Node.js
+をアプリと一緒に配ります。BlinkGTK は<br />
+GTK4 のウィジェットとして入ります。</p>
+<p>Tauri は OS の WebView を使います。Linux では WebKitGTK、Windows では
+WebView2 (Microsoft Edge の<br />
+エンジン)、macOS では WebKit です。BlinkGTK は Linux と Windows で同じ
+Blink を使います。</p>
+<p>移る方には、置き換え方をまとめたガイドがあります。</p>
+<ul>
+<li><a href="./migration/cef-electron-to-blinkgtk-ja.html">CEF・Electron
+からの乗り換えガイド</a></li>
+<li><a href="./migration/tauri-to-blinkgtk-ja.html">Tauri
+からの乗り換えガイド</a></li>
+</ul>
+<p>エンジンごとの違いは <a
+href="./ENGINE_COMPARISON_DETAILED-ja.html">エンジン比較</a>
+にまとめています。</p>
 <h3 id="どのくらいの歴史がありますか">どのくらいの歴史がありますか</h3>
 <p>2025 年から開発を進め、2026 年に公開しました。エンジン本体は Chromium
 の<br />
