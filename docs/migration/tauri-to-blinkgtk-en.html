@@ -118,9 +118,7 @@ BlinkGTK</h1>
 BlinkGTK, and shows what<br />
 replaces what when you do. The part that takes the most work, replacing
 <code>invoke</code>, is shown with an example<br />
-that runs as written. At the end are numbers measured by running both on
-the same<br />
-machine with the same page.</p>
+that runs as written.</p>
 <h2 id="who-this-is-for">Who this is for</h2>
 <ul>
 <li>You want a Tauri application to use the same engine (Blink) on every
@@ -464,94 +462,6 @@ href="../api-reference/app-integration-api-en.html#using-typescript">"Using
 TypeScript" in the application integration API</a>).<br />
 We have not checked automatic reloading (HMR) from a development
 server.</p>
-<h2 id="numbers-measured-under-the-same-conditions">Numbers measured
-under the same conditions</h2>
-<p>We had a minimal Tauri 2 application and a minimal BlinkGTK
-application show the same page, and<br />
-ran them alternately on the same machine. The page builds a 100-item
-list and calls<br />
-<code>invoke('loaded')</code> on load.</p>
-<p>Machine: Intel Core i5-10310U (8 threads), 38 GB of memory, Fedora
-45.<br />
-Tauri 2.12.7 (WebKitGTK 2.54.5, GTK 3.24.52), BlinkGTK 1.2.8 (Chromium
-159.0.8154.58, GTK 4.24.2).<br />
-Display: weston (headless, GL). Both with default settings. During the
-runs the CPU was at about 90 °C, running at 3.7 to 4.0 GHz.</p>
-<p>A separate set of 5 runs each, taken at another time, showed the
-startup gap (137 ms) and the round-trip gap (35 ms) in the same
-direction.</p>
-<table>
-<thead>
-<tr>
-<th>What was measured</th>
-<th>Tauri 2</th>
-<th>BlinkGTK</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>From start until the page's load event reaches the native side
-(median of 7)</td>
-<td>376 ms</td>
-<td>536 ms</td>
-</tr>
-<tr>
-<td>Memory while idle (PSS of all processes, 10 s after load, median of
-5)</td>
-<td>214 MB (6 processes)</td>
-<td>329 MB (6 processes)</td>
-</tr>
-<tr>
-<td>1,000 invoke round trips (median of 7)</td>
-<td>291 ms</td>
-<td>254 ms</td>
-</tr>
-<tr>
-<td>Release build of the application from a clean state</td>
-<td>172 s and 182 s (fetching dependencies excluded)</td>
-<td>0.4 s (the engine is used prebuilt)</td>
-</tr>
-<tr>
-<td>Rebuild after changing the one <code>main</code> file (3 runs)</td>
-<td>27 s</td>
-<td>0.4 s</td>
-</tr>
-<tr>
-<td>Application executable</td>
-<td>7.2 MB (stripped)</td>
-<td>20 KB</td>
-</tr>
-<tr>
-<td>Engine size (installed)</td>
-<td>132 MB for WebKitGTK 4.1 and JavaScriptCore. An operating-system
-package, not counted in the application</td>
-<td>671 MB. Shipped with the application</td>
-</tr>
-</tbody>
-</table>
-<p>How to read this:</p>
-<ul>
-<li><strong>Tauri uses less memory.</strong> For this page under these
-conditions the gap was 115 MB. Both ran 6<br />
-processes. We did not measure which parts the gap comes from. PSS
-divides shared pages among<br />
-the processes that use them</li>
-<li><strong>The build-time gap comes from the application language, not
-the engine.</strong> Tauri first compiles<br />
-its Rust dependencies (263 crates here). The BlinkGTK application is one
-C file, and the engine<br />
-is not compiled</li>
-<li><strong>The Tauri executable is small because it borrows the engine
-from the system.</strong> In exchange, the<br />
-engine version is decided by the user's distribution</li>
-</ul>
-<p>Not measured: Windows and macOS, pages drawn with the GPU (WebGL and
-the like) or large pages,<br />
-memory growth over long use, and the time until the window appears on
-screen. The numbers come<br />
-from one machine and will differ on others. The measuring tools (the
-page, both applications and<br />
-the script) are kept in a form you can run yourself.</p>
 <h2 id="features-without-an-equivalent-and-other-differences">Features
 without an equivalent, and other differences</h2>
 <ul>

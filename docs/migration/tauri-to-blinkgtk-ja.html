@@ -88,11 +88,11 @@
     code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="../docs.css" />
-<meta name="description" content="Tauri で作ったアプリを BlinkGTK に移すかどうかを判断し、移すときに何を何に置き換えるかを まとめたガイドです。いちばん手間がかかる invoke の置き換えは、そのまま動く例で示します。 最後に、同じ PC・同じ頁で両方を動かして測った数字を載せています。">
+<meta name="description" content="Tauri で作ったアプリを BlinkGTK に移すかどうかを判断し、移すときに何を何に置き換えるかを まとめたガイドです。いちばん手間がかかる invoke の置き換えは、そのまま動く例で示します。">
 <link rel="canonical" href="https://blinkgtk.org/docs/migration/tauri-to-blinkgtk-ja.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Tauri からの乗り換えガイド — BlinkGTK (Linux 版)">
-<meta property="og:description" content="Tauri で作ったアプリを BlinkGTK に移すかどうかを判断し、移すときに何を何に置き換えるかを まとめたガイドです。いちばん手間がかかる invoke の置き換えは、そのまま動く例で示します。 最後に、同じ PC・同じ頁で両方を動かして測った数字を載せています。">
+<meta property="og:description" content="Tauri で作ったアプリを BlinkGTK に移すかどうかを判断し、移すときに何を何に置き換えるかを まとめたガイドです。いちばん手間がかかる invoke の置き換えは、そのまま動く例で示します。">
 <meta property="og:url" content="https://blinkgtk.org/docs/migration/tauri-to-blinkgtk-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -116,8 +116,7 @@
 <p>Tauri で作ったアプリを BlinkGTK
 に移すかどうかを判断し、移すときに何を何に置き換えるかを<br />
 まとめたガイドです。いちばん手間がかかる <code>invoke</code>
-の置き換えは、そのまま動く例で示します。<br />
-最後に、同じ PC・同じ頁で両方を動かして測った数字を載せています。</p>
+の置き換えは、そのまま動く例で示します。</p>
 <h2 id="どんな方向けか">どんな方向けか</h2>
 <ul>
 <li>Tauri のアプリを、Linux でもどの環境でも同じエンジン (Blink)
@@ -445,89 +444,6 @@ Ubuntu は <code>libjson-glib-dev</code>) です。<br />
 href="../api-reference/app-integration-api-ja.html#typescript-で使う">アプリ連携
 API の「TypeScript で使う」</a>)。<br />
 開発サーバーの自動の再読み込み (HMR) は確かめていません。</p>
-<h2 id="同じ条件で測った数字">同じ条件で測った数字</h2>
-<p>最小の Tauri 2 のアプリと最小の BlinkGTK
-のアプリに同じ頁を出させ、同じ PCで交互に動かして<br />
-測りました。頁は 100 行のリストを作り、load で
-<code>invoke('loaded')</code> を呼びます。</p>
-<p>測った PC: Intel Core i5-10310U (8 スレッド)・メモリ 38 GB、Fedora
-45。<br />
-Tauri 2.12.7 (WebKitGTK 2.54.5、GTK 3.24.52)、BlinkGTK 1.2.8 (Chromium
-159.0.8154.58、GTK 4.24.2)。<br />
-表示は weston (headless、GL)。どちらも既定の設定です。測ったときの CPU
-は 90℃ 前後で、周波数は 3.7〜4.0 GHz でした。</p>
-<p>別の時刻に測った 5 回ずつの組でも、起動の差 (137 ms) と往復の差 (35
-ms) は同じ向きに出ました。</p>
-<table>
-<thead>
-<tr>
-<th>測ったもの</th>
-<th>Tauri 2</th>
-<th>BlinkGTK</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>起動してから頁の load がネイティブ側に届くまで (中央値、7 回)</td>
-<td>376 ms</td>
-<td>536 ms</td>
-</tr>
-<tr>
-<td>待機中のメモリ (プロセス全体の PSS、load の 10 秒後、5
-回の中央値)</td>
-<td>214 MB (6 プロセス)</td>
-<td>329 MB (6 プロセス)</td>
-</tr>
-<tr>
-<td>invoke 1,000 回の往復 (中央値、7 回)</td>
-<td>291 ms</td>
-<td>254 ms</td>
-</tr>
-<tr>
-<td>アプリを空の状態から release でビルド</td>
-<td>172 秒・182 秒 (依存の取得は除く)</td>
-<td>0.4 秒 (エンジンはビルド済みのものを使う)</td>
-</tr>
-<tr>
-<td><code>main</code> の 1 ファイルを変えて作り直す (3 回)</td>
-<td>27 秒</td>
-<td>0.4 秒</td>
-</tr>
-<tr>
-<td>アプリの実行ファイル</td>
-<td>7.2 MB (strip 済み)</td>
-<td>20 KB</td>
-</tr>
-<tr>
-<td>エンジンの大きさ (インストール後)</td>
-<td>WebKitGTK 4.1 と JavaScriptCore で 132 MB。OS
-のパッケージで、アプリは含めない</td>
-<td>671 MB。アプリと一緒に配る</td>
-</tr>
-</tbody>
-</table>
-<p>読み方:</p>
-<ul>
-<li><strong>メモリは Tauri のほうが少なく済みます。</strong>
-この頁、この条件で 115 MB の差でした。どちらも 6 プロセスです。<br />
-差がどの部分から来るかは分けて測っていません。PSS
-は、共有のページを使うプロセスの数で割った値です</li>
-<li><strong>ビルドの時間の差は、エンジンの差ではなくアプリの言語の差です。</strong>
-Tauri は Rust の依存<br />
-(今回は 263 個の crate) を最初にコンパイルします。BlinkGTK のアプリは C
-の 1 ファイルで、<br />
-エンジンはコンパイルしません</li>
-<li><strong>Tauri の実行ファイルが小さいのは、エンジンを OS
-から借りるからです。</strong> その代わり、<br />
-エンジンの版は利用者のディストリビューションで決まります</li>
-</ul>
-<p>測っていないこと: Windows と macOS、GPU で描く頁 (WebGL など)
-や大きな頁、長く使ったときの<br />
-メモリの増え方、ウィンドウが画面に出るまでの時間。数字は 1 台の PC
-で測ったものなので、<br />
-ほかの PCでは変わります。測り方の道具 (頁・2 つのアプリ・スクリプト)
-は手元で回せる形で<br />
-残しています。</p>
 <h2
 id="対応していない機能と違うところ">対応していない機能と違うところ</h2>
 <ul>
