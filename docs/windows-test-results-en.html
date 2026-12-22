@@ -101,12 +101,12 @@ href="windows-gpu-webgl-webgpu-en.html">WebGL, WebGL2 and WebGPU
 measurements</a>.</p>
 <h2 id="4-using-python-and-net-host-launcher">4. Using Python and .NET
 (host launcher)</h2>
-<p>On 2026-12-22 I copied the <code>bin\</code> of the published
+<p>On 2026-12-22 we copied the <code>bin\</code> of the published
 1.2.8-build3 ZIP to a separate folder (<code>blinkgtk.dll</code> and
 <code>blinkgtk_host.exe</code> were compared with the ZIP by SHA-256)
-and ran the bundled check (<code>blinkgtk-win-host-gate.sh</code>) in
-all modes. Windows 11 build 26300, Python 3.12.10, .NET 8.0.33, .NET
-Framework 4.x.</p>
+and ran our check (<code>blinkgtk-win-host-gate.sh</code>, not shipped
+in the package) in all modes. Windows 11 build 26300, Python 3.12.10,
+.NET 8.0.33, .NET Framework 4.x.</p>
 <table>
 <thead>
 <tr>
@@ -169,6 +169,11 @@ this page. Corrected the number of API calls checked to 69 (42%)</td>
 <td>2026-12-22</td>
 <td>Reran the Python and .NET host launches on 1.2.8-build3 and added
 them as section 4. "What we did not check" is now section 5</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Corrected the host check from "the bundled check" to our own check,
+which is not shipped in the package</td>
 </tr>
 </tbody>
 </table>

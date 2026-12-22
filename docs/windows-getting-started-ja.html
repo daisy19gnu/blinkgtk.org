@@ -855,7 +855,8 @@ href="#試験段階の-gpu-の経路"><code>BLINKGTK_WIN_GPU_PATH=vulkan</code><
 <td>頁の本文より前に実行するユーザースクリプト
 (<code>blink_web_view_inject_user_script()</code> の
 <code>at_document_start</code> が <code>TRUE</code>)</td>
-<td><strong>使えません。</strong> 呼び出しは通りますが、頁には入りません
+<td><strong>頁より先に入ることを前提にできません。</strong>
+呼び出しは通りますが、頁の最初のスクリプトからは見えませんでした
 (実測)。<code>FALSE</code> なら、呼んだ時点の頁で実行されます</td>
 </tr>
 <tr>
@@ -1242,6 +1243,11 @@ C の関数を呼ぶ見本、使える言語の表、Windows
 <td>2026-12-22</td>
 <td>見本のマウスのクリックと、同梱の Python の例を 1.2.8-build3
 で確かめた。見本のビルド場所の書き方を実際に合わせた</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>ユーザースクリプト (<code>TRUE</code>) の記述を、測った範囲
+(頁の最初のスクリプトから見えなかった) に直した</td>
 </tr>
 </tbody>
 </table>

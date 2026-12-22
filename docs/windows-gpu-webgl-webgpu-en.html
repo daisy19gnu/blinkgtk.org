@@ -97,17 +97,38 @@ that draws a red surface and reads one pixel back.</p>
 <ul>
 <li>With the default path, WebGL and WebGL2 worked. On this machine the
 WebGL renderer was Microsoft Basic Render Driver (software rendering),
-and one million points took more than 250 ms per frame. We have not
-investigated why the default path uses software rendering on this
-machine.</li>
+and one million points took more than 250 ms per frame. The default path
+is software rendering by design. At startup it adds the switch that
+turns GPU use off (<code>--disable-gpu</code>); we confirmed this in the
+source. The program adds the switch itself, so it does not appear in the
+process command lines that the OS shows. On 2026-12-22 we confirmed in
+the running processes that ANGLE was <code>d3d11-warp-webgl</code>
+(software) in the network service process and that the renderer
+processes had <code>--disable-gpu-compositing</code> (the vulkan path
+has ANGLE <code>d3d11</code> and no
+<code>--disable-gpu-compositing</code>).</li>
 <li>With <code>BLINKGTK_WIN_GPU_PATH=vulkan</code>, the WebGL and WebGL2
 renderer was reported as Intel Iris Xe and the WebGPU adapter as Intel
 (gen-12lp), and one million points took 16 to 23 ms per frame. We
 measured only one point cloud of one million points; we did not measure
 how the numbers change with the point count, or the difference for light
 drawing.</li>
-<li>WebGPU worked only with the vulkan path. We have not investigated
-why no adapter is returned with the default path.</li>
+<li>WebGPU worked only with the vulkan path. With the default path,
+<code>requestAdapter()</code> returned <code>null</code> for all four
+option sets: default, <code>high-performance</code>,
+<code>low-power</code> and <code>forceFallbackAdapter: true</code>
+(2026-12-22, one run each). With the vulkan path the first three
+returned an Intel (gen-12lp) adapter and <code>requestDevice()</code>
+succeeded (<code>forceFallbackAdapter: true</code> returned
+<code>null</code>). To narrow it down we used internal settings (not
+user-facing, and not documented for Windows). Under an internal test
+setting that does not turn GPU use off, the adapter was
+<code>null</code> when the ANGLE backend was the default
+<code>gl</code>, and was returned when it was <code>d3d11</code>; the
+setting that keeps GPU compositing did not change the result. The ANGLE
+setting is read only under that test setting, so we could not test the
+ANGLE setting alone. We did not investigate why Chromium returns
+<code>null</code> internally.</li>
 <li>The 16.4 ms for WebGPU is close to the display refresh interval (the
 setting on this machine is 59 Hz). The measurement waits for the next
 refresh on every frame, so do not read it as the speed limit of WebGPU
@@ -188,20 +209,25 @@ bundle.</li>
 all three vulkan runs has a line showing it recognized the setting; the
 three default runs do not have this line) and the GPU the page reported.
 We did not take the answer of the public API
-<code>blink_web_view_get_render_path()</code> (P4) during the
-measurement.</li>
+<code>blink_web_view_get_render_path()</code> during this measurement.
+In a separate run with a small test program (calling it 8 seconds after
+the page is shown) it returned <code>P1</code> on the default path and
+<code>P4</code> on the vulkan path (2026-12-22).</li>
 </ul>
 <h2 id="not-checked">Not checked</h2>
 <ul>
 <li>That the public API <code>blink_web_view_get_render_path()</code>
-returned <code>P4</code> during the measurement.</li>
+returned <code>P4</code> during the measurement of this table itself (it
+was confirmed as <code>P4</code> in a separate run).</li>
 <li>NVIDIA and AMD GPUs, other Intel generations, other driver
 versions.</li>
 <li>Scaling other than 125%, multiple monitors, a hidden window.</li>
 <li>These are three runs on one machine. The run-to-run variation is
 large with the default path (260 to 396 ms for WebGL2), and no
 confidence interval was computed.</li>
-<li>Why no adapter is returned for WebGPU with the default path.</li>
+<li>Why Chromium returns <code>null</code> internally for the WebGPU
+adapter with the default path (the conditions are confirmed, as
+above).</li>
 <li>How the numbers change with the point count (only one million points
 was measured).</li>
 </ul>
@@ -224,6 +250,21 @@ runs each)</td>
 <td>Added that the effect of raf_timeouts on the measurement is unknown,
 and that the WebGL renderer name still shows Direct3D11 on the vulkan
 path. Corrected the title of gpu-modes-ja.md</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Confirmed in separate runs that the default path is software
+rendering, the conditions under which the WebGPU adapter is
+<code>null</code> by default (with the GPU not turned off:
+<code>null</code> with ANGLE <code>gl</code>, an adapter with ANGLE
+<code>d3d11</code>), and the public API answer (<code>P1</code> default,
+<code>P4</code> vulkan)</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Removed the names of the internal test settings (two environment
+variables) from the page, at upstream's request. The findings are
+unchanged</td>
 </tr>
 </tbody>
 </table>

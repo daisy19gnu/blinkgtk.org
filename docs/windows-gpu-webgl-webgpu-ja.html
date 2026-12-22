@@ -98,14 +98,36 @@ vendor=intel、architecture=gen-12lp</td>
 <li>既定の経路でも WebGL・WebGL2
 は動きました。このコンピュータでは、WebGL のレンダラーが Microsoft Basic
 Render Driver (ソフトウェアの描画) で、100 万点では 1 フレームに 250 ms
-以上かかりました。このコンピュータで既定の経路がソフトウェアになる原因は、調べていません。</li>
+以上かかりました。既定の経路は、もともとソフトウェアの描画です。起動時に
+GPU の利用を止める指定 (<code>--disable-gpu</code>) を付ける設計です
+(この指定はソースで確認したものです。プログラムの中でスイッチを足すので、OS
+が見せるプロセスのコマンドラインには出ません)。2026-12-22
+に動いているプロセスでは、ネットワークサービスのプロセスの ANGLE が
+<code>d3d11-warp-webgl</code> (ソフトウェア)、描画プロセスに
+<code>--disable-gpu-compositing</code> が付いていることを確認しました
+(vulkan の経路は、ANGLE が <code>d3d11</code>
+で、<code>--disable-gpu-compositing</code> は付いていません)。</li>
 <li><code>BLINKGTK_WIN_GPU_PATH=vulkan</code> を付けると、WebGL・WebGL2
 のレンダラーは Intel Iris Xe、WebGPU の adapter は Intel (gen-12lp)
 として報告され、100 万点で 1 フレーム 16〜23 ms でした。測ったのは 100
 万点の点群 1
 種類だけで、点数を変えたときの傾向や、軽い描画での差は測っていません。</li>
-<li>WebGPU は、vulkan の経路でだけ動きました。既定の経路で adapter
-を取得できない原因は、調べていません。</li>
+<li>WebGPU は、vulkan
+の経路でだけ動きました。既定の経路では、<code>requestAdapter()</code>
+が、既定・<code>high-performance</code>・<code>low-power</code>・<code>forceFallbackAdapter: true</code>
+のどれでも <code>null</code> でした (2026-12-22、1 回ずつ)。vulkan
+の経路では、最初の 3 つが Intel (gen-12lp) の adapter
+を返し、<code>requestDevice()</code> も成功しました
+(<code>forceFallbackAdapter: true</code> は
+<code>null</code>)。切り分けのために、内部の設定を使いました
+(利用者向けの設定ではなく、Windows では案内していません)。GPU
+の利用を止めない内部の試験用の設定の下で、ANGLE のバックエンドが既定の
+<code>gl</code> のときは adapter が
+<code>null</code>、<code>d3d11</code> にしたときは adapter が返りました
+(GPU 合成を維持する設定は、結果に影響しませんでした)。ANGLE
+の指定は、この試験用の設定のときだけ読まれるので、ANGLE
+の指定だけを単独では試せていません。Chromium の内部で <code>null</code>
+になる理由そのものは、調べていません。</li>
 <li>WebGPU の 16.4 ms は、表示の更新間隔 (このコンピュータの設定は 59
 Hz) に近い値です。描画のたびに次の更新を待つ測り方なので、WebGPU
 の速さの上限とは読まないでください
@@ -182,19 +204,23 @@ Hz) に近い値です。描画のたびに次の更新を待つ測り方なの�
 (vulkan の 3
 回のブラウザの出力に、その設定を認識した行があります。既定の 3
 回には、この行がありません) と、頁が報告した GPU を記録しました。公開
-API <code>blink_web_view_get_render_path()</code> の答え (P4)
-は、測定中に取っていません。</li>
+API <code>blink_web_view_get_render_path()</code>
+の答えは、この測定中には取っていません。別に、小さな試験プログラム
+(表示の 8 秒後に呼ぶ) で、既定の経路では <code>P1</code>、vulkan
+の経路では <code>P4</code> を返すことを確認しました (2026-12-22)。</li>
 </ul>
 <h2 id="確認していないこと">確認していないこと</h2>
 <ul>
-<li>公開 API <code>blink_web_view_get_render_path()</code> が測定中に
-<code>P4</code> を返したこと。</li>
+<li>公開 API <code>blink_web_view_get_render_path()</code>
+が、この表の測定そのものの最中に <code>P4</code> を返したこと
+(別の実行では <code>P4</code> を確認しています)。</li>
 <li>NVIDIA・AMD の GPU、ほかの Intel の世代、ほかのドライバの版。</li>
 <li>拡大率 125% 以外、複数のモニタ、ウィンドウを隠した状態。</li>
 <li>1 台の機械で各 3
 回の結果です。回ごとのばらつきは、既定の経路で大きく (WebGL2 で 260〜396
 ms)、統計としての信頼区間は出していません。</li>
-<li>WebGPU の既定の経路で adapter を取得できない原因。</li>
+<li>WebGPU の既定の経路で adapter が <code>null</code> になる、Chromium
+の内部での理由 (条件は上のとおり確認しています)。</li>
 <li>点数を変えたときの傾向 (100 万点だけを測っています)。</li>
 </ul>
 <h2 id="改訂履歴">改訂履歴</h2>
@@ -215,6 +241,19 @@ ms)、統計としての信頼区間は出していません。</li>
 <td>raf_timeouts の説明に、測定への影響が分からないことを足した。vulkan
 の経路でも WebGL のレンダラー名が Direct3D11
 と出る旨を足した。gpu-modes-ja.md の表題を直した</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>既定の経路がソフトウェアの描画であること、WebGPU の adapter が既定で
+<code>null</code> になる条件 (GPU を止めない設定の下で、ANGLE が
+<code>gl</code> なら <code>null</code>・<code>d3d11</code> なら
+adapter)、公開 API の答え (既定 <code>P1</code>・vulkan <code>P4</code>)
+を、別の実行で確かめて足した</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>内部の試験用の設定の名前 (環境変数 2 つ) を頁から外した
+(本体の依頼)。分かったことはそのまま残した</td>
 </tr>
 </tbody>
 </table>

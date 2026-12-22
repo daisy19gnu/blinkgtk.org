@@ -880,9 +880,10 @@ no declaration)</td>
 <td>User scripts that run before the page body
 (<code>blink_web_view_inject_user_script()</code> with
 <code>at_document_start</code> set to <code>TRUE</code>)</td>
-<td><strong>Cannot be used.</strong> The call succeeds, but the script
-does not get into the page (measured). With <code>FALSE</code>, the
-script runs in the page as it is when you call it</td>
+<td><strong>Do not rely on it running before the page.</strong> The call
+succeeds, but the script was not visible to the first script of the page
+(measured). With <code>FALSE</code>, the script runs in the page as it
+is when you call it</td>
 </tr>
 <tr>
 <td>Accessibility (UIA)</td>
@@ -1288,6 +1289,11 @@ number of API calls checked to 69</td>
 <td>Checked the sample with a real mouse click and the bundled Python
 example on 1.2.8-build3. Reworded where the sample was built to match
 what was done</td>
+</tr>
+<tr>
+<td>2026-12-22</td>
+<td>Reworded the user script (<code>TRUE</code>) entry to the range that
+was measured (not visible to the first script of the page)</td>
 </tr>
 </tbody>
 </table>
