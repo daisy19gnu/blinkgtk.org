@@ -81,6 +81,24 @@ symbols.<br />
 The GTK 4 bundled for a shorter startup is not in the Debian/Ubuntu
 tarball.</p>
 <h2
+id="xml-transformed-with-xslt-is-no-longer-displayed-added-2026-12-22">XML
+transformed with XSLT is no longer displayed (added 2026-12-22)</h2>
+<p>From 1.2.7 (Chromium 158), pages that apply an XSLT stylesheet to XML
+are not transformed.<br />
+Opening XML with
+<code>&lt;?xml-stylesheet type="text/xsl" ...?&gt;</code> shows a notice
+that the browser does not support XSLT, together with the XML
+source.<br />
+<code>XSLTProcessor</code> in JavaScript is not available either
+(<code>typeof XSLTProcessor</code> is <code>"undefined"</code>).
+Upstream Chromium removed XSLT.</p>
+<p>In 1.2.6 the transformed result was shown (with a notice that XSLT is
+being removed). We checked this by opening the same page in the
+published 1.2.6, 1.2.7 and 1.2.8.<br />
+Pages and apps that build HTML with XSLT should move the transformation
+to the server or to a preprocessing step. The 1.2.7 release notes did
+not mention this change.</p>
+<h2
 id="build4-fix-for-the-area-reported-to-the-screen-when-part-of-a-page-changes">build4:
 Fix for the area reported to the screen when part of a page changes</h2>
 <h3 id="fixed">Fixed</h3>
@@ -270,6 +288,9 @@ names containing <code>:</code> are now rejected. They could be
 registered before, but their messages never arrived</li>
 <li>The permission type <code>"top-level-storage-access"</code> is gone
 (removed upstream in Chromium 159)</li>
+<li>Upgrading from 1.2.6 or earlier: XML transformed with XSLT is no
+longer displayed (see "XML transformed with XSLT is no longer displayed"
+above)</li>
 <li>The following environment variables restore the earlier behaviour.
 Use them to isolate a suspected problem</li>
 </ul>
