@@ -60,7 +60,10 @@ glibc 2.39 以上で動きます。</p>
 (.tar.bz2 もあります)、開発用は
 <code>blinkgtk-devel-1.2.8-build4-debian13-linux-x86_64.tar.gz</code></li>
 <li>DEB: <code>libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb</code>
-と <code>libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb</code></li>
+と
+<code>libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb</code>、Python
+(PyGObject)・GJS から使うときは
+<code>gir1.2-blinkgtk-0.1_1.2.8-build4-1+deb13_amd64.deb</code> も</li>
 <li>ハッシュは <code>SHA256SUMS-debian13</code>、その署名は
 <code>SHA256SUMS-debian13.asc</code>
 です。確かめ方は他の配布物と同じです</li>
@@ -73,9 +76,11 @@ Ubuntu 24.04 LTS では動きません (GTK 4.14 に無い GTK 4.16
 の関数を使うため)。</p>
 <p>これまでの DEB (名前に <code>+deb13</code> の付かないもの) は Fedora
 の上で作ったもので、glibc 2.44 以上を要ります。<br />
-Debian 13・Ubuntu 26.04 LTS
-では入っても起動しないので、<code>+deb13</code> の付く DEB
-を使ってください。<br />
+Debian 13・Ubuntu 26.04 LTS では入っても起動しないため、Release
+から外しました。入れていた場合は、<code>+deb13</code> の付く DEB
+に入れ替えてください。<br />
+文書・デバッグ情報の DEB は、Debian・Ubuntu
+向けにはまだありません。<br />
 起動を短くするための GTK 4 は、Debian・Ubuntu 向けの tarball
 には入っていません。</p>
 <h2

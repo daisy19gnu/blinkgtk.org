@@ -59,7 +59,9 @@ and run with glibc 2.39 or later.</p>
 .tar.bz2); for development,
 <code>blinkgtk-devel-1.2.8-build4-debian13-linux-x86_64.tar.gz</code></li>
 <li>DEB: <code>libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb</code>
-and <code>libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb</code></li>
+and <code>libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb</code>; to
+use it from Python (PyGObject) or GJS, also
+<code>gir1.2-blinkgtk-0.1_1.2.8-build4-1+deb13_amd64.deb</code></li>
 <li>Hashes are in <code>SHA256SUMS-debian13</code>, signed in
 <code>SHA256SUMS-debian13.asc</code>. Verify them the same way as the
 other files</li>
@@ -71,8 +73,11 @@ They do not run on Ubuntu 24.04 LTS (they use GTK 4.16 functions that
 GTK 4.14 does not have).</p>
 <p>The earlier DEB files (without <code>+deb13</code> in the name) are
 built on Fedora and need glibc 2.44 or later.<br />
-They install on Debian 13 and Ubuntu 26.04 LTS but do not start, so use
-the DEB files with <code>+deb13</code>.<br />
+They install on Debian 13 and Ubuntu 26.04 LTS but do not start, so they
+have been removed from the release. If you installed them, replace them
+with the DEB files with <code>+deb13</code>.<br />
+There are no Debian/Ubuntu DEB files yet for documentation or debug
+symbols.<br />
 The GTK 4 bundled for a shorter startup is not in the Debian/Ubuntu
 tarball.</p>
 <h2

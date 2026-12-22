@@ -492,7 +492,8 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href=
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install apt</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> <span class="at">--version</span>                                                              <span class="co"># 修正版になったか確かめる</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb        <span class="co"># runtime</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb      <span class="co"># devel</span></span></code></pre></div>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb      <span class="co"># devel</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./gir1.2-blinkgtk-0.1_1.2.8-build4-1+deb13_amd64.deb   <span class="co"># Python・GJS から使うとき</span></span></code></pre></div>
 <p><strong>Ubuntu: 2026-11-05 の時点で、APT
 の修正版は出ていません。</strong>
 修正版が出るまでは、依存するパッケージを取得するコマンドのたびに、自動の再試行を無効にしてください
@@ -500,7 +501,8 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href=
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 update</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb     <span class="co"># runtime</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb   <span class="co"># devel</span></span></code></pre></div>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb   <span class="co"># devel</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./gir1.2-blinkgtk-0.1_1.2.8-build4-1+deb13_amd64.deb   <span class="co"># Python・GJS から使うとき</span></span></code></pre></div>
 <p>Ubuntu の修正版が出たら、上の Debian と同じく、再試行を無効にしたまま
 APT を修正版に更新し、<code>apt --version</code>
 で確かめてから、通常のコマンドに戻してください。修正版の版数は <a
