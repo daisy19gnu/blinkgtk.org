@@ -133,7 +133,8 @@ API 変更時にのみ変わります。</p>
 </tr>
 <tr>
 <td>glibc</td>
-<td><strong>2.44 以上</strong>(Fedora 45 相当以降)</td>
+<td><strong>2.44 以上</strong>(Fedora 45 相当以降)。Debian・Ubuntu 向け
+(名前に debian13・+deb13) は <strong>2.39 以上</strong></td>
 </tr>
 <tr>
 <td>ディスプレイ</td>
@@ -194,10 +195,13 @@ API 変更時にのみ変わります。</p>
 <p>RPM は GPG
 署名済みです。署名検証を行う場合は公開鍵をインポートしてください。</p>
 <h2 id="2-debdebian--ubuntu--amd64">2. DEB(Debian / Ubuntu / amd64)</h2>
-<p>依存パッケージは <strong>apt が自動解決</strong>します(glibc 2.44
-以上のリリースが必要です)。</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build4-1_amd64.deb      <span class="co"># runtime</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-dev_1.2.8-build4-1_amd64.deb    <span class="co"># 開発用</span></span></code></pre></div>
+<p>名前に <code>+deb13</code> の付く DEB を使います。依存パッケージは
+<strong>apt が自動解決</strong>します(glibc 2.39
+以上のリリースが必要です。Debian 13・Ubuntu 26.04 LTS
+で確かめています)。<code>+deb13</code> の付かない DEB は Fedora
+の上で作ったもので、Debian・Ubuntu では起動しません。</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb      <span class="co"># runtime</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb    <span class="co"># 開発用</span></span></code></pre></div>
 <h2 id="3-tarballその他の-linux--glibc--x86_64">3. tarball(その他の
 Linux / glibc / x86_64)</h2>
 <p><code>.tar.gz</code> と <code>.tar.bz2</code>
@@ -212,7 +216,7 @@ Linux / glibc / x86_64)</h2>
 <div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install gtk4 nss alsa-lib cups-libs dbus-libs at-spi2-core at-spi2-atk <span class="dt">\</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  libdrm mesa-libgbm mesa-libEGL libxkbcommon wayland-utils libseccomp <span class="dt">\</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  gstreamer1 gstreamer1-plugins-base openssl-libs sqlite-libs libcurl</span></code></pre></div>
-<p><strong>Debian / Ubuntu(glibc 2.44 以上のリリース)</strong>:</p>
+<p><strong>Debian / Ubuntu(glibc 2.39 以上のリリース)</strong>:</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install libgtk-4-1 libnss3 libasound2t64 libcups2t64 libdbus-1-3 <span class="dt">\</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  libatk-bridge2.0-0t64 libatspi2.0-0t64 libdrm2 libgbm1 libegl1 <span class="dt">\</span></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  libxkbcommon0 libseccomp2 libgstreamer1.0-0 gstreamer1.0-plugins-base <span class="dt">\</span></span>
@@ -229,7 +233,10 @@ automatically.</p>
 </blockquote>
 <h3 id="3-2-展開">3-2. 展開</h3>
 <p>FHS 構成(<code>usr/</code>,
-<code>etc/</code>)なのでルートに展開します:</p>
+<code>etc/</code>)なのでルートに展開します。Debian・Ubuntu では、名前に
+<code>debian13</code> の付く tarball
+(<code>blinkgtk-1.2.8-build4-debian13-linux-x86_64.tar.gz</code>)
+を使います:</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar <span class="at">-C</span> / <span class="at">-xzf</span> blinkgtk-1.2.8-build4-linux-x86_64.tar.gz <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ldconfig</span></code></pre></div>
 <p>システムを汚したくない場合は任意の prefix に展開し、実行時に

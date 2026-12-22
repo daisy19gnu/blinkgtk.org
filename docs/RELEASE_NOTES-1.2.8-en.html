@@ -48,6 +48,33 @@ Notes</h1>
 <p><strong>Release date</strong>: 2026-12-14 /
 <strong>Chromium</strong>: 159.0.8154.58 / Language: <a
 href="RELEASE_NOTES-1.2.8-ja.html">日本語</a> | English</p>
+<h2 id="release-for-debian-and-ubuntu-added-2026-12-22">Release for
+Debian and Ubuntu (added 2026-12-22)</h2>
+<p>build4 now has files that run on Debian and Ubuntu. They contain the
+same code as build4, rebuilt on a Debian 13 base,<br />
+and run with glibc 2.39 or later.</p>
+<ul>
+<li>tarball:
+<code>blinkgtk-1.2.8-build4-debian13-linux-x86_64.tar.gz</code> (also
+.tar.bz2); for development,
+<code>blinkgtk-devel-1.2.8-build4-debian13-linux-x86_64.tar.gz</code></li>
+<li>DEB: <code>libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb</code>
+and <code>libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb</code></li>
+<li>Hashes are in <code>SHA256SUMS-debian13</code>, signed in
+<code>SHA256SUMS-debian13.asc</code>. Verify them the same way as the
+other files</li>
+</ul>
+<p>We checked in Debian 13 and Ubuntu 26.04 LTS containers that a page
+is shown (sandbox on). They also run on Debian testing, Fedora 44,
+Fedora 45, openSUSE Tumbleweed and Arch Linux.<br />
+They do not run on Ubuntu 24.04 LTS (they use GTK 4.16 functions that
+GTK 4.14 does not have).</p>
+<p>The earlier DEB files (without <code>+deb13</code> in the name) are
+built on Fedora and need glibc 2.44 or later.<br />
+They install on Debian 13 and Ubuntu 26.04 LTS but do not start, so use
+the DEB files with <code>+deb13</code>.<br />
+The GTK 4 bundled for a shorter startup is not in the Debian/Ubuntu
+tarball.</p>
 <h2
 id="build4-fix-for-the-area-reported-to-the-screen-when-part-of-a-page-changes">build4:
 Fix for the area reported to the screen when part of a page changes</h2>

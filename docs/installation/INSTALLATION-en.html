@@ -167,7 +167,10 @@ in the engine comparison</a></td>
 </tr>
 <tr>
 <td>OS</td>
-<td>Linux (<strong>glibc 2.44 or later</strong>; Fedora 45+)</td>
+<td>Linux. The Debian/Ubuntu release needs <strong>glibc 2.39 or
+later</strong> (Debian 13, Ubuntu 26.04 LTS and others). The other
+release needs <strong>glibc 2.44 or later</strong> (Fedora 45+ and
+others)</td>
 </tr>
 <tr>
 <td>Display</td>
@@ -196,67 +199,83 @@ directory</strong><br />
 (<code>/usr/lib64/blinkgtk-0.1/</code>), so no separate installation is
 required.</p>
 <h3 id="distributions-it-runs-on">Distributions it runs on</h3>
-<p>The release needs glibc 2.44 or later. These are the results of
-unpacking the tarball in containers of<br />
-the main distributions and checking whether a page is shown (measured on
-2026-12-22 with the 1.2.8-build4<br />
-tarball, displayed on a local Wayland screen).</p>
+<p>There are two kinds of release files. Files with
+<code>debian13</code> in the name (<code>+deb13</code> for DEB) are for
+Debian and Ubuntu<br />
+and run with glibc 2.39 or later. Files without it are for Fedora and
+need glibc 2.44 or later.<br />
+These are the results of unpacking the tarball in containers of the main
+distributions and checking whether a page<br />
+is shown (measured on 2026-12-22 with the 1.2.8-build4 tarballs,
+displayed on a local Wayland screen).</p>
 <table>
 <thead>
 <tr>
 <th>Distribution</th>
 <th>glibc</th>
-<th>Result</th>
+<th>Debian/Ubuntu files (<code>debian13</code>)</th>
+<th>Fedora files</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Fedora 45</td>
-<td>2.44</td>
-<td>Runs (page shown, sandbox on). Install from the dnf repository, RPM
-or tarball</td>
-</tr>
-<tr>
-<td>openSUSE Tumbleweed</td>
-<td>2.44</td>
-<td>Runs (page shown, sandbox on). Needs the packages below</td>
-</tr>
-<tr>
-<td>Arch Linux</td>
-<td>2.44</td>
-<td>Runs (page shown, sandbox on). Needs the packages below. With the
-current release, start it with <code>BLINKGTK_BUNDLED_GTK=0</code>
-(without it, the GTK shipped in the release looks for
-<code>libjpeg.so.62</code>, which Arch does not have, and it fails to
-start; fixed in the next release)</td>
-</tr>
-<tr>
-<td>Fedora 44</td>
-<td>2.43</td>
+<td>Debian 13 (trixie)</td>
+<td>2.41</td>
+<td>Runs (page shown, sandbox on)</td>
 <td>Does not run (glibc too old)</td>
 </tr>
 <tr>
 <td>Ubuntu 26.04 LTS</td>
 <td>2.43</td>
+<td>Runs (page shown, sandbox on)</td>
+<td>Does not run (glibc too old)</td>
+</tr>
+<tr>
+<td>Fedora 45</td>
+<td>2.44</td>
+<td>Runs</td>
+<td>Runs (install from the dnf repository, RPM or tarball)</td>
+</tr>
+<tr>
+<td>openSUSE Tumbleweed</td>
+<td>2.44</td>
+<td>Runs</td>
+<td>Runs</td>
+</tr>
+<tr>
+<td>Arch Linux</td>
+<td>2.44</td>
+<td>Runs</td>
+<td>Runs. With the current release, start it with
+<code>BLINKGTK_BUNDLED_GTK=0</code> (without it, the GTK shipped in the
+release looks for <code>libjpeg.so.62</code>, which Arch does not have,
+and it fails to start; fixed in the next release)</td>
+</tr>
+<tr>
+<td>Fedora 44</td>
+<td>2.43</td>
+<td>Runs</td>
 <td>Does not run (glibc too old)</td>
 </tr>
 <tr>
 <td>Debian testing (forky)</td>
 <td>2.43</td>
-<td>Does not run (glibc too old)</td>
-</tr>
-<tr>
-<td>Debian 13 (trixie)</td>
-<td>2.41</td>
+<td>Runs</td>
 <td>Does not run (glibc too old)</td>
 </tr>
 <tr>
 <td>Ubuntu 24.04 LTS</td>
 <td>2.39</td>
-<td>Does not run (glibc too old)</td>
+<td>Does not run (uses GTK 4.16 functions that GTK 4.14 does not
+have)</td>
+<td>Does not run</td>
 </tr>
 </tbody>
 </table>
+<p>On Fedora 45, openSUSE and Arch, use the Fedora files. On Fedora 44,
+use the Debian/Ubuntu tarball. Only the Fedora<br />
+files include the GTK 4 bundled for a shorter startup (see the Tarball
+section below).</p>
 <p>Packages needed besides GTK 4 (the ones missing from the minimal
 containers):</p>
 <div class="sourceCode" id="cb2"><pre
@@ -374,6 +393,11 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Check the hashes of the files you downloaded</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="fu">sha256sum</span> <span class="at">-c</span> SHA256SUMS <span class="at">--ignore-missing</span></span></code></pre></div>
+<p>The files for Debian and Ubuntu (with <code>debian13</code> or
+<code>+deb13</code> in the name) are listed in a separate file
+<code>SHA256SUMS-debian13</code>,<br />
+signed in <code>SHA256SUMS-debian13.asc</code>. In steps 2 and 3, use
+<code>SHA256SUMS-debian13</code> instead of <code>SHA256SUMS</code>.</p>
 <ul>
 <li>In step 1, confirm that the primary key fingerprint is
 <code>D3A0 3E93 E845 4347 D52D  4372 2F48 F4B7 5395 96DA</code>.<br />
@@ -454,6 +478,11 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install ./blinkgtk-bin-devel-1.2.8-build4.fc45.x86_64.rpm <span class="dt">\</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                 ./blinkgtk-bin-gir-1.2.8-build4.fc45.x86_64.rpm</span></code></pre></div>
 <h3 id="debian--ubuntu-deb">Debian / Ubuntu (DEB)</h3>
+<p>On Debian and Ubuntu, use the DEB files whose names contain
+<code>+deb13</code>. The DEB files without <code>+deb13</code> are built
+on Fedora<br />
+and need glibc 2.44 or later, so they install on Debian 13 and Ubuntu
+26.04 LTS but do not start.</p>
 <p><strong>Update APT first (added 2026-11-05).</strong> A vulnerability
 in APT on Debian and Ubuntu (CVE-2026-109518) has been published: an
 attacker who can modify HTTP traffic can replace an already verified
@@ -475,16 +504,16 @@ Turn off retries for the APT update itself, too.</p>
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 update</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install apt</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> <span class="at">--version</span>                                                              <span class="co"># confirm the fixed version</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build4-1_amd64.deb        <span class="co"># runtime</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-dev_1.2.8-build4-1_amd64.deb      <span class="co"># devel</span></span></code></pre></div>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb        <span class="co"># runtime</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb      <span class="co"># devel</span></span></code></pre></div>
 <p><strong>Ubuntu: as of 2026-11-05, no fixed version of APT has been
 released.</strong> Until it is, turn off automatic retries on every
 command that downloads dependency packages (the <code>-o</code> option
 applies to that one command only).</p>
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 update</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-0_1.2.8-build4-1_amd64.deb     <span class="co"># runtime</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-dev_1.2.8-build4-1_amd64.deb   <span class="co"># devel</span></span></code></pre></div>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb     <span class="co"># runtime</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb   <span class="co"># devel</span></span></code></pre></div>
 <p>When Ubuntu releases a fixed version, update APT to it with retries
 still turned off (as in the Debian steps above), confirm it with
 <code>apt --version</code>, and then go back to the normal commands.
@@ -497,7 +526,7 @@ security tracker</a>.</p>
 <p>Both runtime and devel use an FHS layout
 (<code>usr/lib64/...</code>). Extract at root (<code>/</code>).</p>
 <div class="sourceCode" id="cb12"><pre
-class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># runtime</span></span>
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># runtime (on Debian/Ubuntu: blinkgtk-1.2.8-build4-debian13-linux-x86_64.tar.gz)</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar xzf blinkgtk-1.2.8-build4-linux-x86_64.tar.gz <span class="at">-C</span> / <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ldconfig                                    <span class="co"># apply ld.so.conf.d</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -507,7 +536,7 @@ class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href=
 <code>/etc/ld.so.conf.d/blinkgtk-0.1.conf</code> (bundled in
 runtime),<br />
 which adds the private directory to the loader search path.</p>
-<p>The tarball bundles a GTK 4 built for a shorter startup
+<p>The Fedora tarball bundles a GTK 4 built for a shorter startup
 (<code>/usr/lib64/blinkgtk-0.1/gtk-fast/</code>).<br />
 It leaves out the file chooser search (tracker), printing (CUPS) and
 color management (colord)<br />

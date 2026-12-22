@@ -189,15 +189,15 @@ documentation(<code>/usr/share/doc/blinkgtk-0.1/</code>):</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fedora 45</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install ./blinkgtk-release-<span class="pp">*</span>.noarch.rpm ./blinkgtk-bin-1.2.8-build4.fc45.x86_64.rpm</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Debian / Ubuntu</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build4-1_amd64.deb</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Debian / Ubuntu (名前に +deb13 の付く DEB)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># tarball(依存の導入手順は INSTALL.md 参照 / see INSTALL.md for dependencies)</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar <span class="at">-C</span> / <span class="at">-xzf</span> blinkgtk-1.2.8-build4-linux-x86_64.tar.gz <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span> <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> ldconfig</span></code></pre></div>
 <h2 id="動作環境--requirements">動作環境 / Requirements</h2>
 <ul>
-<li>x86_64 / glibc 2.44+ / <strong>Wayland セッション必須</strong> /
-GTK4(4.6+)</li>
+<li>x86_64 / glibc 2.44+ (Debian・Ubuntu 向けは 2.39+) / <strong>Wayland
+セッション必須</strong> / GTK4(4.6+)</li>
 <li>詳細は <code>INSTALL.md</code> の「システム要件 / System
 requirements」を参照。</li>
 </ul>

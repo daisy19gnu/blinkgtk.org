@@ -49,6 +49,35 @@
 <p><strong>リリース日</strong>: 2026-12-14 / <strong>Chromium</strong>:
 159.0.8154.58 / 言語: 日本語 | <a
 href="RELEASE_NOTES-1.2.8-en.html">English</a></p>
+<h2 id="debianubuntu-向けの配布物-2026-12-22-追加">Debian・Ubuntu
+向けの配布物 (2026-12-22 追加)</h2>
+<p>build4 に、Debian・Ubuntu で動く配布物を足しました。中身は build4
+と同じで、Debian 13 の土台で作り直したものです。<br />
+glibc 2.39 以上で動きます。</p>
+<ul>
+<li>tarball:
+<code>blinkgtk-1.2.8-build4-debian13-linux-x86_64.tar.gz</code>
+(.tar.bz2 もあります)、開発用は
+<code>blinkgtk-devel-1.2.8-build4-debian13-linux-x86_64.tar.gz</code></li>
+<li>DEB: <code>libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb</code>
+と <code>libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb</code></li>
+<li>ハッシュは <code>SHA256SUMS-debian13</code>、その署名は
+<code>SHA256SUMS-debian13.asc</code>
+です。確かめ方は他の配布物と同じです</li>
+</ul>
+<p>Debian 13・Ubuntu 26.04 LTS
+のコンテナで、頁を表示できることを確かめました
+(サンドボックス有効)。Debian testing・Fedora 44・Fedora 45・openSUSE
+Tumbleweed・Arch Linux でも動きます。<br />
+Ubuntu 24.04 LTS では動きません (GTK 4.14 に無い GTK 4.16
+の関数を使うため)。</p>
+<p>これまでの DEB (名前に <code>+deb13</code> の付かないもの) は Fedora
+の上で作ったもので、glibc 2.44 以上を要ります。<br />
+Debian 13・Ubuntu 26.04 LTS
+では入っても起動しないので、<code>+deb13</code> の付く DEB
+を使ってください。<br />
+起動を短くするための GTK 4 は、Debian・Ubuntu 向けの tarball
+には入っていません。</p>
 <h2
 id="build4-ページの一部が変わるときに画面に知らせる範囲の修正">build4:
 ページの一部が変わるときに画面に知らせる範囲の修正</h2>
