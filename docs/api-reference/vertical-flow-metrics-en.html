@@ -157,10 +157,20 @@ vertical multi-column content<br />
 (four places in the layout code branch on it). An application that
 passes<br />
 <code>--enable-experimental-web-platform-features</code> for another
-reason may therefore see<br />
-vertical multi-column text laid out differently. We have not measured
-the layout<br />
-change itself under that switch.</p>
+reason will see vertical<br />
+multi-column text laid out differently. Measured with 1.2.8 on a
+vertical multi-column<br />
+page whose text is longer than one screen (the same page as in "Real
+values" below):<br />
+without the flag the lines run 3,444px to the left; with the flag, 18
+columns are stacked<br />
+from top to bottom within 601px. With
+<code>--enable-experimental-web-platform-features</code><br />
+the layout is identical to
+<code>--enable-blink-features=CJKVerticalColumnFragmentation</code>,<br />
+down to the position of every character. On pages short enough for the
+columns to fit on<br />
+one screen, all three layouts were the same.</p>
 <h2 id="what-you-get">What you get</h2>
 <p>All values are in <strong>content px</strong> — layout coordinates,
 before page zoom.</p>
@@ -176,12 +186,15 @@ before page zoom.</p>
 <tr>
 <td><code>stride</code></td>
 <td>number</td>
-<td>Advance per column: used column width + used column gap</td>
+<td>Advance per column: used column width + used column gap. Columns run
+in the line direction (top to bottom in vertical writing), so this is a
+vertical distance</td>
 </tr>
 <tr>
 <td><code>originX</code></td>
 <td>number</td>
-<td>Right edge X of the first line (start of the rightmost column)</td>
+<td>Right edge X of the first line. Columns are stacked vertically, so
+the first line of every column has the same X</td>
 </tr>
 <tr>
 <td><code>columnCount</code></td>
@@ -196,7 +209,8 @@ before page zoom.</p>
 <tr>
 <td><code>contentWidth</code></td>
 <td>number</td>
-<td>Total block-direction size of the multi-column block</td>
+<td>Total size in the direction the columns run (vertical in vertical
+writing): <code>stride × columnCount</code></td>
 </tr>
 <tr>
 <td><code>hasBoundaries</code></td>
@@ -227,8 +241,17 @@ before page zoom.</p>
 structurally evenly spaced (same used column width, same used gap), so
 an array<br />
 would carry no extra information. Derive boundaries by arithmetic:</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Right edge X of column n (0-based, from the right)</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> rightEdge <span class="op">=</span> n <span class="kw">=&gt;</span> m<span class="op">.</span><span class="at">originX</span> <span class="op">-</span> m<span class="op">.</span><span class="at">stride</span> <span class="op">*</span> n<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Top of column n (0-based, from the top), measured from the top of the multi-column element</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> columnTop <span class="op">=</span> n <span class="kw">=&gt;</span> m<span class="op">.</span><span class="at">stride</span> <span class="op">*</span> n<span class="op">;</span></span></code></pre></div>
+<p>Earlier versions of this page treated the columns as running right to
+left and gave<br />
+<code>originX - stride * n</code> as the right edge of a column.
+Measured with 1.2.8, the columns are<br />
+stacked vertically: the first line of columns 0, 1 and 2 all have
+<code>blockOffset</code> 573, and the<br />
+first character of each column starts 0, 211 and 422 px below the top of
+the element<br />
+(<code>stride</code> is 211).</p>
 <p>If a form with uneven spacing (for example <code>column-span</code>)
 ever needs to be<br />
 supported, a measured array will be placed here then. <strong>Check
@@ -274,38 +297,35 @@ is not retained</strong>, only the flag</td>
 <code>contentWidth</code> tells you whether a line filled its
 column.</p>
 <h2 id="real-values">Real values</h2>
-<p>Measured against the shipped build (captured 2026-09-03, Chromium
-152.0.7977.64): a 900x640 window,<br />
-<code>column-width: 11em</code>, <code>font: 16px/1.75 serif</code>,
-<code>column-gap: 2em</code>.</p>
-<p><strong>These figures were captured on Chromium 152 and have not been
-re-measured on 153 (BlinkGTK 1.2.2) or 154 (BlinkGTK 1.2.3).</strong>
-The line-end handling added in 153
-(<code>LineBreakerHanKerningEnd</code>) changes how many characters fit
-on a line, whereas the figures here are column dimensions (stride,
-origin, count) - a different quantity. Even so, we have not checked, so
-we cannot claim the values are unchanged. Read the actual values at run
-time through the API below.</p>
+<p>Measured against the shipped build (captured 2026-12-22, BlinkGTK
+1.2.8, Chromium 159.0.8154.58): a 900x640<br />
+window, an element inside
+<code>&lt;html style="writing-mode: vertical-rl"&gt;</code> with
+<code>column-width: 11em</code>,<br />
+<code>column-gap: 2em</code> and <code>font: 16px/1.75 serif</code>, and
+4,140 characters of text. The values change with the<br />
+text, the font and the window size, so read them at run time through the
+API below.</p>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;stride&quot;</span><span class="fu">:</span> <span class="dv">272</span><span class="fu">,</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;originX&quot;</span><span class="fu">:</span> <span class="dv">352</span><span class="fu">,</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;columnCount&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;lineCount&quot;</span><span class="fu">:</span> <span class="dv">24</span><span class="fu">,</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;contentWidth&quot;</span><span class="fu">:</span> <span class="dv">544</span><span class="fu">,</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;stride&quot;</span><span class="fu">:</span> <span class="dv">211</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;originX&quot;</span><span class="fu">:</span> <span class="dv">601</span><span class="fu">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;columnCount&quot;</span><span class="fu">:</span> <span class="dv">18</span><span class="fu">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;lineCount&quot;</span><span class="fu">:</span> <span class="dv">378</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;contentWidth&quot;</span><span class="fu">:</span> <span class="dv">3798</span><span class="fu">,</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;hasBoundaries&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;boundaries&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;generation&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span> <span class="dt">&quot;blockOffset&quot;</span><span class="fu">:</span> <span class="dv">324</span><span class="fu">,</span> <span class="dt">&quot;columnIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span> <span class="dt">&quot;hasHanging&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;inlineSize&quot;</span><span class="fu">:</span> <span class="dv">224</span> <span class="fu">}</span><span class="ot">,</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span> <span class="dt">&quot;blockOffset&quot;</span><span class="fu">:</span> <span class="dv">296</span><span class="fu">,</span> <span class="dt">&quot;columnIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span> <span class="dt">&quot;hasHanging&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;inlineSize&quot;</span><span class="fu">:</span> <span class="dv">240</span> <span class="fu">}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span> <span class="dt">&quot;inlineSize&quot;</span><span class="fu">:</span> <span class="dv">176</span><span class="fu">,</span> <span class="dt">&quot;blockOffset&quot;</span><span class="fu">:</span> <span class="dv">573</span><span class="fu">,</span> <span class="dt">&quot;columnIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span> <span class="dt">&quot;hasHanging&quot;</span><span class="fu">:</span> <span class="kw">false</span> <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span> <span class="dt">&quot;inlineSize&quot;</span><span class="fu">:</span> <span class="dv">176</span><span class="fu">,</span> <span class="dt">&quot;blockOffset&quot;</span><span class="fu">:</span> <span class="dv">545</span><span class="fu">,</span> <span class="dt">&quot;columnIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span> <span class="dt">&quot;hasHanging&quot;</span><span class="fu">:</span> <span class="kw">false</span> <span class="fu">}</span></span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
-<p>Reading it: two columns, stride 272px. The rightmost column starts at
-X=352, so<br />
-the second is at <code>352 - 272 = 80</code>. There are 24 lines; the
-first two are both in<br />
-column 0. Line 1 occupied 224px, line 2 occupied 240px.</p>
+<p>Reading it: 18 columns with a stride of 211px, stacked from top to
+bottom. There are<br />
+378 lines; the first two are both in column 0, at X 573 and 545 (a line
+pitch of 28px).<br />
+Each occupies 176px (11em).</p>
 <h2 id="things-to-watch">Things to watch</h2>
 <ul>
 <li><strong>It does not trigger layout.</strong> It reads a resolved

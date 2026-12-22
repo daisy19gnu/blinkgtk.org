@@ -473,9 +473,13 @@ The engine keeps the `BlinkDownload` alive until it ends. Take a reference with 
 - `NULL` saves into the XDG download directory
 - `""` and no handler create no file
 - Cancelling midway gives `CANCELLED` and leaves nothing at the destination or as a partial file
+- If the default directory does not exist, it is created before saving (checked in 1.2.8)
+- If a file with the same name already exists, it is **overwritten**. This applies both to the default
+  directory and to a path returned by the handler; no alternative name such as "book (1).bin" is
+  created (checked in 1.2.8). To keep existing files, check the name in the handler and return a
+  different path
 
-**Not verified**: a missing default directory, an existing file with the same name (whether it is
-overwritten), and large files from real sites.
+Large files were checked with the local server only, up to 256 KiB.
 
 ### Workaround up to 1.2.3-build1: implement downloads as an app-managed operation
 Where saving files matters, fetch in page JS and hand the bytes to the app

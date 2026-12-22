@@ -42,8 +42,12 @@ if (m) {
 
 同じフラグは、縦書きの段組みの**版面の処理**も切り替えます (レイアウトのコードの 4 か所が
 このフラグで分かれています)。`--enable-experimental-web-platform-features` を別の目的で
-付けているアプリでも、縦書きの段組みの組まれ方が変わることがあります。版面が変わる
-ことそのものは、この条件では測っていません。
+付けているアプリでも、縦書きの段組みの組まれ方が変わります。1.2.8 で、本文が 1 画面より長い
+縦書きの段組み (下の「実際の値」と同じ頁) を測ると、フラグ無しでは行が左へ 3,444px まで並び、
+フラグ有りでは幅 601px の中に 18 列が上から下へ積まれました。`--enable-experimental-web-platform-features`
+を付けたときも、組まれ方は `--enable-blink-features=CJKVerticalColumnFragmentation` と同じでした。
+全文字の位置まで一致しています。
+本文が短く列が 1 画面に収まる頁では、3 つの組まれ方は同じでした。
 
 ## 返るもの
 
@@ -51,11 +55,11 @@ if (m) {
 
 | 名前 | 型 | 意味 |
 |---|---|---|
-| `stride` | number | 列 1 つ分の送り幅。使われた列幅 + 使われた列間 |
-| `originX` | number | 先頭行 (最も右の列の先頭) の右端 X |
+| `stride` | number | 列 1 つ分の送り幅。使われた列幅 + 使われた列間。列は行の方向 (縦書きでは上から下) へ並ぶので、上下の量です |
+| `originX` | number | 先頭行の右端 X。列は上下に積まれるので、どの列の先頭行も同じ X です |
 | `columnCount` | number | 列の数 |
 | `lineCount` | number | 本文行の総数 |
-| `contentWidth` | number | 段組み全体の送り方向の総量 |
+| `contentWidth` | number | 列の並ぶ方向 (縦書きでは上下) の総量。`stride × columnCount` |
 | `hasBoundaries` | boolean | 列境界を導出できるか (`stride > 0` かつ `columnCount > 0`) |
 | `boundaries` | null | 下記参照。現状はつねに `null` |
 | `generation` | number | レイアウト世代。値が変わっていなければ再計算は不要 |
@@ -68,9 +72,13 @@ if (m) {
 出せます。
 
 ```js
-// n 番目 (0 起点、右から) の列の右端 X
-const rightEdge = n => m.originX - m.stride * n;
+// n 番目 (0 起点、上から) の列の上端。段組みの要素の上端からの距離
+const columnTop = n => m.stride * n;
 ```
+
+以前のこの頁では、列が右から左へ並ぶとして `originX - stride * n` を列の右端としていましたが、
+1.2.8 で測ると列は上下に積まれています。列 0・1・2 の最初の行はどれも `blockOffset` 573 で、
+各列の最初の文字の上端は要素の上端から 0・211・422 px でした (`stride` は 211)。
 
 将来 `column-span` などで不等間隔が生じる形を扱うことになれば、そのときに
 実測の配列を載せます。**`hasBoundaries` を見てから使ってください。**
@@ -89,34 +97,30 @@ const rightEdge = n => m.originX - m.stride * n;
 
 ## 実際の値
 
-出荷物で実測した例です (2026-09-03 採取、Chromium 152.0.7977.64)。900x640 のウィンドウ、`column-width: 11em`、
-`font: 16px/1.75 serif`、`column-gap: 2em`。
-
-**この値は Chromium 152 で採取したもので、153 (BlinkGTK 1.2.2) と 154 (BlinkGTK 1.2.3) では測り直していません。**
-153 で入った縦組みの行末処理 (`LineBreakerHanKerningEnd`) は 1 行に入る文字数を変えますが、
-ここに挙げているのは列の寸法 (列送り・原点・列数) で、別の量です。とはいえ確かめていない以上、
-同じ値になるとは書けません。実際の値は下の API で実行時に取得してください。
+出荷物で実測した例です (2026-12-22 採取、BlinkGTK 1.2.8・Chromium 159.0.8154.58)。ウィンドウは 900x640 です。
+`<html style="writing-mode: vertical-rl">` の中の要素に `column-width: 11em`、`column-gap: 2em`、
+`font: 16px/1.75 serif` を指定し、本文は 4,140 文字です。値は本文・フォント・ウィンドウの大きさで変わるので、
+実際の値は下の API で実行時に取得してください。
 
 ```json
 {
-  "stride": 272,
-  "originX": 352,
-  "columnCount": 2,
-  "lineCount": 24,
-  "contentWidth": 544,
+  "stride": 211,
+  "originX": 601,
+  "columnCount": 18,
+  "lineCount": 378,
+  "contentWidth": 3798,
   "hasBoundaries": true,
   "boundaries": null,
   "generation": 2,
   "lines": [
-    { "blockOffset": 324, "columnIndex": 0, "hasHanging": false, "inlineSize": 224 },
-    { "blockOffset": 296, "columnIndex": 0, "hasHanging": false, "inlineSize": 240 }
+    { "inlineSize": 176, "blockOffset": 573, "columnIndex": 0, "hasHanging": false },
+    { "inlineSize": 176, "blockOffset": 545, "columnIndex": 0, "hasHanging": false }
   ]
 }
 ```
 
-読み方: 列は 2 つ、送り幅 272px。右端の列は X=352 から始まり、2 列目は
-`352 - 272 = 80`。行は 24 行あり、最初の 2 行はどちらも 1 列目 (`columnIndex: 0`)。
-1 行目が占めたのは 224px、2 行目は 240px。
+読み方: 列は 18、送り幅 211px で、上から下へ積まれています。行は 378 行あり、最初の 2 行は
+どちらも 1 列目 (`columnIndex: 0`) で、X は 573 と 545 (行送り 28px)。どちらも 176px (11em) を占めています。
 
 ## 気をつけること
 

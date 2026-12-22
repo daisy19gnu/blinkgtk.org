@@ -131,15 +131,17 @@ finished appearing (a paint-complete notification is not yet provided).
 ### Stopping a loading spinner correctly
 **From 1.2.5, switch it on `notify::is-loading`.** It is notified each time loading starts and
 ends, and `blink_web_view_is_loading()` has changed by then. It also arrives for operations
-without `STARTED` (back, reload) and for responses that do not emit `FINISHED` (an HTTP 204 opened
-with `load_uri()`); downloads were not tried. Up to 1.2.4 no `FALSE` notification arrived when loading ended.
+without `STARTED` (back, reload), for responses that do not emit `FINISHED` (HTTP 204 and 205,
+opened with `load_uri()` or from a link), and for navigations that turn into downloads (checked in 1.2.8).
+Up to 1.2.4 no `FALSE` notification arrived when loading ended.
 
 If you switch it only on `load-changed`, stopping only on `FINISHED` can leave the spinner running forever:
 
 - Non-committed failures (cancellations etc.) → also stop on `load-failed`
-- **Navigations that turn into downloads fire no signal at all** (complete silence).
-  HTTP 204/205 responses were also described as silent, but an HTTP 204 opened with
-  `load_uri()` delivers `load-failed` with -3 (aborted), checked in 1.2.5 (204 from a link not tried). Add a timeout backed by
+- Navigations that turn into downloads, and HTTP 204/205 responses, never reach `FINISHED`.
+  They deliver `load-failed` with -3 (aborted) instead (checked in 1.2.8, both with `load_uri()` and
+  from a link, and for downloads with or without a download handler). Earlier versions of this page
+  described downloads as silent. If you need to support older versions, add a timeout backed by
   `blink_web_view_is_loading()` as a safety net
 
 ---
@@ -167,8 +169,8 @@ net error**". Consequences:
 | HTTP 404 / 500 | — | Normal commit (not a net error). COMMITTED + FINISHED |
 | Subresource failures (images, CSS, fetch) | — | Not navigations |
 | Aborted iframe navigation | ○ | `failing_uri` is the **iframe's URL** — guard by comparing against the main page URL |
-| Turned into a download | — | No signal at all |
-| HTTP 204 opened with `load_uri()` | ○ | `error_code = -3`; no `FINISHED` (checked in 1.2.5; 205 and 204 from a link not checked) |
+| Turned into a download | ○ | `error_code = -3`; no `FINISHED`. Same with or without a download handler (checked in 1.2.8) |
+| HTTP 204 / 205 | ○ | `error_code = -3`; no `FINISHED`. Same with `load_uri()` and from a link (204 with `load_uri()` checked in 1.2.5; the rest in 1.2.8) |
 
 ### The real type of error_code
 Values are raw negative **Chromium net error codes** (-3, -105, …). The
@@ -332,8 +334,9 @@ An automated test verifies the following (software path).
 - `open_external` answered later (after 500 ms) hands the URI to the default handler and the
   view does not move
 
-Whether the view from `create_view` shows content on the EGL path (`BLINKGTK_GPU_MODE=egl`) has
-not been verified.
+The same test also runs on the EGL path (`BLINKGTK_GPU_MODE=egl`, checked with 1.2.8). The view from
+`create_view` gets its own drawing surface, and the opened page's image is placed on it. On this path
+the page is drawn outside GTK, so the check reads the engine's log instead of the pixels GTK draws.
 
 ---
 
@@ -457,8 +460,10 @@ once and `blink_permission_request_get_type_names()` returns both `"audio-captur
 
 - The device used is the one whose ID the page asked for, or otherwise the first device found
 - Up to v1.2.3-build1 this path did not exist and the page always got `NotSupportedError`
-- This was verified with fake devices (`--use-fake-device-for-media-stream`). Real cameras and
-  microphones, and the error a page gets when no device exists, have not been verified
+- When no camera or microphone exists, `permission-request` is not emitted and the page gets
+  `NotFoundError` (checked in 1.2.8 with the camera and sound devices hidden from the process)
+- The rest was checked with fake devices (`--use-fake-device-for-media-stream`), not with real
+  cameras and microphones
 
 ### Separate profile and cache per view (v1.2.2-build6 and later)
 
@@ -602,7 +607,7 @@ static void on_load_changed(BlinkWebView *view, BlinkLoadEvent ev,
     BrowserUI *ui = user_data;
     if (ev == BLINK_LOAD_STARTED) {
         gtk_widget_set_visible(ui->spinner, TRUE);
-        /* safety net for the silent cases (downloads, 204) */
+        /* safety net in case no end notification arrives */
         if (ui->spinner_timeout)
             g_source_remove(ui->spinner_timeout);
         ui->spinner_timeout =
@@ -686,5 +691,6 @@ static void setup_signals(BlinkWebView *view, BrowserUI *ui) {
 
 | Version | Changes |
 |---|---|
+| v1.2.8 (2026-12-22) | Rewritten from measurements. A navigation that turns into a download does not stay silent: `load-failed` delivers -3. The same holds for HTTP 205 and for 204 from a link. `notify::is-loading` arrives in these cases too. The view from `create_view` shows content on the EGL path as well |
 | v1.1.0 (2026-07-30) | Complete revision based on measured engine behavior. **Corrected the title-changed / uri-changed signatures (no arguments — the old signatures caused crashes)**. Documented that BLINK_LOAD_REDIRECTED never fires, that STARTED fires only on API calls, the real load-failed conditions (non-committed failures only / -3 most frequent), the per-operation firing table, emission ordering, the silent cases (downloads, 204) with spinner countermeasures, and that new-window-requested is notification-only |
 | v1.1.0 (before 2026-07-29) | Older editions |

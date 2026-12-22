@@ -903,10 +903,18 @@ HTTP server):</p>
 <li><code>""</code> and no handler create no file</li>
 <li>Cancelling midway gives <code>CANCELLED</code> and leaves nothing at
 the destination or as a partial file</li>
+<li>If the default directory does not exist, it is created before saving
+(checked in 1.2.8)</li>
+<li>If a file with the same name already exists, it is
+<strong>overwritten</strong>. This applies both to the default<br />
+directory and to a path returned by the handler; no alternative name
+such as "book (1).bin" is<br />
+created (checked in 1.2.8). To keep existing files, check the name in
+the handler and return a<br />
+different path</li>
 </ul>
-<p><strong>Not verified</strong>: a missing default directory, an
-existing file with the same name (whether it is<br />
-overwritten), and large files from real sites.</p>
+<p>Large files were checked with the local server only, up to 256
+KiB.</p>
 <h3
 id="workaround-up-to-123-build1-implement-downloads-as-an-app-managed-operation">Workaround
 up to 1.2.3-build1: implement downloads as an app-managed operation</h3>

@@ -885,7 +885,8 @@ underlines are not drawn over spaces at the start and end of lines.
 <strong>Because the default value is <code>start end</code>, in 155
 decorations are no longer drawn over spaces at the start and end of a
 line (including full-width spaces) even without specifying it</strong>
-(based on reading the code; the rendering has not been measured;
+(checked by rendering with the published 1.2.4: an underline with two
+full-width spaces at each end of the line is drawn only under ABC;
 <code>none</code> restores the previous rendering)</li>
 </ul>
 <h3 id="features-from-151-became-permanent-no-behavior-change">Features
@@ -902,8 +903,9 @@ permanent form of what was already enabled in 154.</p>
 points at heights 544-564px and 13<br />
 variants) was repeated on the released 1.2.4-build2, with results
 identical to 154 (1.2.3-build4)<br />
-(2026-10-11). The other items are based on the upstream commits and
-source, not on measurement.</p>
+(2026-10-11). <code>text-decoration-skip-spaces</code> was checked by
+rendering (as written in its item above). The other items are based on
+the upstream commits and source, not on measurement.</p>
 <h2
 id="153--154--vertical-line-breaking-holds-xml-parsing-goes-back-to-the-older-parser">153
 → 154 — Vertical line breaking holds; XML parsing goes back to the older
@@ -1072,8 +1074,11 @@ went back to experimental</h3>
 <p>In 155 the default value was <code>start end</code>, so decorations
 were not drawn on leading and trailing spaces even<br />
 without specifying it. In 156 the line is drawn on those spaces too, and
-<code>text-decoration-skip-spaces</code> has no effect<br />
-(based on reading the code; we did not measure the rendering).</p>
+<code>text-decoration-skip-spaces</code> has no effect.<br />
+This was checked by rendering with the published 1.2.5: even with
+<code>start end</code>, the line is drawn under the full-width<br />
+spaces at the start and end of the line (the same in 1.2.7 and
+1.2.8).</p>
 <h3
 id="hyphen-orientation-in-vertical-text-hyphenverticalorientationfix">Hyphen
 orientation in vertical text
@@ -1276,11 +1281,31 @@ ResponsiveIframes (<code>ResponsiveIframes</code>)</li>
 request type (it no longer reaches BlinkGTK's permission-request
 signal)</li>
 </ul>
-<h3 id="not-measured-4">Not measured</h3>
-<p>This chapter is based on the feature-flag differences between
-158.0.8127.88 and 159.0.8154.13 (the 159 beta) and on upstream commit
-descriptions. The difference to stable 159.0.8154.58 was not taken.
-WebTransport and ICU capitalization were not run to confirm.</p>
+<h3 id="what-was-checked">What was checked</h3>
+<p>This chapter was written from the feature-flag differences between
+158.0.8127.88 and 159.0.8154.13 (the 159 beta) and from upstream commit
+descriptions. On top of that, the following was checked
+(2026-12-22):</p>
+<ul>
+<li><p>In the source of stable 159.0.8154.58, the nine features under
+"Enabled by default" are still enabled by default, and the three feature
+flags under "Removed" no longer exist</p></li>
+<li><p>Opening the same page in the published 1.2.8 and 1.2.7 (158),
+only 1.2.8 offers WebTransport congestion control
+(<code>congestionControl</code>), send groups
+(<code>WebTransportSendGroup</code>) and receive streams
+(<code>WebTransportReceiveStream</code>). <code>WebTransport</code>
+itself exists in both</p></li>
+<li><p>Dutch text (<code>lang="nl"</code>) "ijsland" with
+<code>text-transform: capitalize</code> becomes "IJsland" in 1.2.8 and
+"Ijsland" in 1.2.7</p></li>
+<li><p>Paragraphs made only of Latin letters and general punctuation
+(including ‘’“”–…), 1,328 and 200 characters long, have the same
+position for every character and the same paragraph height in 1.2.7 and
+1.2.8. The layout shortcut does not change the typeset result</p></li>
+</ul>
+<p>Actually talking to a server over WebTransport is outside what was
+checked.</p>
 <h2
 id="where-japanese-typography-stands--the-eight-versions-at-a-glance">Where
 Japanese typography stands — the eight versions at a glance</h2>

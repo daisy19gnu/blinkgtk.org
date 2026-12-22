@@ -44,9 +44,14 @@ is one of them (checked on 2026-09-27 with the Linux build on Chromium 154:
 
 The same feature also switches the **page layout** of vertical multi-column content
 (four places in the layout code branch on it). An application that passes
-`--enable-experimental-web-platform-features` for another reason may therefore see
-vertical multi-column text laid out differently. We have not measured the layout
-change itself under that switch.
+`--enable-experimental-web-platform-features` for another reason will see vertical
+multi-column text laid out differently. Measured with 1.2.8 on a vertical multi-column
+page whose text is longer than one screen (the same page as in "Real values" below):
+without the flag the lines run 3,444px to the left; with the flag, 18 columns are stacked
+from top to bottom within 601px. With `--enable-experimental-web-platform-features`
+the layout is identical to `--enable-blink-features=CJKVerticalColumnFragmentation`,
+down to the position of every character. On pages short enough for the columns to fit on
+one screen, all three layouts were the same.
 
 ## What you get
 
@@ -54,11 +59,11 @@ All values are in **content px** — layout coordinates, before page zoom.
 
 | Name | Type | Meaning |
 |---|---|---|
-| `stride` | number | Advance per column: used column width + used column gap |
-| `originX` | number | Right edge X of the first line (start of the rightmost column) |
+| `stride` | number | Advance per column: used column width + used column gap. Columns run in the line direction (top to bottom in vertical writing), so this is a vertical distance |
+| `originX` | number | Right edge X of the first line. Columns are stacked vertically, so the first line of every column has the same X |
 | `columnCount` | number | Number of columns |
 | `lineCount` | number | Total number of body lines |
-| `contentWidth` | number | Total block-direction size of the multi-column block |
+| `contentWidth` | number | Total size in the direction the columns run (vertical in vertical writing): `stride × columnCount` |
 | `hasBoundaries` | boolean | Whether boundaries can be derived (`stride > 0` and `columnCount > 0`) |
 | `boundaries` | null | See below. Currently always `null` |
 | `generation` | number | Layout generation. Unchanged means no recomputation is needed |
@@ -71,9 +76,15 @@ structurally evenly spaced (same used column width, same used gap), so an array
 would carry no extra information. Derive boundaries by arithmetic:
 
 ```js
-// Right edge X of column n (0-based, from the right)
-const rightEdge = n => m.originX - m.stride * n;
+// Top of column n (0-based, from the top), measured from the top of the multi-column element
+const columnTop = n => m.stride * n;
 ```
+
+Earlier versions of this page treated the columns as running right to left and gave
+`originX - stride * n` as the right edge of a column. Measured with 1.2.8, the columns are
+stacked vertically: the first line of columns 0, 1 and 2 all have `blockOffset` 573, and the
+first character of each column starts 0, 211 and 422 px below the top of the element
+(`stride` is 211).
 
 If a form with uneven spacing (for example `column-span`) ever needs to be
 supported, a measured array will be placed here then. **Check `hasBoundaries`
@@ -93,31 +104,31 @@ The point is that `inlineSize` is what was *occupied*. Comparing it against
 
 ## Real values
 
-Measured against the shipped build (captured 2026-09-03, Chromium 152.0.7977.64): a 900x640 window,
-`column-width: 11em`, `font: 16px/1.75 serif`, `column-gap: 2em`.
-
-**These figures were captured on Chromium 152 and have not been re-measured on 153 (BlinkGTK 1.2.2) or 154 (BlinkGTK 1.2.3).** The line-end handling added in 153 (`LineBreakerHanKerningEnd`) changes how many characters fit on a line, whereas the figures here are column dimensions (stride, origin, count) - a different quantity. Even so, we have not checked, so we cannot claim the values are unchanged. Read the actual values at run time through the API below.
+Measured against the shipped build (captured 2026-12-22, BlinkGTK 1.2.8, Chromium 159.0.8154.58): a 900x640
+window, an element inside `<html style="writing-mode: vertical-rl">` with `column-width: 11em`,
+`column-gap: 2em` and `font: 16px/1.75 serif`, and 4,140 characters of text. The values change with the
+text, the font and the window size, so read them at run time through the API below.
 
 ```json
 {
-  "stride": 272,
-  "originX": 352,
-  "columnCount": 2,
-  "lineCount": 24,
-  "contentWidth": 544,
+  "stride": 211,
+  "originX": 601,
+  "columnCount": 18,
+  "lineCount": 378,
+  "contentWidth": 3798,
   "hasBoundaries": true,
   "boundaries": null,
   "generation": 2,
   "lines": [
-    { "blockOffset": 324, "columnIndex": 0, "hasHanging": false, "inlineSize": 224 },
-    { "blockOffset": 296, "columnIndex": 0, "hasHanging": false, "inlineSize": 240 }
+    { "inlineSize": 176, "blockOffset": 573, "columnIndex": 0, "hasHanging": false },
+    { "inlineSize": 176, "blockOffset": 545, "columnIndex": 0, "hasHanging": false }
   ]
 }
 ```
 
-Reading it: two columns, stride 272px. The rightmost column starts at X=352, so
-the second is at `352 - 272 = 80`. There are 24 lines; the first two are both in
-column 0. Line 1 occupied 224px, line 2 occupied 240px.
+Reading it: 18 columns with a stride of 211px, stacked from top to bottom. There are
+378 lines; the first two are both in column 0, at X 573 and 545 (a line pitch of 28px).
+Each occupies 176px (11em).
 
 ## Things to watch
 

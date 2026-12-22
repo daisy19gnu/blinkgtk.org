@@ -128,17 +128,17 @@ FINISHED の直前に、エンジンは注入 CSS ([アプリ連携 API](./app-i
 ### スピナー (読み込み中表示) の正しい止め方
 **1.2.5 からは `notify::is-loading` で切り替えるのが確実です。** 読み込みの開始と終了のたびに
 通知が来て、`blink_web_view_is_loading()` の値が変わっています。`STARTED` が来ない操作
-(戻る・再読み込み) や、`FINISHED` が来ない応答 (`load_uri()` で開いた HTTP 204) でも来ることを
-確かめています (ダウンロードでは試していません)。1.2.4 までは、読み込みの終わりに
+(戻る・再読み込み) や、`FINISHED` が来ない応答 (HTTP 204・205。`load_uri()` で開いてもリンクから開いても)、
+ダウンロードになったナビゲーションでも来ることを確かめています (1.2.8)。1.2.4 までは、読み込みの終わりに
 `FALSE` の通知が来ませんでした。
 
 `load-changed` だけで切り替える場合は、`FINISHED` だけで止めると永久スピナーになるケースがあります:
 
 - コミットされない失敗 (キャンセル等) → `load-failed` で止める
-- **ダウンロードになったナビゲーション → どのシグナルも来ません** (完全に無音)。
-  HTTP 204・205 の応答も無音と書いていましたが、`load_uri()` で開いた 204 では
-  `load-failed` に中断の -3 が届くことを 1.2.5 で確かめました (リンクからの 204 は試していません)。`blink_web_view_is_loading()` を保険にした
-  タイムアウトを併用してください
+- ダウンロードになったナビゲーションと、HTTP 204・205 の応答には `FINISHED` が来ません。
+  かわりに `load-failed` に中断の -3 が届きます (1.2.8 で確認。`load_uri()` で開いてもリンクから開いても同じで、
+  ダウンロードはハンドラの有無にかかわらず同じ)。以前のこの頁では、ダウンロードはどのシグナルも来ないと書いていました。
+  古い版にも対応するなら、`blink_web_view_is_loading()` を保険にしたタイムアウトを併用してください
 
 ```c
 /* FINISHED または load-failed で止め、無音ケースはタイムアウトで拾う */
@@ -169,8 +169,8 @@ void user_function(BlinkWebView* web_view,
 | HTTP 404 / 500 | — | 正常コミット (net エラーではない)。COMMITTED + FINISHED |
 | 画像・CSS・fetch などサブリソースの失敗 | — | ナビゲーションではないため対象外 |
 | iframe のナビゲーション中断 | ○ | `failing_uri` は **iframe の URL** — メインページの URL と比較するガードを推奨 |
-| ダウンロード化 | — | どのシグナルも来ません |
-| `load_uri()` で開いた HTTP 204 | ○ | `error_code = -3`。`FINISHED` は来ない (1.2.5 で確認。205・リンクからの 204 は未確認) |
+| ダウンロード化 | ○ | `error_code = -3`。`FINISHED` は来ない。ダウンロードのハンドラの有無にかかわらず同じ (1.2.8 で確認) |
+| HTTP 204・205 | ○ | `error_code = -3`。`FINISHED` は来ない。`load_uri()` で開いてもリンクから開いても同じ (`load_uri()` の 204 は 1.2.5、ほかは 1.2.8 で確認) |
 
 ### error_code の実際の型
 値は Chromium の **net エラーコードの生の負値**です (-3, -105, …)。
@@ -330,7 +330,9 @@ g_signal_connect(view, "decide-navigation", G_CALLBACK(on_decide), NULL);
   新しいビューに内容が描かれる (GTK が描いた結果の画素で確認)
 - 後から (500 ms 後) `open_external` すると、既定のハンドラに URI が渡り、ビューは動かない
 
-EGL 経路 (`BLINKGTK_GPU_MODE=egl`) で、`create_view` の新しいビューに内容が出るかは確かめていません。
+同じ試験を EGL 経路 (`BLINKGTK_GPU_MODE=egl`) でも動かしています (1.2.8 で確認)。`create_view` の新しいビューには
+専用の描画の面が割り当てられ、開いた先のページの画像がその面に貼られます。この経路ではページを GTK の外に描くので、
+GTK が描いた結果の画素ではなく、エンジンのログで確かめています。
 
 ---
 
@@ -454,8 +456,10 @@ static gboolean on_permission(BlinkWebView *view, BlinkPermissionRequest *req,
 
 - 使う機器は、ページが機器の ID を指定していればその機器、指定が無ければ最初に見つかった機器です
 - v1.2.3-build1 までは、この経路が無く、ページには常に `NotSupportedError` が返っていました
-- 確かめたのは偽の機器 (`--use-fake-device-for-media-stream`) での動作です。実機のカメラ・マイクと、
-  機器が 1 つも無いときにページへ返るエラーの種類は確かめていません
+- カメラもマイクも無いときは、`permission-request` は届かず、ページには `NotFoundError` が返ります
+  (1.2.8 で、カメラと音の装置をプロセスから見えなくして確認)
+- ほかの動作は偽の機器 (`--use-fake-device-for-media-stream`) で確かめたもので、実機のカメラ・マイクでは
+  確かめていません
 
 ### view ごとに profile / cache を分ける (v1.2.2-build6 以降)
 
@@ -596,7 +600,7 @@ static void on_load_changed(BlinkWebView *view, BlinkLoadEvent ev,
     BrowserUI *ui = user_data;
     if (ev == BLINK_LOAD_STARTED) {
         gtk_widget_set_visible(ui->spinner, TRUE);
-        /* 無音ケース (ダウンロード化・204) の保険 */
+        /* 終わりの通知が来なかったときの保険 */
         if (ui->spinner_timeout)
             g_source_remove(ui->spinner_timeout);
         ui->spinner_timeout =
@@ -680,5 +684,6 @@ static void setup_signals(BlinkWebView *view, BrowserUI *ui) {
 
 | バージョン | 変更 |
 |---|---|
+| v1.2.8 (2026-12-22) | 測った結果に書き換えた。ダウンロードになったナビゲーションは「どのシグナルも来ない」ではなく `load-failed` の -3 が届く。HTTP 205 とリンクから開いた 204 も同じ。`notify::is-loading` はこれらでも来る。EGL 経路でも `create_view` の新しいビューに内容が出る |
 | v1.1.0 (2026-07-30) | エンジン実装の実測に基づき全面改訂。**title-changed / uri-changed のシグネチャを訂正 (引数なし — 旧版はクラッシュを招く誤記)**。BLINK_LOAD_REDIRECTED が発火しない事実、STARTED が API 呼び出し時のみの事実、load-failed の実発火条件 (コミットされない失敗のみ / -3 が最頻)、操作別発火パターン表、発火順序、無音ケース (ダウンロード・204) とスピナー対策、new-window-requested が通知専用である事実を明記 |
 | v1.1.0 (2026-07-29 以前) | 旧版 |

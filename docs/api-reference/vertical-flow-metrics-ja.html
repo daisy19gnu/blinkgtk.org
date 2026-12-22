@@ -152,8 +152,17 @@
 (レイアウトのコードの 4 か所が<br />
 このフラグで分かれています)。<code>--enable-experimental-web-platform-features</code>
 を別の目的で<br />
-付けているアプリでも、縦書きの段組みの組まれ方が変わることがあります。版面が変わる<br />
-ことそのものは、この条件では測っていません。</p>
+付けているアプリでも、縦書きの段組みの組まれ方が変わります。1.2.8
+で、本文が 1 画面より長い<br />
+縦書きの段組み (下の「実際の値」と同じ頁)
+を測ると、フラグ無しでは行が左へ 3,444px まで並び、<br />
+フラグ有りでは幅 601px の中に 18
+列が上から下へ積まれました。<code>--enable-experimental-web-platform-features</code><br />
+を付けたときも、組まれ方は
+<code>--enable-blink-features=CJKVerticalColumnFragmentation</code>
+と同じでした。<br />
+全文字の位置まで一致しています。<br />
+本文が短く列が 1 画面に収まる頁では、3 つの組まれ方は同じでした。</p>
 <h2 id="返るもの">返るもの</h2>
 <p>すべて <strong>content px</strong>
 (レイアウト座標。ページの拡大率を掛ける前の値) です。</p>
@@ -169,12 +178,14 @@
 <tr>
 <td><code>stride</code></td>
 <td>number</td>
-<td>列 1 つ分の送り幅。使われた列幅 + 使われた列間</td>
+<td>列 1 つ分の送り幅。使われた列幅 + 使われた列間。列は行の方向
+(縦書きでは上から下) へ並ぶので、上下の量です</td>
 </tr>
 <tr>
 <td><code>originX</code></td>
 <td>number</td>
-<td>先頭行 (最も右の列の先頭) の右端 X</td>
+<td>先頭行の右端 X。列は上下に積まれるので、どの列の先頭行も同じ X
+です</td>
 </tr>
 <tr>
 <td><code>columnCount</code></td>
@@ -189,7 +200,8 @@
 <tr>
 <td><code>contentWidth</code></td>
 <td>number</td>
-<td>段組み全体の送り方向の総量</td>
+<td>列の並ぶ方向 (縦書きでは上下)
+の総量。<code>stride × columnCount</code></td>
 </tr>
 <tr>
 <td><code>hasBoundaries</code></td>
@@ -220,8 +232,14 @@
 (同じ列幅 + 同じ列間)
 なので、配列を持つ必要がありません。境界は割り算で<br />
 出せます。</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// n 番目 (0 起点、右から) の列の右端 X</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> rightEdge <span class="op">=</span> n <span class="kw">=&gt;</span> m<span class="op">.</span><span class="at">originX</span> <span class="op">-</span> m<span class="op">.</span><span class="at">stride</span> <span class="op">*</span> n<span class="op">;</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// n 番目 (0 起点、上から) の列の上端。段組みの要素の上端からの距離</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> columnTop <span class="op">=</span> n <span class="kw">=&gt;</span> m<span class="op">.</span><span class="at">stride</span> <span class="op">*</span> n<span class="op">;</span></span></code></pre></div>
+<p>以前のこの頁では、列が右から左へ並ぶとして
+<code>originX - stride * n</code> を列の右端としていましたが、<br />
+1.2.8 で測ると列は上下に積まれています。列 0・1・2 の最初の行はどれも
+<code>blockOffset</code> 573 で、<br />
+各列の最初の文字の上端は要素の上端から 0・211・422 px でした
+(<code>stride</code> は 211)。</p>
 <p>将来 <code>column-span</code>
 などで不等間隔が生じる形を扱うことになれば、そのときに<br />
 実測の配列を載せます。<strong><code>hasBoundaries</code>
@@ -262,38 +280,32 @@
 が「占めた量」であることが要点です。行が容量まで詰まっているか<br />
 どうかは、これと <code>contentWidth</code> を比べれば分かります。</p>
 <h2 id="実際の値">実際の値</h2>
-<p>出荷物で実測した例です (2026-09-03 採取、Chromium
-152.0.7977.64)。900x640
-のウィンドウ、<code>column-width: 11em</code>、<br />
-<code>font: 16px/1.75 serif</code>、<code>column-gap: 2em</code>。</p>
-<p><strong>この値は Chromium 152 で採取したもので、153 (BlinkGTK 1.2.2)
-と 154 (BlinkGTK 1.2.3) では測り直していません。</strong><br />
-153 で入った縦組みの行末処理 (<code>LineBreakerHanKerningEnd</code>) は
-1 行に入る文字数を変えますが、<br />
-ここに挙げているのは列の寸法 (列送り・原点・列数)
-で、別の量です。とはいえ確かめていない以上、<br />
-同じ値になるとは書けません。実際の値は下の API
-で実行時に取得してください。</p>
+<p>出荷物で実測した例です (2026-12-22 採取、BlinkGTK 1.2.8・Chromium
+159.0.8154.58)。ウィンドウは 900x640 です。<br />
+<code>&lt;html style="writing-mode: vertical-rl"&gt;</code> の中の要素に
+<code>column-width: 11em</code>、<code>column-gap: 2em</code>、<br />
+<code>font: 16px/1.75 serif</code> を指定し、本文は 4,140
+文字です。値は本文・フォント・ウィンドウの大きさで変わるので、<br />
+実際の値は下の API で実行時に取得してください。</p>
 <div class="sourceCode" id="cb4"><pre
 class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;stride&quot;</span><span class="fu">:</span> <span class="dv">272</span><span class="fu">,</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;originX&quot;</span><span class="fu">:</span> <span class="dv">352</span><span class="fu">,</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;columnCount&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;lineCount&quot;</span><span class="fu">:</span> <span class="dv">24</span><span class="fu">,</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;contentWidth&quot;</span><span class="fu">:</span> <span class="dv">544</span><span class="fu">,</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;stride&quot;</span><span class="fu">:</span> <span class="dv">211</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;originX&quot;</span><span class="fu">:</span> <span class="dv">601</span><span class="fu">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;columnCount&quot;</span><span class="fu">:</span> <span class="dv">18</span><span class="fu">,</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;lineCount&quot;</span><span class="fu">:</span> <span class="dv">378</span><span class="fu">,</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;contentWidth&quot;</span><span class="fu">:</span> <span class="dv">3798</span><span class="fu">,</span></span>
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;hasBoundaries&quot;</span><span class="fu">:</span> <span class="kw">true</span><span class="fu">,</span></span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;boundaries&quot;</span><span class="fu">:</span> <span class="kw">null</span><span class="fu">,</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;generation&quot;</span><span class="fu">:</span> <span class="dv">2</span><span class="fu">,</span></span>
 <span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;lines&quot;</span><span class="fu">:</span> <span class="ot">[</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span> <span class="dt">&quot;blockOffset&quot;</span><span class="fu">:</span> <span class="dv">324</span><span class="fu">,</span> <span class="dt">&quot;columnIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span> <span class="dt">&quot;hasHanging&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;inlineSize&quot;</span><span class="fu">:</span> <span class="dv">224</span> <span class="fu">}</span><span class="ot">,</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span> <span class="dt">&quot;blockOffset&quot;</span><span class="fu">:</span> <span class="dv">296</span><span class="fu">,</span> <span class="dt">&quot;columnIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span> <span class="dt">&quot;hasHanging&quot;</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">,</span> <span class="dt">&quot;inlineSize&quot;</span><span class="fu">:</span> <span class="dv">240</span> <span class="fu">}</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span> <span class="dt">&quot;inlineSize&quot;</span><span class="fu">:</span> <span class="dv">176</span><span class="fu">,</span> <span class="dt">&quot;blockOffset&quot;</span><span class="fu">:</span> <span class="dv">573</span><span class="fu">,</span> <span class="dt">&quot;columnIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span> <span class="dt">&quot;hasHanging&quot;</span><span class="fu">:</span> <span class="kw">false</span> <span class="fu">}</span><span class="ot">,</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">{</span> <span class="dt">&quot;inlineSize&quot;</span><span class="fu">:</span> <span class="dv">176</span><span class="fu">,</span> <span class="dt">&quot;blockOffset&quot;</span><span class="fu">:</span> <span class="dv">545</span><span class="fu">,</span> <span class="dt">&quot;columnIndex&quot;</span><span class="fu">:</span> <span class="dv">0</span><span class="fu">,</span> <span class="dt">&quot;hasHanging&quot;</span><span class="fu">:</span> <span class="kw">false</span> <span class="fu">}</span></span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="ot">]</span></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
-<p>読み方: 列は 2 つ、送り幅 272px。右端の列は X=352 から始まり、2
-列目は<br />
-<code>352 - 272 = 80</code>。行は 24 行あり、最初の 2 行はどちらも 1
-列目 (<code>columnIndex: 0</code>)。<br />
-1 行目が占めたのは 224px、2 行目は 240px。</p>
+<p>読み方: 列は 18、送り幅 211px で、上から下へ積まれています。行は 378
+行あり、最初の 2 行は<br />
+どちらも 1 列目 (<code>columnIndex: 0</code>) で、X は 573 と 545
+(行送り 28px)。どちらも 176px (11em) を占めています。</p>
 <h2 id="気をつけること">気をつけること</h2>
 <ul>
 <li><strong>レイアウトを起こしません。</strong>

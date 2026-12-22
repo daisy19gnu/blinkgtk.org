@@ -396,10 +396,10 @@ href="./app-integration-api-ja.html">アプリ連携 API</a>)<br />
 で切り替えるのが確実です。</strong> 読み込みの開始と終了のたびに<br />
 通知が来て、<code>blink_web_view_is_loading()</code>
 の値が変わっています。<code>STARTED</code> が来ない操作<br />
-(戻る・再読み込み) や、<code>FINISHED</code> が来ない応答
-(<code>load_uri()</code> で開いた HTTP 204) でも来ることを<br />
-確かめています (ダウンロードでは試していません)。1.2.4
-までは、読み込みの終わりに<br />
+(戻る・再読み込み) や、<code>FINISHED</code> が来ない応答 (HTTP
+204・205。<code>load_uri()</code> で開いてもリンクから開いても)、<br />
+ダウンロードになったナビゲーションでも来ることを確かめています
+(1.2.8)。1.2.4 までは、読み込みの終わりに<br />
 <code>FALSE</code> の通知が来ませんでした。</p>
 <p><code>load-changed</code>
 だけで切り替える場合は、<code>FINISHED</code>
@@ -407,15 +407,14 @@ href="./app-integration-api-ja.html">アプリ連携 API</a>)<br />
 <ul>
 <li>コミットされない失敗 (キャンセル等) → <code>load-failed</code>
 で止める</li>
-<li><strong>ダウンロードになったナビゲーション →
-どのシグナルも来ません</strong> (完全に無音)。<br />
-HTTP 204・205 の応答も無音と書いていましたが、<code>load_uri()</code>
-で開いた 204 では<br />
-<code>load-failed</code> に中断の -3 が届くことを 1.2.5 で確かめました
-(リンクからの 204
-は試していません)。<code>blink_web_view_is_loading()</code>
-を保険にした<br />
-タイムアウトを併用してください</li>
+<li>ダウンロードになったナビゲーションと、HTTP 204・205 の応答には
+<code>FINISHED</code> が来ません。<br />
+かわりに <code>load-failed</code> に中断の -3 が届きます (1.2.8
+で確認。<code>load_uri()</code>
+で開いてもリンクから開いても同じで、<br />
+ダウンロードはハンドラの有無にかかわらず同じ)。以前のこの頁では、ダウンロードはどのシグナルも来ないと書いていました。<br />
+古い版にも対応するなら、<code>blink_web_view_is_loading()</code>
+を保険にしたタイムアウトを併用してください</li>
 </ul>
 <div class="sourceCode" id="cb4"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">/* FINISHED または load-failed で止め、無音ケースはタイムアウトで拾う */</span></span></code></pre></div>
 <hr />
@@ -473,14 +472,17 @@ HTTP 204・205 の応答も無音と書いていましたが、<code>load_uri()<
 </tr>
 <tr>
 <td>ダウンロード化</td>
-<td>—</td>
-<td>どのシグナルも来ません</td>
+<td>○</td>
+<td><code>error_code = -3</code>。<code>FINISHED</code>
+は来ない。ダウンロードのハンドラの有無にかかわらず同じ (1.2.8
+で確認)</td>
 </tr>
 <tr>
-<td><code>load_uri()</code> で開いた HTTP 204</td>
+<td>HTTP 204・205</td>
 <td>○</td>
-<td><code>error_code = -3</code>。<code>FINISHED</code> は来ない (1.2.5
-で確認。205・リンクからの 204 は未確認)</td>
+<td><code>error_code = -3</code>。<code>FINISHED</code>
+は来ない。<code>load_uri()</code> で開いてもリンクから開いても同じ
+(<code>load_uri()</code> の 204 は 1.2.5、ほかは 1.2.8 で確認)</td>
 </tr>
 </tbody>
 </table>
@@ -764,9 +766,12 @@ WebView を対象 URL へナビゲートし始めています</strong>。</p>
 <li>後から (500 ms 後) <code>open_external</code>
 すると、既定のハンドラに URI が渡り、ビューは動かない</li>
 </ul>
-<p>EGL 経路 (<code>BLINKGTK_GPU_MODE=egl</code>)
-で、<code>create_view</code>
-の新しいビューに内容が出るかは確かめていません。</p>
+<p>同じ試験を EGL 経路 (<code>BLINKGTK_GPU_MODE=egl</code>)
+でも動かしています (1.2.8 で確認)。<code>create_view</code>
+の新しいビューには<br />
+専用の描画の面が割り当てられ、開いた先のページの画像がその面に貼られます。この経路ではページを
+GTK の外に描くので、<br />
+GTK が描いた結果の画素ではなく、エンジンのログで確かめています。</p>
 <hr />
 <h2 id="message-received">message-received</h2>
 <p>ページ JS の <code>window.blinkgtk.postMessage()</code>
@@ -1038,10 +1043,13 @@ deny の前に
 を指定していればその機器、指定が無ければ最初に見つかった機器です</li>
 <li>v1.2.3-build1 までは、この経路が無く、ページには常に
 <code>NotSupportedError</code> が返っていました</li>
-<li>確かめたのは偽の機器
+<li>カメラもマイクも無いときは、<code>permission-request</code>
+は届かず、ページには <code>NotFoundError</code> が返ります<br />
+(1.2.8 で、カメラと音の装置をプロセスから見えなくして確認)</li>
+<li>ほかの動作は偽の機器
 (<code>--use-fake-device-for-media-stream</code>)
-での動作です。実機のカメラ・マイクと、<br />
-機器が 1 つも無いときにページへ返るエラーの種類は確かめていません</li>
+で確かめたもので、実機のカメラ・マイクでは<br />
+確かめていません</li>
 </ul>
 <h3 id="view-ごとに-profile--cache-を分ける-v122-build6-以降">view
 ごとに profile / cache を分ける (v1.2.2-build6 以降)</h3>
@@ -1221,7 +1229,7 @@ NULL を許容してください (本ページの例はすべて NULL
 <span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>    BrowserUI <span class="op">*</span>ui <span class="op">=</span> user_data<span class="op">;</span></span>
 <span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>ev <span class="op">==</span> BLINK_LOAD_STARTED<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>        gtk_widget_set_visible<span class="op">(</span>ui<span class="op">-&gt;</span>spinner<span class="op">,</span> TRUE<span class="op">);</span></span>
-<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>        <span class="co">/* 無音ケース (ダウンロード化・204) の保険 */</span></span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>        <span class="co">/* 終わりの通知が来なかったときの保険 */</span></span>
 <span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>ui<span class="op">-&gt;</span>spinner_timeout<span class="op">)</span></span>
 <span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>            g_source_remove<span class="op">(</span>ui<span class="op">-&gt;</span>spinner_timeout<span class="op">);</span></span>
 <span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>        ui<span class="op">-&gt;</span>spinner_timeout <span class="op">=</span></span>
@@ -1386,6 +1394,13 @@ href="./navigation-api-ja.html">Navigation API</a></li>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>v1.2.8 (2026-12-22)</td>
+<td>測った結果に書き換えた。ダウンロードになったナビゲーションは「どのシグナルも来ない」ではなく
+<code>load-failed</code> の -3 が届く。HTTP 205 とリンクから開いた 204
+も同じ。<code>notify::is-loading</code> はこれらでも来る。EGL 経路でも
+<code>create_view</code> の新しいビューに内容が出る</td>
+</tr>
 <tr>
 <td>v1.1.0 (2026-07-30)</td>
 <td>エンジン実装の実測に基づき全面改訂。<strong>title-changed /
