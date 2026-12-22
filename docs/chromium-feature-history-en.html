@@ -559,13 +559,27 @@ sides, and nested ruby, now go through this path.</p>
 CSS Text 3 defines tab stops as multiples measured from the content edge
 of the<br />
 nearest block container ancestor; 152 matches that definition.</p>
-<p><strong>Not measured</strong>: for all three of the above we have
-confirmed that the flag and<br />
-the code exist. <strong>We have not measured how the typeset result
-changes.</strong> There is<br />
-no measured table for 152 like the emphasis-mark one for 150 → 151.
-<strong>Check on<br />
-your own pages before relying on it.</strong></p>
+<p><strong>What we measured</strong> (2026-12-22, the same page opened
+in the published 1.2.0-build9 (151) and 1.2.1-build3 (152),<br />
+measuring element positions; 20px text, line height 1):</p>
+<ul>
+<li>Annotation space on start: with ruby on the first line of a block
+that has no border, the block grows to 31px in 151.<br />
+In 152 it stays 20px, and the ruby is placed 14px into the space above
+the block. A block with a top border is 32px<br />
+in both versions</li>
+<li>Tabs inside a ruby base: with <code>tab-size: 4</code> (12px
+monospace characters), a ruby base starting at the third character<br />
+and a tab after the "c" inside it, the character after the tab is 72px
+from the block's left edge in 151 (counted from<br />
+the start of the ruby base) and 48px in 152 (a multiple of four
+characters from the block edge)</li>
+<li>Ruby on both sides (kana above, Latin below): the positions of the
+upper and lower ruby within the line are the same in<br />
+151 and 152. We did not find a case on this page where the rewrite to a
+tree changes the position</li>
+</ul>
+<p>1.2.8 (159) gives the same values as 152 for all three.</p>
 <h3 id="css-2">CSS</h3>
 <p>Only two new properties, neither related to Japanese typography<br />
 (<code>row-rule-visibility-items</code>, <code>window-drag</code>).</p>
@@ -1087,14 +1101,25 @@ orientation in vertical text
 characters given in <code>hyphenate-character</code> (for example
 <code>"+="</code>)<br />
 were drawn upright instead of sideways. From 156 they are drawn
-sideways, like other Latin text (upstream commit 508e970d1e1c1).</p>
+sideways, like other Latin text (upstream commit 508e970d1e1c1).<br />
+This was checked by rendering with the published 1.2.4 and 1.2.5. With
+<code>"+="</code>, the "=" was upright in 1.2.4, and each<br />
+character took a full em. In 1.2.5 it is sideways like Latin text and
+follows the previous character closely (the same in 1.2.7 and
+1.2.8).</p>
 <h3
 id="decoration-position-on-lines-with-text-box-trim-textboxtrimoninlineboxtextdecoration">Decoration
 position on lines with <code>text-box-trim</code>
 (<code>TextBoxTrimOnInlineBoxTextDecoration</code>)</h3>
 <p>When <code>text-box-trim</code> trimmed the box, underlines and other
 decorations were shifted by the trimmed amount. They are now<br />
-positioned as if the box were not trimmed.</p>
+positioned as if the box were not trimmed.<br />
+This was checked by rendering an inline box with
+<code>text-box: trim-both cap alphabetic</code> and an underline (40px
+Latin text)<br />
+with the published versions. In 1.2.4 the underline was drawn 10px lower
+than without the property. In 1.2.5 and 1.2.8 it is<br />
+drawn at the same position as without the property.</p>
 <h3 id="other-features-now-on-by-default-highlights">Other features now
 on by default (highlights)</h3>
 <ul>
@@ -1107,10 +1132,12 @@ and scrolls in the other does not scroll in the clipped direction
 (<code>CSSScrollSnapTypePair</code>)</li>
 </ul>
 <h3 id="not-measured-1">Not measured</h3>
-<p>This chapter is based on the upstream commit descriptions and the
-source; we did not run and measure anything<br />
-(this chapter was added on 2026-11-04 together with the 157
-chapter).</p>
+<p><code>text-decoration-skip-spaces</code>, the hyphen orientation in
+vertical text, and the underline position with
+<code>text-box-trim</code> were<br />
+checked by rendering, as described above. The "other features now on by
+default" are based on the upstream commit<br />
+descriptions and the source; we did not run and measure them.</p>
 <h2
 id="156--157--underlines-no-longer-overlap-ruby-and-joined-emoji-stand-as-one-character-in-vertical-text">156
 → 157 — Underlines no longer overlap ruby, and joined emoji stand as one
@@ -1145,7 +1172,14 @@ underlined text moves outside the line<br />
 (upstream commit 613212218f862).<br />
 Measured: at a 28px font size, only the underlined line moves its ruby
 3px outward; the line without an underline is<br />
-in the same place in both versions.</p>
+in the same place in both versions.<br />
+In horizontal text the same change appears with an overline, which is
+drawn on the same side as the ruby. At a 56px font<br />
+size with an overline, the line crosses the ruby in 1.2.5, and the ruby
+moves 17px above the line in 1.2.6 and 1.2.8. With an<br />
+underline, on the side opposite the ruby, the ruby stays in place in
+both versions (measured on 2026-12-22 with the 1.2.6-build4
+package).</p>
 <h3
 id="emoji-joined-with-zwj-stand-as-one-character-in-vertical-text-emojizwjverticalorientation">Emoji
 joined with ZWJ stand as one character in vertical text
@@ -1163,7 +1197,11 @@ experimental and the value was ignored.<br />
 Measured: with <code>text-decoration-inset: 10px</code> on the underline
 of five characters at a 40px font size in vertical text,<br />
 the line goes from 200px to 180px in 157 (10px at each end). It stays
-200px in 156.</p>
+200px in 156.<br />
+Horizontal text behaves the same: the underline of five characters at
+40px goes from 200px to 180px in 1.2.6 and 1.2.8<br />
+(10px at each end), and stays 200px in 1.2.5 (measured on
+2026-12-22).</p>
 <h3
 id="continuous-wave-pattern-wavydecorationcontinuousphase--not-in-vertical-text">Continuous
 wave pattern (<code>WavyDecorationContinuousPhase</code>) — not in
@@ -1208,11 +1246,10 @@ now on by default (highlights)</h3>
 server (<code>WebTransportHeaders</code>)</li>
 </ul>
 <h3 id="not-measured-2">Not measured</h3>
-<p>Apart from the four items above, this chapter is based on the
-upstream commit descriptions and the source; we did not<br />
-run and measure them. We did not measure
-<code>text-decoration-inset</code> or the ruby and underline placement
-in horizontal text.</p>
+<p>We measured the four items above and their rendering in horizontal
+text. The "other features now on by default" are based<br />
+on the upstream commit descriptions and the source; we did not run and
+measure them.</p>
 <h2
 id="157--158--new-defaults-and-a-change-to-the-xslt-feature-flag">157 →
 158 — new defaults, and a change to the XSLT feature flag</h2>
@@ -1226,7 +1263,16 @@ usable by default.</p>
 <li><strong>The XSLT feature flag (<code>XSLT</code>) is no longer
 marked enabled by default; it is now enabled through a deprecation
 origin trial</strong>. Pages that display XML through an XSLT stylesheet
-may render differently in 158 (not confirmed by running it)</li>
+are no longer transformed from 158. We checked this by opening the same
+page in the published versions (2026-12-22, served from a local HTTP
+server). In 1.2.6 (157) the transformed result is shown, with a banner
+at the top saying XSLT is being removed. In 1.2.7 (158) and 1.2.8 (159)
+it is not transformed; a notice that the document uses XSLT, which the
+browser does not support, is shown with the XML source.
+<code>XSLTProcessor</code> in JavaScript is also gone from 1.2.7
+(<code>typeof XSLTProcessor</code> is <code>"undefined"</code>). Pages
+and apps that build HTML with XSLT should move the transformation to the
+server or to a preprocessing step</li>
 <li>The <code>top-level-storage-access</code> permission descriptor
 (IDL) was removed</li>
 </ul>
@@ -1243,7 +1289,8 @@ enabled by default (main ones)</h3>
 <h3 id="not-measured-3">Not measured</h3>
 <p>This chapter is based on the differences in feature flags, CSS
 properties and IDL between the 157.0.8103.38 and 158.0.8127.36 sources
-(added on 2026-12-09 together with the 159 chapter). Nothing was run or
+(added on 2026-12-09 together with the 159 chapter). XSLT was checked by
+running it, as described above; the other items were not run or
 measured. No default change affecting vertical typesetting was found in
 this diff.</p>
 <h2
