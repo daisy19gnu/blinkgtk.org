@@ -200,9 +200,15 @@ SmartScreen の画面</td>
 </table>
 <p>検査の項目と結果は、<a
 href="windows-test-results-ja.html">検査の結果</a> にあります。その頁は
-1.2.8-build3 の結果です。</p>
+1.2.8-build5 の結果です。</p>
 <h2 id="既知の制限">既知の制限</h2>
 <ul>
+<li><strong><code>&lt;select&gt;</code>
+の一覧や、色・日付の選択画面を開くと、アプリが応答しなくなります</strong>
+(1.2.8-build5)。</li>
+<li><strong>別のサイトの iframe
+には、マウスとキーボードの入力が届きません</strong>
+(1.2.8-build5)。</li>
 <li><strong>ZIP とインストーラにコード署名はありません。</strong> 初回に
 SmartScreen の警告が出ることがあります
 (下の「初回は警告が出ることがあります」)。</li>
@@ -791,12 +797,13 @@ VS」を開きます。<code>examples\build-example.bat</code> を
 (2026-12-22、1.2.8-build3。同梱の例そのもの)</strong></td>
 <td><code>blinkgtk_host.exe python hello_python.py</code>。Python 3.12
 (python.org 版)、ctypes
-経由、サンドボックス有効。頁が表示されることを確認 (<a
+経由、サンドボックス有効。頁が表示されることを確認。1.2.8-build5
+では、試験プログラムで確認しました (<a
 href="windows-test-results-ja.html">検査の結果</a>)</td>
 </tr>
 <tr>
 <td>.NET Framework 4.x</td>
-<td><strong>確認済み (検査の探針を 2026-12-22 に 1.2.8-build3
+<td><strong>確認済み (検査の試験プログラムを 2026-12-22 に 1.2.8-build3
 で実行。同梱の例そのものは 2026-11-01 の前の版)</strong></td>
 <td><code>blinkgtk_host.exe netfx HelloHost.exe</code> (2026-11-01)</td>
 </tr>
@@ -1133,8 +1140,8 @@ href="https://github.com/daisy19gnu/blinkgtk-dist/issues">blinkgtk-dist
 <hr />
 <h2 id="関連の頁">関連の頁</h2>
 <ul>
-<li><a href="windows-test-results-ja.html">検査の結果</a>: 1.2.8-build3
-でどこまで確かめたか。</li>
+<li><a href="windows-test-results-ja.html">検査の結果</a>:
+この版でどこまで確かめたか。</li>
 <li><a href="windows-upgrade-notes-ja.html">前の版から上げる方</a>:
 版ごとの変更と注意。</li>
 <li><a href="windows-gpu-webgl-webgpu-ja.html">WebGL・WebGL2・WebGPU
@@ -1324,6 +1331,17 @@ C の関数を呼ぶ見本、使える言語の表、Windows
 <td>2026-12-27</td>
 <td>1.2.8-build5
 に合わせて、版・ファイル名・インストーラの大きさ・プロキシの行を更新した</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>作り直した 1.2.8-build5
+に合わせて、インストーラの大きさを直した。検査の結果の頁が build5
+になったことに合わせた</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>既知の制限に、選択の画面で応答しなくなる不具合と、別のサイトの
+iframe に入力が届かない不具合を足した</td>
 </tr>
 </tbody>
 </table>

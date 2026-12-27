@@ -208,9 +208,14 @@ screen on a clean Windows</td>
 </table>
 <p>The items checked and the results are on <a
 href="windows-test-results-en.html">Test results</a>. That page gives the
-results for 1.2.8-build3.</p>
+results for 1.2.8-build5.</p>
 <h2 id="known-limits">Known limits</h2>
 <ul>
+<li><strong>Opening a <code>&lt;select&gt;</code> list, or the color or
+date chooser, makes the application stop responding</strong>
+(1.2.8-build5).</li>
+<li><strong>Mouse and keyboard input does not reach an iframe from
+another site</strong> (1.2.8-build5).</li>
 <li><strong>The ZIP and the installer are not code-signed.</strong>
 SmartScreen may warn on first run (see "A warning may appear the first
 time" below).</li>
@@ -815,13 +820,14 @@ text or long strings, other machines.</p>
 <td><strong>Confirmed (2026-12-22, 1.2.8-build3, the bundled example
 itself)</strong></td>
 <td><code>blinkgtk_host.exe python hello_python.py</code>. Python 3.12
-(python.org), through ctypes, sandbox on. The page is displayed (see the
-<a href="windows-test-results-en.html">test results</a>)</td>
+(python.org), through ctypes, sandbox on. The page is displayed. With
+1.2.8-build5 we confirmed this with a test program (see the <a
+href="windows-test-results-en.html">test results</a>)</td>
 </tr>
 <tr>
 <td>.NET Framework 4.x</td>
-<td><strong>Confirmed (the check probe ran on 1.2.8-build3 on
-2026-12-22; the bundled example itself on an earlier version,
+<td><strong>Confirmed (the test program of our check ran on 1.2.8-build3
+on 2026-12-22; the bundled example itself on an earlier version,
 2026-11-01)</strong></td>
 <td><code>blinkgtk_host.exe netfx HelloHost.exe</code> (2026-11-01)</td>
 </tr>
@@ -1174,7 +1180,7 @@ reproduce.</li>
 <h2 id="related-pages">Related pages</h2>
 <ul>
 <li><a href="windows-test-results-en.html">Test results</a>: how far we
-checked 1.2.8-build3.</li>
+checked this version.</li>
 <li><a href="windows-upgrade-notes-en.html">Upgrading from an earlier
 version</a>: changes and notes per version.</li>
 <li><a href="windows-gpu-webgl-webgpu-en.html">WebGL, WebGL2 and WebGPU
@@ -1371,6 +1377,16 @@ to measured results</td>
 <td>2026-12-27</td>
 <td>Updated the version, file names, installer size and the proxy row
 for 1.2.8-build5</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>Corrected the installer size for the rebuilt 1.2.8-build5. Aligned
+with the test results page, which now covers build5</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>Added two known problems: the application stops responding when a
+chooser opens, and input does not reach a cross-site iframe</td>
 </tr>
 </tbody>
 </table>
