@@ -520,7 +520,7 @@ void blink_web_view_inject_user_script(BlinkWebView* web_view,
     (この場合はログに警告が出ます)
   - 同じ描画プロセスが受け持つ `BlinkWebView` の間で共有されます。
     2 つのビューが別のスクリプトを登録すると、両方のビューで両方が走ります
-  - **Windows 版 (BlinkGTK for Windows 1.2.8-build3) では、`TRUE` で登録したスクリプトが頁の最初の
+  - **Windows 版 (BlinkGTK for Windows 1.2.8-build3 で実測) では、`TRUE` で登録したスクリプトが頁の最初の
     スクリプトから見えませんでした** (呼び出しは成功します)。頁より先に入ることを前提にしないでください。
     `FALSE` (今の頁で即時に実行) は Windows でも動きます
 

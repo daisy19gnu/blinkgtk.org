@@ -24,11 +24,11 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="docs.css" />
-<meta name="description" content="1.2.8-build2 から 1.2.8-build3 へ上げる場合:">
+<meta name="description" content="1.2.8-build3 から 1.2.8-build5 へ上げる場合 (セキュリティ更新です。build5 へ上げてください。Windows 版では build4 を出していません):">
 <link rel="canonical" href="https://blinkgtk.org/docs/windows-upgrade-notes-ja.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="BlinkGTK for Windows — 前の版から上げる方 — BlinkGTK (Windows 版)">
-<meta property="og:description" content="1.2.8-build2 から 1.2.8-build3 へ上げる場合:">
+<meta property="og:description" content="1.2.8-build3 から 1.2.8-build5 へ上げる場合 (セキュリティ更新です。build5 へ上げてください。Windows 版では build4 を出していません):">
 <meta property="og:url" content="https://blinkgtk.org/docs/windows-upgrade-notes-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -55,6 +55,42 @@
 <code>blinkgtk.dll</code> との互換は確かめていません)。</li>
 </ol>
 <p>版ごとの注意は、次のとおりです。</p>
+<p><strong>1.2.8-build3 から 1.2.8-build5 へ上げる場合</strong>
+(セキュリティ更新です。build5 へ上げてください。Windows 版では build4
+を出していません):</p>
+<ul>
+<li><strong>Chromium を 159.0.8154.58 から 159.0.8154.112
+に更新しました。</strong> Google が公式に発表したセキュリティ修正 252 件
+(Critical 23、High 209、Medium 12、Low 8) を含みます。内訳は <a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html">2026-12-15
+の発表 (159.0.8154.107、236 件)</a> と <a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html">2026-12-17
+の発表 (159.0.8154.112、16 件)</a> にあります。件数は Chromium
+全体の修正の数で、BlinkGTK で使っていない部品の修正も含みます。</li>
+<li><strong>公開 API は変わっていません</strong> (163
+件)。ただし、前の版の <code>blinkgtk.dll</code>
+との互換は確かめていないので、上の共通の手順 2
+のとおり再ビルドしてください。</li>
+<li><strong>プロキシを使うようになりました。</strong> 1.2.8-build3
+までは、指定があっても直接接続していました。build5 は Windows
+のプロキシの設定と、<code>--proxy-server</code>、<code>--proxy-pac-url</code>、<code>--no-proxy-server</code>
+を使います。起動中に設定を変えても追随します。プロキシを通らない接続を前提にしていた場合は、動作が変わります。</li>
+<li><strong>ページの
+<code>window.blinkgtk.postMessage(name, data)</code>
+で、日本語などを含むオブジェクトを送るとアプリに届かなかったのを直しました。</strong></li>
+<li><strong><code>blink_web_view_send_message_to_page()</code>
+で改行を含む文字列を送ると、ページに届かなかったのを直しました。</strong></li>
+<li><strong><code>blink_gtk_init(NULL, NULL)</code>
+を呼ぶと異常終了する問題を直しました。</strong></li>
+<li><strong><code>title-changed</code>
+などのシグナルの処理の中でウィンドウを閉じると異常終了する問題を直しました。</strong></li>
+<li><strong>ページの一部だけが変わるときに、描画の準備を使い回す処理が、既定で有効になりました。</strong>
+本体の計測キットの部分更新の頁を Windows で測ると、全プロセスの CPU
+時間が、無効にした場合より約 10% (既定の経路) から約 13%
+(<code>vulkan</code> の経路)
+少なくなりました。効果はページの作りによって変わります。表示がおかしいと感じた場合は、環境変数
+<code>BLINKGTK_PAINT_FOREGROUND_CACHE=0</code> で無効にできます。</li>
+</ul>
 <p><strong>1.2.8-build2 から 1.2.8-build3 へ上げる場合:</strong></p>
 <ul>
 <li><strong>公開 API の変更はありません</strong> (163
@@ -331,6 +367,14 @@ href="windows-test-results-ja.html">検査の結果</a> にあります。</p>
 <td>「はじめかた」から、前の版から上げる手順を、この頁に分けた。1.2.8-build3
 の項の「アプリの作り直しは要りません」と「再ビルドしてください」の食い違いを直し、呼び出しの検査の件数の数え方の訂正
 (70 件を 69 件に) を足した</td>
+</tr>
+<tr>
+<td>2026-12-27</td>
+<td>1.2.8-build3 から build5 へ上げる場合の項を足した</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>部分更新の使い回しの測定結果と、異常終了の修正 2 件を足した</td>
 </tr>
 </tbody>
 </table>

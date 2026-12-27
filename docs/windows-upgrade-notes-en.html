@@ -56,6 +56,46 @@ with the headers and libraries from the new devel ZIP (compatibility
 with the previous <code>blinkgtk.dll</code> was not checked).</li>
 </ol>
 <p>Notes for each version:</p>
+<p><strong>From 1.2.8-build3 to 1.2.8-build5</strong> (a security
+update; please move to build5. There is no build4 for Windows):</p>
+<ul>
+<li><strong>Chromium is updated from 159.0.8154.58 to
+159.0.8154.112.</strong> This includes the 252 security fixes Google has
+announced (23 Critical, 209 High, 12 Medium, 8 Low). See the
+announcements of <a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html">2026-12-15
+(159.0.8154.107, 236 fixes)</a> and <a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html">2026-12-17
+(159.0.8154.112, 16 fixes)</a>. The numbers count fixes in all of
+Chromium, including parts that BlinkGTK does not use.</li>
+<li><strong>The public API is unchanged</strong> (163 entry points). We
+have not checked compatibility with the previous
+<code>blinkgtk.dll</code>, so rebuild as in common step 2 above.</li>
+<li><strong>BlinkGTK now uses proxies.</strong> Up to 1.2.8-build3 it
+connected directly even when a proxy was configured. build5 uses the
+Windows proxy setting and <code>--proxy-server</code>,
+<code>--proxy-pac-url</code> and <code>--no-proxy-server</code>, and
+follows changes to the setting while running. If you relied on direct
+connections, the behaviour changes.</li>
+<li><strong>Objects containing non-ASCII text (such as Japanese) sent by
+the page with <code>window.blinkgtk.postMessage(name, data)</code> now
+reach the application.</strong></li>
+<li><strong>Strings containing line breaks sent with
+<code>blink_web_view_send_message_to_page()</code> now reach the
+page.</strong></li>
+<li><strong>Calling <code>blink_gtk_init(NULL, NULL)</code> no longer
+makes the program end abnormally.</strong></li>
+<li><strong>Closing the window inside a signal handler such as
+<code>title-changed</code> no longer makes the program end
+abnormally.</strong></li>
+<li><strong>Reuse of drawing work when only part of a page changes is
+now on by default.</strong> On the partial-update page of the upstream
+benchmark kit, measured on Windows, the CPU time of all processes was
+about 10% (default path) to 13% (<code>vulkan</code> path) lower than
+with the reuse turned off. The effect depends on how the page is built.
+If something looks wrong, turn it off with the environment variable
+<code>BLINKGTK_PAINT_FOREGROUND_CACHE=0</code>.</li>
+</ul>
 <p><strong>From 1.2.8-build2 to 1.2.8-build3:</strong></p>
 <ul>
 <li><strong>There are no changes to the public API</strong> (still 163;
@@ -347,6 +387,15 @@ are counted (70 to 69)</td>
 <td>Reworded the screenshot note in the 1.2.4-build2 to 1.2.4-build4
 section so that the Linux version is introduced with "since" (the site
 check reads it as history)</td>
+</tr>
+<tr>
+<td>2026-12-27</td>
+<td>Added the section on moving from 1.2.8-build3 to build5</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>Added the measurement of drawing reuse and two fixes for abnormal
+termination</td>
 </tr>
 </tbody>
 </table>
