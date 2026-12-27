@@ -1,6 +1,6 @@
 # BlinkGTK Accessibility API Reference
 
-**Version**: 1.2.8-build4
+**Version**: 1.2.8-build5
 **Last updated**: 2026-11-26
 **Language**: English |
 
@@ -103,8 +103,13 @@ The page structure appears inside the tree of the application's window (window �
 
 These checks run automatically before every release.
 
-**Not checked**
+**Checked by reading with Orca (2026-12-23, Fedora 45, GNOME, Orca 51.2, measured with 1.2.8-build4)**
 
-- What Orca actually speaks. We checked what is exposed on AT-SPI, not Orca's speech output
-- Reading ruby (`<ruby>`) and vertical-writing pages
+- When a page opens, Orca reads the page title. A heading is read as its text and level (for example, "見出しの文字列", "heading level 1"), followed by the paragraph
+- Pages in vertical writing (`writing-mode: vertical-rl`) are read in the same order as horizontal ones: heading, then paragraph
+- For ruby, only the base text is read ("漢字を読みます。"). The ruby text (`<rt>`) is not exposed on AT-SPI. The same page opened in Chromium 159 gives the same result, so this is how upstream Chromium exposes it
+- Orca treats a BlinkGTK application like a Chromium-based application that is not a browser (such as an Electron app), so it switches to sticky focus mode ("Focus mode is sticky") when entering the page. In the Chromium browser it uses browse mode ("Browse mode"). In sticky focus mode, browse-mode commands such as reading with the arrow keys or jumping to headings with H do not work. The user can switch to browse mode with Orca's browse/focus mode toggle (Orca key + A by default), and can turn this automatic switching off with the "Automatic sticky focus mode for web applications" setting in Orca's preferences
+- Reading Japanese needs a Japanese voice in the speech synthesizer. Fedora's default espeak-ng cannot read kanji, so we used OpenJTalk through speech-dispatcher for this check
+
+**Not checked**
 - Calling `FALSE` after a screen reader or similar has already read the page structure. Chromium may keep the settings that assistive technology used, in which case it can stay on after `FALSE`

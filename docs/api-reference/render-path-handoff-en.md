@@ -1,6 +1,6 @@
 # BlinkGTK Live Render Path Switching and Handoff Meta (BlinkShift)
 
-**Version**: 1.2.8-build4
+**Version**: 1.2.8-build5
 **Last updated**: 2026-09-01
 **Language**: | English
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>BlinkGTK 1.2.8-build4 リリースノート — BlinkGTK (Linux
+  <title>BlinkGTK 1.2.8-build5 リリースノート — BlinkGTK (Linux
 版)</title>
   <style>
     code{white-space: pre-wrap;}
@@ -24,11 +24,11 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="docs.css" />
-<meta name="description" content="リリース日: 2026-12-14 / Chromium: 159.0.8154.58 / 言語: 日本語 | English">
+<meta name="description" content="リリース日: 2026-12-27 / Chromium: 159.0.8154.112 / 言語: 日本語 | English">
 <link rel="canonical" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK 1.2.8-build4 リリースノート — BlinkGTK (Linux 版)">
-<meta property="og:description" content="リリース日: 2026-12-14 / Chromium: 159.0.8154.58 / 言語: 日本語 | English">
+<meta property="og:title" content="BlinkGTK 1.2.8-build5 リリースノート — BlinkGTK (Linux 版)">
+<meta property="og:description" content="リリース日: 2026-12-27 / Chromium: 159.0.8154.112 / 言語: 日本語 | English">
 <meta property="og:url" content="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -44,45 +44,163 @@
   <a href="../index.html">BlinkGTK</a> ·
   <span class="langsw"><strong>日本語</strong> / <a href="RELEASE_NOTES-1.2.8-en.html" hreflang="en" lang="en">English</a></span>
 </div><div class="card doc"><p class="platbar" data-platform="linux">この頁は <strong>Linux 版</strong> (BlinkGTK) の説明です。Windows をお使いの方は <a href="windows-getting-started-ja.html">BlinkGTK for Windows の文書</a>へ。macOS 版の文書は準備中です。</p>
-<h1 id="blinkgtk-128-build4-リリースノート">BlinkGTK 1.2.8-build4
+<h1 id="blinkgtk-128-build5-リリースノート">BlinkGTK 1.2.8-build5
 リリースノート</h1>
-<p><strong>リリース日</strong>: 2026-12-14 / <strong>Chromium</strong>:
-159.0.8154.58 / 言語: 日本語 | <a
+<p><strong>リリース日</strong>: 2026-12-27 / <strong>Chromium</strong>:
+159.0.8154.112 / 言語: 日本語 | <a
 href="RELEASE_NOTES-1.2.8-en.html">English</a></p>
-<h2 id="debianubuntu-向けの配布物-2026-12-22-追加">Debian・Ubuntu
-向けの配布物 (2026-12-22 追加)</h2>
-<p>build4 に、Debian・Ubuntu で動く配布物を足しました。中身は build4
-と同じで、Debian 13 の土台で作り直したものです。<br />
-glibc 2.39 以上で動きます。</p>
+<h2 id="build5-セキュリティ更新">build5: セキュリティ更新</h2>
+<p>Chromium <strong>159.0.8154.112</strong> に更新し、Chromium
+のセキュリティ修正 <strong>252 件</strong> (Critical 23、High
+209、Medium 12、Low 8) を取り込みました。<br />
+build4 までをお使いの方は、build5 へ更新してください。公開 API
+は同じなので、アプリを作り直す必要はありません。</p>
+<p>修正の一覧は Chromium の公式の発表にあります: <a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html">2026-12-15
+(159.0.8154.107、236 件)</a>、<a
+href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html">2026-12-17
+(159.0.8154.112、16 件)</a>。<br />
+Chromium 全体の修正の数で、BlinkGTK
+で使っていない部品の修正も含みます。</p>
+<p>Critical の 23 件 (内容は公式の発表の文言):</p>
+<table>
+<thead>
+<tr>
+<th>CVE</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CVE-2026-153134</td>
+<td>Use after free in Tint</td>
+</tr>
+<tr>
+<td>CVE-2026-153207</td>
+<td>Use after free in Tint</td>
+</tr>
+<tr>
+<td>CVE-2026-153241</td>
+<td>Buffer overflow in Tint</td>
+</tr>
+<tr>
+<td>CVE-2026-153227</td>
+<td>Expired pointer dereference in Tint</td>
+</tr>
+<tr>
+<td>CVE-2026-153324</td>
+<td>Type confusion in Tint</td>
+</tr>
+<tr>
+<td>CVE-2026-153226</td>
+<td>Buffer overflow in Dawn</td>
+</tr>
+<tr>
+<td>CVE-2026-153268</td>
+<td>Use after free in Network</td>
+</tr>
+<tr>
+<td>CVE-2026-153270</td>
+<td>Use after free in SVG</td>
+</tr>
+<tr>
+<td>CVE-2026-153124</td>
+<td>Use after free in Layout</td>
+</tr>
+<tr>
+<td>CVE-2026-153315</td>
+<td>Use after free in Paint</td>
+</tr>
+<tr>
+<td>CVE-2026-153260</td>
+<td>Use after free in Core</td>
+</tr>
+<tr>
+<td>CVE-2026-153100</td>
+<td>Use after free in BFCache</td>
+</tr>
+<tr>
+<td>CVE-2026-153102</td>
+<td>Use after free in Contextual Tasks</td>
+</tr>
+<tr>
+<td>CVE-2026-153115</td>
+<td>Use after free in Views</td>
+</tr>
+<tr>
+<td>CVE-2026-153117</td>
+<td>Use after free in WebAppInstalls</td>
+</tr>
+<tr>
+<td>CVE-2026-153119</td>
+<td>Use after free in Navigation</td>
+</tr>
+<tr>
+<td>CVE-2026-153280</td>
+<td>Use after free in BFCache</td>
+</tr>
+<tr>
+<td>CVE-2026-153281</td>
+<td>Use after free in Navigation</td>
+</tr>
+<tr>
+<td>CVE-2026-153284</td>
+<td>Use after free in SiteIsolation</td>
+</tr>
+<tr>
+<td>CVE-2026-153285</td>
+<td>Use after free in Navigation</td>
+</tr>
+<tr>
+<td>CVE-2026-153299</td>
+<td>Use after free in Tint</td>
+</tr>
+<tr>
+<td>CVE-2026-153172</td>
+<td>Use after free in Navigation</td>
+</tr>
+<tr>
+<td>CVE-2026-155242</td>
+<td>Use after free in FileAPI</td>
+</tr>
+</tbody>
+</table>
+<p><strong>配布物が 1 種類になりました。</strong> RPM は Fedora 45、DEB
+は Debian 13 以降と Ubuntu 26.04 LTS 以降、tarball はそれらに加えて
+Fedora 44・Arch Linux・openSUSE Tumbleweed で使えます (glibc 2.39
+以上、GTK 4.18 以上)。Fedora 44 では、RPM ではなく tarball
+を使ってください。<br />
+build4 で Debian・Ubuntu 向けに分けていた、名前に
+<code>debian13</code>・<code>+deb13</code>
+の付く配布物はなくなりました。<code>+deb13</code> の付く DEB
+を入れている場合は、build5 の DEB
+をそのまま上から入れれば更新できます。<br />
+Ubuntu 24.04 LTS では動きません (GTK が 4.14 のため)。</p>
+<p><strong>不具合の修正:</strong></p>
 <ul>
-<li>tarball:
-<code>blinkgtk-1.2.8-build4-debian13-linux-x86_64.tar.gz</code>
-(.tar.bz2 もあります)、開発用は
-<code>blinkgtk-devel-1.2.8-build4-debian13-linux-x86_64.tar.gz</code></li>
-<li>DEB: <code>libblinkgtk-0.1-0_1.2.8-build4-1+deb13_amd64.deb</code>
-と
-<code>libblinkgtk-0.1-dev_1.2.8-build4-1+deb13_amd64.deb</code>、Python
-(PyGObject)・GJS から使うときは
-<code>gir1.2-blinkgtk-0.1_1.2.8-build4-1+deb13_amd64.deb</code> も</li>
-<li>ハッシュは <code>SHA256SUMS-debian13</code>、その署名は
-<code>SHA256SUMS-debian13.asc</code>
-です。確かめ方は他の配布物と同じです</li>
+<li>ページから <code>window.blinkgtk.postMessage(name, data)</code>
+で日本語などを含むオブジェクトを送ると、アプリに届かなかったのを直しました。</li>
+<li><code>blink_web_view_send_message_to_page()</code>
+で改行を含む文字列を送ると、ページに届かなかったのを直しました。</li>
+<li><code>blink_gtk_init(NULL, NULL)</code>
+を受け付けるようにしました。これまでは異常終了していました。</li>
+<li><code>title-changed</code>
+などのシグナルの処理の中でウィンドウを閉じると、異常終了していたのを直しました。</li>
+<li>ページの表示中にアプリが <code>exit()</code>
+を呼ぶと、異常終了することがあったのを直しました。</li>
+<li>RPM・DEB で入れたとき、Fedora の <code>libicu-devel</code>
+がある環境で、ライブラリをフルパスで開くと読み込みに失敗していたのを直しました。</li>
 </ul>
-<p>Debian 13・Ubuntu 26.04 LTS
-のコンテナで、頁を表示できることを確かめました
-(サンドボックス有効)。Debian testing・Fedora 44・Fedora 45・openSUSE
-Tumbleweed・Arch Linux でも動きます。<br />
-Ubuntu 24.04 LTS では動きません (GTK 4.14 に無い GTK 4.16
-の関数を使うため)。</p>
-<p>これまでの DEB (名前に <code>+deb13</code> の付かないもの) は Fedora
-の上で作ったもので、glibc 2.44 以上を要ります。<br />
-Debian 13・Ubuntu 26.04 LTS では入っても起動しないため、Release
-から外しました。入れていた場合は、<code>+deb13</code> の付く DEB
-に入れ替えてください。<br />
-文書・デバッグ情報の DEB は、Debian・Ubuntu
-向けにはまだありません。<br />
-起動を短くするための GTK 4 は、Debian・Ubuntu 向けの tarball
-には入っていません。</p>
+<p><strong>一部だけが変わるページの CPU を減らしました。</strong>
+長い一覧の上で時計や進み具合の表示だけが変わるようなページで、変わっていない部分の描画の準備を使い回します。1,200
+行の一覧の上で小さな箱が 50 ミリ秒ごとに変わるページでは、CPU の使用が約
+40%
+減りました。効果はページの作りによって変わります。元に戻すには、環境変数
+<code>BLINKGTK_PAINT_FOREGROUND_CACHE=0</code> を付けて起動します。</p>
+<p><strong>EGL の描画経路の起動を短くしました。</strong> GPU が 1
+つの機械で、起動時の GPU の確認を 1 つ省きます。元に戻すには、環境変数
+<code>BLINKGTK_FAST_RENDER_NODE=0</code>
+を付けて起動します。既定の描画経路 (software) は build4 と同じです。</p>
 <h2
 id="xslt-で変換する-xml-が表示されなくなっています-2026-12-22-追記">XSLT
 で変換する XML が表示されなくなっています (2026-12-22 追記)</h2>
@@ -197,7 +315,7 @@ id="build2-撮影の通知とegl-で複数のビューを使うときの撮影�
 </ul>
 <h2 id="build1-chromium-159-へ更新">build1: Chromium 159 へ更新</h2>
 <p>BlinkGTK のレンダリングエンジンを Chromium
-<strong>159.0.8154.58</strong> に更新しました。</p>
+<strong>159.0.8154.112</strong> に更新しました。</p>
 <h3 id="できるようになったこと">できるようになったこと</h3>
 <p><strong>スクリーンリーダーをアプリから有効にできる</strong> —
 <code>blink_gtk_set_accessibility_enabled()</code>

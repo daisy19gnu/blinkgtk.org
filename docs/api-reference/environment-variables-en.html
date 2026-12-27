@@ -47,8 +47,8 @@
 <h1 id="blinkgtk-environment-variables-reference">BlinkGTK Environment
 Variables Reference</h1>
 <p><strong>Author</strong>: BlinkGTK Project<br />
-<strong>Last updated</strong>: 2026-11-18 (BlinkGTK 1.2.8-build4 /
-Chromium 159.0.8154.58)</p>
+<strong>Last updated</strong>: 2026-11-18 (BlinkGTK 1.2.8-build5 /
+Chromium 159.0.8154.112)</p>
 <p>This document is Chapter 9 (Environment Variables) of the API
 Reference Manual. Every environment variable BlinkGTK reads is listed
 here; a name that is not here is not used by BlinkGTK.</p>
@@ -398,8 +398,8 @@ finished page load appear sooner)</td>
 <td><code>BLINKGTK_FAST_RENDER_NODE=0</code></td>
 <td>Restores Chromium's original startup step that loads Mesa to check
 whether the GPU device (the render node under /dev/dri) is usable
-(startup becomes slower). Only matters on the software path (the
-default)</td>
+(startup becomes slower). Matters on the software path (the default)
+and, from 1.2.8-build5, on the EGL path</td>
 <td>Improvement in 1.2.5-build2: faster startup (the finished page load
 appears sooner)</td>
 </tr>
@@ -464,6 +464,14 @@ v1.2.8. Use it to isolate display problems such as part of the view
 staying stale or visible lines at tile boundaries</td>
 <td>Lower CPU use on partial updates (avoids the cost of the GTK
 renderer handling the whole view every frame)</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_PAINT_FOREGROUND_CACHE=0</code></td>
+<td>Stops reusing the drawing work for unchanged parts when only part of
+a page changes. Enabled by default from v1.2.8-build5. Use it to isolate
+display problems such as part of a page staying stale</td>
+<td>Lower CPU use on partial updates (avoids walking the unchanged parts
+again)</td>
 </tr>
 <tr>
 <td><code>BLINKGTK_LAZY_UNSANDBOXED_ZYGOTE=0</code></td>

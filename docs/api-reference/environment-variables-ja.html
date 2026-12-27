@@ -46,8 +46,8 @@
 <h1 id="blinkgtk-環境変数リファレンス">BlinkGTK
 環境変数リファレンス</h1>
 <p><strong>作成者</strong>: BlinkGTK Project<br />
-<strong>最終更新</strong>: 2026-11-18 (BlinkGTK 1.2.8-build4 / Chromium
-159.0.8154.58)</p>
+<strong>最終更新</strong>: 2026-11-18 (BlinkGTK 1.2.8-build5 / Chromium
+159.0.8154.112)</p>
 <p>API リファレンスマニュアルの第 9 章 (環境変数)
 にあたる文書です。BlinkGTK
 が読む環境変数は、すべてこの一覧に載せています。ここに無い名前は
@@ -374,7 +374,8 @@ pump) から以前の方式 (g_idle pump) に戻す(待機中の CPU
 <td><code>BLINKGTK_FAST_RENDER_NODE=0</code></td>
 <td>起動のときに、GPU の装置 (/dev/dri のレンダーノード) が使えるかを
 Mesa を読み込んで確かめる、Chromium の元の手順に戻す
-(起動が遅くなります)。software の経路 (既定) のときだけ関係します</td>
+(起動が遅くなります)。software の経路 (既定) で関係します。1.2.8-build5
+からは EGL の経路でも関係します</td>
 <td>1.2.5-build2 から。起動の短縮 (頁の読み込み完了が早くなる)</td>
 </tr>
 <tr>
@@ -436,6 +437,13 @@ WebView でも、ウィンドウの大きさの変化を毎フレーム調べる
 から既定で有効です。画面の一部が古いまま残る・タイルの境目に筋が見えるなど、表示の不具合を切り分けるときに使います</td>
 <td>部分更新の CPU の削減 (GTK
 の描画器が毎フレーム画面全体を扱う費用を避ける)</td>
+</tr>
+<tr>
+<td><code>BLINKGTK_PAINT_FOREGROUND_CACHE=0</code></td>
+<td>ページの一部だけが変わるとき、変わっていない部分の描画の準備を使い回す処理を止めます。v1.2.8-build5
+から既定で有効です。ページの一部が古いまま残るなど、表示の不具合を切り分けるときに使います</td>
+<td>部分更新の CPU の削減
+(変わっていない部分をたどり直す費用を省く)</td>
 </tr>
 <tr>
 <td><code>BLINKGTK_LAZY_UNSANDBOXED_ZYGOTE=0</code></td>

@@ -1,6 +1,6 @@
 # BlinkGTK Settings API Reference
 
-**Version**: 1.2.8-build4
+**Version**: 1.2.8-build5
 **Last updated**: 2026-07-29
 **Language**: [日本語](./settings-api-ja.md) | English
 

@@ -110,7 +110,7 @@
 </div><div class="card doc"><p class="platbar" data-platform="linux">This page is for <strong>Linux</strong> (BlinkGTK). On Windows, see the <a href="../windows-getting-started-en.html">BlinkGTK for Windows documentation</a>. macOS documentation is in preparation.</p>
 <h1 id="blinkgtk-accessibility-api-reference">BlinkGTK Accessibility API
 Reference</h1>
-<p><strong>Version</strong>: 1.2.8-build4<br />
+<p><strong>Version</strong>: 1.2.8-build5<br />
 <strong>Last updated</strong>: 2026-11-26<br />
 <strong>Language</strong>: English |</p>
 <p><a href="./accessibility-api-ja.html">日本語</a></p>
@@ -217,12 +217,34 @@ from AT-SPI even with no screen reader running</li>
 <code>FALSE</code></li>
 </ul>
 <p>These checks run automatically before every release.</p>
+<p><strong>Checked by reading with Orca (2026-12-23, Fedora 45, GNOME,
+Orca 51.2, measured with 1.2.8-build4)</strong></p>
+<ul>
+<li>When a page opens, Orca reads the page title. A heading is read as
+its text and level (for example, "見出しの文字列", "heading level 1"),
+followed by the paragraph</li>
+<li>Pages in vertical writing (<code>writing-mode: vertical-rl</code>)
+are read in the same order as horizontal ones: heading, then
+paragraph</li>
+<li>For ruby, only the base text is read ("漢字を読みます。"). The ruby
+text (<code>&lt;rt&gt;</code>) is not exposed on AT-SPI. The same page
+opened in Chromium 159 gives the same result, so this is how upstream
+Chromium exposes it</li>
+<li>Orca treats a BlinkGTK application like a Chromium-based application
+that is not a browser (such as an Electron app), so it switches to
+sticky focus mode ("Focus mode is sticky") when entering the page. In
+the Chromium browser it uses browse mode ("Browse mode"). In sticky
+focus mode, browse-mode commands such as reading with the arrow keys or
+jumping to headings with H do not work. The user can switch to browse
+mode with Orca's browse/focus mode toggle (Orca key + A by default), and
+can turn this automatic switching off with the "Automatic sticky focus
+mode for web applications" setting in Orca's preferences</li>
+<li>Reading Japanese needs a Japanese voice in the speech synthesizer.
+Fedora's default espeak-ng cannot read kanji, so we used OpenJTalk
+through speech-dispatcher for this check</li>
+</ul>
 <p><strong>Not checked</strong></p>
 <ul>
-<li>What Orca actually speaks. We checked what is exposed on AT-SPI, not
-Orca's speech output</li>
-<li>Reading ruby (<code>&lt;ruby&gt;</code>) and vertical-writing
-pages</li>
 <li>Calling <code>FALSE</code> after a screen reader or similar has
 already read the page structure. Chromium may keep the settings that
 assistive technology used, in which case it can stay on after

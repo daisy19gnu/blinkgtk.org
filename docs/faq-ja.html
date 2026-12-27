@@ -110,7 +110,7 @@
 </div><div class="card doc"><p class="platbar" data-platform="linux">この頁は <strong>Linux 版</strong> (BlinkGTK) の説明です。Windows をお使いの方は <a href="windows-getting-started-ja.html">BlinkGTK for Windows の文書</a>へ。macOS 版の文書は準備中です。</p>
 <h1 id="よくあるご質問">よくあるご質問</h1>
 <p><strong>作成者</strong>: BlinkGTK Project<br />
-<strong>バージョン</strong>: 1.2.8-build4</p>
+<strong>バージョン</strong>: 1.2.8-build5</p>
 <p>導入をご検討中の方から、実際に使い始めた方まで、よくいただくご質問をまとめました。</p>
 <p>ここに無いことは <a href="./troubleshooting-ja.html">困ったときは</a>
 をご覧いただくか、<br />
@@ -301,9 +301,13 @@ Wayland<br />
 id="どのディストリビューションで動きますか">どのディストリビューションで動きますか</h3>
 <p>RPM (Fedora 系) と DEB (Debian / Ubuntu 系)、それに tarball
 を配布しています。<br />
-tarball は展開したその場で動きますが、<strong>glibc 2.44 以上</strong>
-(Fedora 45 相当以降) が要ります。<br />
-お使いの版は <code>ldd --version</code> の 1
+どれも <strong>glibc 2.39 以上と GTK 4.18 以上</strong>
+が要ります。Fedora 44 以降・Debian 13・Ubuntu 26.04 LTS・<br />
+openSUSE Tumbleweed・Arch Linux で動きます (<a
+href="./installation/INSTALLATION-ja.html#動くディストリビューション">確かめた結果の表</a>)。<br />
+RPM は Fedora 45 用です。Fedora 44 では tarball を使ってください。<br />
+Ubuntu 24.04 LTS は GTK が 4.14 なので動きません。<br />
+お使いの glibc の版は <code>ldd --version</code> の 1
 行目で確かめられます。これより古い glibc では<br />
 <code>GLIBC_x.xx not found</code> と出て起動しません。</p>
 <p>Windows 向けには BlinkGTK for Windows を別に配布しています<br />

@@ -138,12 +138,14 @@ BlinkGTK と Chromium ランタイムのみ</strong>であり、GTK4・glibc・G
 <h3 id="22-glibc-バージョン-最重要の下限制約">2.2 glibc バージョン
 (最重要の下限制約)</h3>
 <ul>
-<li>BlinkGTK バイナリは静的リンクではなく、<strong>ビルド環境の glibc
-に依存</strong>します。ビルド環境より古い glibc のシステムでは
-<code>GLIBC_x.xx not found</code> エラーで起動しません。</li>
-<li>目安: ビルド環境 (Fedora 45 世代)
-と同世代以降のディストリビューション。古い長期サポート版 (例: 数年前の
-enterprise 系) では動作しない可能性が高いです。</li>
+<li>BlinkGTK のバイナリは glibc を静的リンクしていません。ホストに
+<strong>glibc 2.39 以上</strong>が要ります。それより古いシステムでは
+<code>GLIBC_x.xx not found</code> と出て起動しません。</li>
+<li>自分のアプリの実行ファイルは、<strong>ビルドした環境の
+glibc</strong>
+も条件になります。新しいディストリビューションでビルドすると、BlinkGTK
+より高い版を求めることがあります。古い環境にも配るなら、Debian 13
+など古めの環境でビルドしてください。</li>
 <li>確認方法:
 <pre><code>ldd --version          # ホストの glibc バージョン
 ldd ./libblinkgtk-0.1.so.0.0.0 | grep &quot;not found&quot;   # 欠落依存の列挙</code></pre>
@@ -155,7 +157,7 @@ ldd ./libblinkgtk-0.1.so.0.0.0 | grep &quot;not found&quot;   # 欠落依存の�
 <ul>
 <li>BlinkGTK は<strong>システムの GTK4</strong>
 に対してビルドされています。ポータブル版に GTK4 は同梱されず、ホストに
-GTK4 (4.18 以上、検証済みは 4.22 世代) が必要です。</li>
+GTK4 (4.18 以上) が必要です。</li>
 <li>GTK テーマ・アイコン・IME (ibus/fcitx)
 もホスト側の構成に従います。ホストに日本語 IME
 がなければポータブル版でも日本語入力はできません。</li>
@@ -244,13 +246,13 @@ href="./ENGINE_COMPARISON_DETAILED-ja.html#配布物の大きさ">エンジン�
 </tr>
 <tr>
 <td>glibc</td>
-<td>ビルド環境世代以降</td>
+<td>2.39 以上 (アプリの実行ファイルが求める版も確かめる)</td>
 <td><code>ldd --version</code> /
 <code>ldd ... | grep "not found"</code></td>
 </tr>
 <tr>
 <td>GTK4</td>
-<td>4.18+ (システム)</td>
+<td>4.18 以上 (システム)</td>
 <td><code>pkg-config --modversion gtk4</code></td>
 </tr>
 <tr>

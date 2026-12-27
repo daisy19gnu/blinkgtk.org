@@ -1,7 +1,7 @@
 # BlinkWebView ウィジェット
 
 **作成者**: BlinkGTK Project
-**バージョン**: 1.2.8-build4
+**バージョン**: 1.2.8-build5
 
 `BlinkWebView` は、Chromium/Blink のレンダリング結果を表示する GTK4 ウィジェットです。
 GtkWidget を継承しているので、他の GTK ウィジェットと同じように扱えます —

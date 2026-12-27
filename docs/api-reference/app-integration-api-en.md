@@ -1,6 +1,6 @@
 # BlinkGTK Application Integration API Reference — Custom Schemes, Messaging, Script Injection
 
-**Version**: 1.2.8-build4
+**Version**: 1.2.8-build5
 **Last updated**: 2026-07-30
 
 [日本語](./app-integration-api-ja.md)
