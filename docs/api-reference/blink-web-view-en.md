@@ -1,7 +1,7 @@
 # The BlinkWebView widget
 
 **Author**: BlinkGTK Project
-**Version**: 1.2.8-build5
+**Version**: 1.2.8-build6
 
 `BlinkWebView` is the GTK4 widget that displays what Chromium/Blink renders.
 It derives from GtkWidget, so you handle it like any other GTK widget — put it

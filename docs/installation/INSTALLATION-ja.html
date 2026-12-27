@@ -200,7 +200,7 @@ runtime パッケージの <strong>private
 が動きます。<br />
 主なディストリビューションのコンテナで、tarball
 を展開して頁を表示できるかを確かめた結果です<br />
-(2026-12-27 に 1.2.8-build5 の tarball で実測。表示は手元の Wayland
+(2026-12-28 に 1.2.8-build6 の tarball で実測。表示は手元の Wayland
 の画面)。</p>
 <table>
 <thead>
@@ -444,11 +444,11 @@ Releases に<br />
 <p>リポジトリを登録せず、ダウンロードした RPM を直接入れる場合。</p>
 <div class="sourceCode" id="cb9"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># runtime のみ（アプリ実行）</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install ./blinkgtk-release-<span class="pp">*</span>.noarch.rpm ./blinkgtk-bin-1.2.8-build5.fc45.x86_64.rpm</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install ./blinkgtk-release-<span class="pp">*</span>.noarch.rpm ./blinkgtk-bin-1.2.8-build6.fc45.x86_64.rpm</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="co"># 開発する場合は devel + gir も</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install ./blinkgtk-bin-devel-1.2.8-build5.fc45.x86_64.rpm <span class="dt">\</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                 ./blinkgtk-bin-gir-1.2.8-build5.fc45.x86_64.rpm</span></code></pre></div>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> dnf install ./blinkgtk-bin-devel-1.2.8-build6.fc45.x86_64.rpm <span class="dt">\</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>                 ./blinkgtk-bin-gir-1.2.8-build6.fc45.x86_64.rpm</span></code></pre></div>
 <h3 id="debian--ubuntudeb">Debian / Ubuntu（DEB）</h3>
 <p>Debian 13 以降・Ubuntu 26.04 LTS 以降で使えます。Ubuntu 24.04 LTS
 では GTK 4 の版が足りないため、<code>apt</code>
@@ -477,18 +477,18 @@ OS
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 update</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install apt</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">apt</span> <span class="at">--version</span>                                                              <span class="co"># 修正版になったか確かめる</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build5-1_amd64.deb        <span class="co"># runtime</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-dev_1.2.8-build5-1_amd64.deb      <span class="co"># devel</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./gir1.2-blinkgtk-0.1_1.2.8-build5-1_amd64.deb   <span class="co"># Python・GJS から使うとき</span></span></code></pre></div>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-0_1.2.8-build6-1_amd64.deb        <span class="co"># runtime</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./libblinkgtk-0.1-dev_1.2.8-build6-1_amd64.deb      <span class="co"># devel</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./gir1.2-blinkgtk-0.1_1.2.8-build6-1_amd64.deb   <span class="co"># Python・GJS から使うとき</span></span></code></pre></div>
 <p><strong>Ubuntu: 2026-11-05 の時点で、APT
 の修正版は出ていません。</strong>
 修正版が出るまでは、依存するパッケージを取得するコマンドのたびに、自動の再試行を無効にしてください
 (<code>-o</code> の指定は、そのコマンド 1 回にだけ当たります)。</p>
 <div class="sourceCode" id="cb11"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 update</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-0_1.2.8-build5-1_amd64.deb     <span class="co"># runtime</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-dev_1.2.8-build5-1_amd64.deb   <span class="co"># devel</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./gir1.2-blinkgtk-0.1_1.2.8-build5-1_amd64.deb   <span class="co"># Python・GJS から使うとき</span></span></code></pre></div>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-0_1.2.8-build6-1_amd64.deb     <span class="co"># runtime</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./libblinkgtk-0.1-dev_1.2.8-build6-1_amd64.deb   <span class="co"># devel</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt <span class="at">-o</span> Acquire::Retries=0 install ./gir1.2-blinkgtk-0.1_1.2.8-build6-1_amd64.deb   <span class="co"># Python・GJS から使うとき</span></span></code></pre></div>
 <p>Ubuntu の修正版が出たら、上の Debian と同じく、再試行を無効にしたまま
 APT を修正版に更新し、<code>apt --version</code>
 で確かめてから、通常のコマンドに戻してください。修正版の版数は <a
@@ -501,11 +501,11 @@ href="https://security-tracker.debian.org/tracker/CVE-2026-109518">Debian
 レイアウト（<code>usr/lib64/...</code>）です。root（<code>/</code>）に展開します。</p>
 <div class="sourceCode" id="cb12"><pre
 class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># runtime (どのディストリビューションでも同じファイル)</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar xzf blinkgtk-1.2.8-build5-linux-x86_64.tar.gz <span class="at">-C</span> / <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar xzf blinkgtk-1.2.8-build6-linux-x86_64.tar.gz <span class="at">-C</span> / <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span></span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> ldconfig                                    <span class="co"># ld.so.conf.d を反映</span></span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="co"># devel（BlinkGTK を組み込むアプリを開発するときのみ）</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar xzf blinkgtk-devel-1.2.8-build5-linux-x86_64.tar.gz <span class="at">-C</span> / <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span></span></code></pre></div>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> tar xzf blinkgtk-devel-1.2.8-build6-linux-x86_64.tar.gz <span class="at">-C</span> / <span class="at">--no-same-owner</span> <span class="at">--keep-directory-symlink</span></span></code></pre></div>
 <p><code>ldconfig</code> は runtime に含まれる
 <code>/etc/ld.so.conf.d/blinkgtk-0.1.conf</code><br />
 （private ディレクトリを検索パスに追加）を反映するために実行します。</p>

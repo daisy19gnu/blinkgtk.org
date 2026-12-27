@@ -1,7 +1,7 @@
 # BlinkGTK 環境変数リファレンス
 
 **作成者**: BlinkGTK Project
-**最終更新**: 2026-11-18 (BlinkGTK 1.2.8-build5 / Chromium 159.0.8154.112)
+**最終更新**: 2026-11-18 (BlinkGTK 1.2.8-build6 / Chromium 159.0.8154.112)
 
 API リファレンスマニュアルの第 9 章 (環境変数) にあたる文書です。BlinkGTK が読む環境変数は、すべてこの一覧に載せています。ここに無い名前は BlinkGTK では使われません。
 

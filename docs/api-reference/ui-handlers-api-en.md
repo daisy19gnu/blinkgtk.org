@@ -1,6 +1,6 @@
 # BlinkGTK UI Handlers API Reference — Dialogs, File Chooser, Certificate Errors
 
-**Version**: 1.2.8-build5
+**Version**: 1.2.8-build6
 **Last updated**: 2026-07-30
 **Language**: English |
 

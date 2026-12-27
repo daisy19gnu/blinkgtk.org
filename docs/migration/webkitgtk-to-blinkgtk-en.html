@@ -571,24 +571,49 @@ Chrome DevTools, including remote debugging<br />
 </ol>
 <h2 id="what-webkitgtk-has-that-blinkgtk-does-not-yet">What WebKitGTK
 has that BlinkGTK does not (yet)</h2>
-<p>Being honest here. The following currently have no equivalent:</p>
+<p>BlinkGTK 1.2.8 does not have the following features.</p>
+<p><strong>Display and page control</strong></p>
 <ul>
-<li><strong>WebExtensions</strong> (in-WebProcess extension
-mechanism)</li>
-<li><strong>From the direct control of WebKitWebContext /
-WebKitNetworkSession: proxy settings<br />
-and clearing the cache</strong> — there is no API for these. You can,
-however, choose where data is<br />
-kept (<code>--user-data-dir</code>, <code>BLINKGTK_PROFILE_DIR</code>,
-or per view <code>blink_web_view_new_with_profile()</code>),<br />
-and cookies are handled with <code>blink_web_view_get_cookies()</code>,
-<code>blink_web_view_set_cookie()</code> and<br />
-<code>blink_web_view_delete_all_cookies()</code></li>
-<li><strong>Printing</strong> — no print dialog. Writing a PDF file is
-available since 1.2.3-build2
-(<code>blink_web_view_print_to_pdf_with_options()</code>)</li>
-<li><strong>Editing commands</strong>
-(<code>webkit_web_view_execute_editing_command()</code> equivalent)</li>
+<li>A list of the back/forward history, and saving and restoring it
+(going back and forward works)</li>
+<li>"Match n of m" for find in page (searching and highlighting
+work)</li>
+<li>Reading the selected text and being told when the selection changes
+(for a context menu, use
+<code>blink_context_menu_get_selected_text()</code>)</li>
+<li>Editing commands (an equivalent of
+<code>webkit_web_view_execute_editing_command()</code>)</li>
+<li>A print dialog (you can write a PDF with
+<code>blink_web_view_print_to_pdf_with_options()</code>)</li>
+<li>Color and date choosers (a date can be typed with the keyboard)</li>
+</ul>
+<p><strong>Notifications to the application</strong></p>
+<ul>
+<li>The target of the link under the pointer</li>
+<li>A page calling <code>window.close()</code></li>
+<li>Console output (the counterpart of
+<code>webkit_settings_set_enable_write_console_messages_to_stdout()</code>
+is the environment variable <code>BLINKGTK_CONSOLE_STDOUT</code>)</li>
+<li>A crash of the rendering process (the page is reloaded
+automatically, but the application is not told)</li>
+<li>The site icon</li>
+<li>The origin that sent a message received with
+<code>message-received</code></li>
+</ul>
+<p><strong>Network and data</strong></p>
+<ul>
+<li>Setting a proxy</li>
+<li>Clearing the cache, localStorage and IndexedDB (cookies can be
+cleared with <code>blink_web_view_delete_all_cookies()</code>)</li>
+<li>A view that keeps no browsing records (the data location can be
+separated per view with
+<code>blink_web_view_new_with_profile()</code>)</li>
+<li>The certificate of the page being shown</li>
+</ul>
+<p><strong>Other</strong></p>
+<ul>
+<li>Muting audio, and knowing whether audio is playing</li>
+<li>WebExtensions</li>
 </ul>
 <p>If any of these block your migration, please tell us at<br />
 <a href="https://github.com/daisy19gnu/blinkgtk-dist/issues">bug reports

@@ -1,6 +1,6 @@
 # BlinkGTK Accessibility API Reference
 
-**Version**: 1.2.8-build5
+**Version**: 1.2.8-build6
 **Last updated**: 2026-11-26
 **Language**: English |
 

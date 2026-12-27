@@ -560,23 +560,47 @@ href="../api-reference/devtools-api-ja.html">DevTools API</a>)</li>
 </ol>
 <h2 id="webkitgtk-にあって-blinkgtk-に-まだ-無いもの">WebKitGTK にあって
 BlinkGTK に (まだ) 無いもの</h2>
-<p>正直に書きます。以下は現時点で相当機能がありません。</p>
+<p>次の機能は、今の BlinkGTK (1.2.8) にはありません。</p>
+<p><strong>表示とページの操作</strong></p>
 <ul>
-<li><strong>WebExtensions</strong> (WebProcess 内拡張の仕組み)</li>
-<li><strong>WebKitWebContext / WebKitNetworkSession
-相当の直接操作のうち、プロキシ設定と<br />
-キャッシュの消去</strong> — API
-で行う手段はありません。なお、データの置き場は指定できます<br />
-(<code>--user-data-dir</code>・<code>BLINKGTK_PROFILE_DIR</code>、ビューごとなら
-<code>blink_web_view_new_with_profile()</code>)。<br />
-Cookie は
-<code>blink_web_view_get_cookies()</code>・<code>blink_web_view_set_cookie()</code>・<br />
-<code>blink_web_view_delete_all_cookies()</code> で扱えます</li>
-<li><strong>印刷</strong> — 印刷ダイアログは無い。PDF
-ファイルへの書き出しは 1.2.3-build2 から
-(<code>blink_web_view_print_to_pdf_with_options()</code>)</li>
-<li><strong>編集コマンド</strong>
-(<code>webkit_web_view_execute_editing_command()</code> 相当)</li>
+<li>戻る・進むの履歴の一覧、履歴の保存と復元
+(戻る・進むそのものは使えます)</li>
+<li>ページ内検索の「何件中何件目」(検索と強調表示は使えます)</li>
+<li>選んだ文字の取得と、選択が変わったときの通知 (右クリックのときは
+<code>blink_context_menu_get_selected_text()</code> で取れます)</li>
+<li>編集コマンド (<code>webkit_web_view_execute_editing_command()</code>
+に当たるもの)</li>
+<li>印刷ダイアログ (PDF への書き出しは
+<code>blink_web_view_print_to_pdf_with_options()</code> で使えます)</li>
+<li>色と日付の選択画面 (日付はキーボードで入力できます)</li>
+</ul>
+<p><strong>アプリへの通知</strong></p>
+<ul>
+<li>リンクにポインタを乗せたときの行き先</li>
+<li>ページが <code>window.close()</code> を呼んだこと</li>
+<li>コンソールの出力
+(<code>webkit_settings_set_enable_write_console_messages_to_stdout()</code>
+に当たる設定は、環境変数 <code>BLINKGTK_CONSOLE_STDOUT</code> です)</li>
+<li>描画プロセスの異常終了
+(自動で読み込み直しますが、アプリには知らせません)</li>
+<li>サイトのアイコン</li>
+<li><code>message-received</code>
+で受け取るメッセージの、送り元のオリジン</li>
+</ul>
+<p><strong>通信とデータ</strong></p>
+<ul>
+<li>プロキシの指定</li>
+<li>キャッシュ・localStorage・IndexedDB の消去 (Cookie は
+<code>blink_web_view_delete_all_cookies()</code> で消せます)</li>
+<li>閲覧の記録を残さないビュー (データの置き場は
+<code>blink_web_view_new_with_profile()</code>
+でビューごとに分けられます)</li>
+<li>表示中のページの証明書</li>
+</ul>
+<p><strong>そのほか</strong></p>
+<ul>
+<li>音を消すことと、音が鳴っているかを知ること</li>
+<li>WebExtensions (拡張機能)</li>
 </ul>
 <p>これらが移行の妨げになる場合は、<br />
 <a

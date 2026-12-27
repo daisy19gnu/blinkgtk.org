@@ -1,6 +1,6 @@
 # BlinkGTK Find-in-Page and Zoom API Reference
 
-**Version**: 1.2.8-build5
+**Version**: 1.2.8-build6
 **Last updated**: 2026-07-29
 **Language**: English |
 

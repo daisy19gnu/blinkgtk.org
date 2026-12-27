@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>BlinkGTK 1.2.8-build5 リリースノート — BlinkGTK (Linux
+  <title>BlinkGTK 1.2.8-build6 リリースノート — BlinkGTK (Linux
 版)</title>
   <style>
     code{white-space: pre-wrap;}
@@ -24,11 +24,11 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="docs.css" />
-<meta name="description" content="リリース日: 2026-12-27 / Chromium: 159.0.8154.112 / 言語: 日本語 | English">
+<meta name="description" content="リリース日: 2026-12-28 / Chromium: 159.0.8154.112 / 言語: 日本語 | English">
 <link rel="canonical" href="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK 1.2.8-build5 リリースノート — BlinkGTK (Linux 版)">
-<meta property="og:description" content="リリース日: 2026-12-27 / Chromium: 159.0.8154.112 / 言語: 日本語 | English">
+<meta property="og:title" content="BlinkGTK 1.2.8-build6 リリースノート — BlinkGTK (Linux 版)">
+<meta property="og:description" content="リリース日: 2026-12-28 / Chromium: 159.0.8154.112 / 言語: 日本語 | English">
 <meta property="og:url" content="https://blinkgtk.org/docs/RELEASE_NOTES-1.2.8-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -44,11 +44,33 @@
   <a href="../index.html">BlinkGTK</a> ·
   <span class="langsw"><strong>日本語</strong> / <a href="RELEASE_NOTES-1.2.8-en.html" hreflang="en" lang="en">English</a></span>
 </div><div class="card doc"><p class="platbar" data-platform="linux">この頁は <strong>Linux 版</strong> (BlinkGTK) の説明です。Windows をお使いの方は <a href="windows-getting-started-ja.html">BlinkGTK for Windows の文書</a>へ。macOS 版の文書は準備中です。</p>
-<h1 id="blinkgtk-128-build5-リリースノート">BlinkGTK 1.2.8-build5
+<h1 id="blinkgtk-128-build6-リリースノート">BlinkGTK 1.2.8-build6
 リリースノート</h1>
-<p><strong>リリース日</strong>: 2026-12-27 / <strong>Chromium</strong>:
+<p><strong>リリース日</strong>: 2026-12-28 / <strong>Chromium</strong>:
 159.0.8154.112 / 言語: 日本語 | <a
 href="RELEASE_NOTES-1.2.8-en.html">English</a></p>
+<h2 id="build6-選択のメニューと別サイトの-iframe-の修正">build6:
+選択のメニューと、別サイトの iframe の修正</h2>
+<p>ページの普通の操作でアプリが異常終了する問題を直しました。build5
+までをお使いの方は、build6 へ更新してください。<br />
+Chromium の版 (159.0.8154.112) と公開 API は build5
+と同じで、アプリを作り直す必要はありません。</p>
+<ul>
+<li><strong><code>&lt;select&gt;</code> のメニュー</strong>:
+開くとアプリが異常終了していたのを直しました。メニューは GTK
+のテーマの見た目で開き、マウスでもキー (↑・↓・Enter・Esc)
+でも選べます。</li>
+<li><strong>色と日付の入力欄</strong>:
+<code>&lt;input type="color"&gt;</code> と
+<code>&lt;input type="date"&gt;</code>
+で選択画面を開くと、アプリが異常終了していたのを直しました。選択画面はまだ表示されません。日付はキーボードで入力できます。</li>
+<li><strong>別サイトの iframe</strong>: 別のサイトの内容を表示する
+iframe
+に、クリック・ホイール・キー・文字の入力が届かなかったのを直しました。日本語入力も使えます。</li>
+<li><strong>入力欄のフォーカス</strong>:
+アプリのウィジェットがフォーカスを得たときに、ページにも伝えるようにしました。<code>autofocus</code>
+の付いた入力欄には、クリックする前からカーソルが入ります。</li>
+</ul>
 <h2 id="build5-セキュリティ更新">build5: セキュリティ更新</h2>
 <p>Chromium <strong>159.0.8154.112</strong> に更新し、Chromium
 のセキュリティ修正 <strong>252 件</strong> (Critical 23、High

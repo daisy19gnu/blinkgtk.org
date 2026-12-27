@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Author | BlinkGTK Project |
-| Target version | BlinkGTK 1.2.8-build5 (Chromium 159.0.8154.112) |
+| Target version | BlinkGTK 1.2.8-build6 (Chromium 159.0.8154.112) |
 | Scope | A manual for developers who embed BlinkGTK in their applications. It includes what was learned running an EPUB reader built on BlinkGTK in production |
 
 The meaning and behaviour of the API are defined by the public header

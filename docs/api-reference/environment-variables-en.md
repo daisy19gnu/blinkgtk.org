@@ -1,7 +1,7 @@
 # BlinkGTK Environment Variables Reference
 
 **Author**: BlinkGTK Project
-**Last updated**: 2026-11-18 (BlinkGTK 1.2.8-build5 / Chromium 159.0.8154.112)
+**Last updated**: 2026-11-18 (BlinkGTK 1.2.8-build6 / Chromium 159.0.8154.112)
 
 This document is Chapter 9 (Environment Variables) of the API Reference Manual. Every environment variable BlinkGTK reads is listed here; a name that is not here is not used by BlinkGTK.
 

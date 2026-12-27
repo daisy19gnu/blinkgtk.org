@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | 作成者 | BlinkGTK Project |
-| 対象バージョン | BlinkGTK 1.2.8-build5 (Chromium 159.0.8154.112) |
+| 対象バージョン | BlinkGTK 1.2.8-build6 (Chromium 159.0.8154.112) |
 | 位置づけ | BlinkGTK を組み込むアプリを作る方向けのマニュアル。BlinkGTK を組み込んだ EPUB リーダーの運用で得た知見を含む |
 
 API の意味と動作は、公開ヘッダ `blink_gtk/blink_gtk.h` の記述が定めるものに従う。この章と食い違う場合はヘッダの記述を優先する。
