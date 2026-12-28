@@ -56,8 +56,29 @@ with the headers and libraries from the new devel ZIP (compatibility
 with the previous <code>blinkgtk.dll</code> was not checked).</li>
 </ol>
 <p>Notes for each version:</p>
+<p><strong>From 1.2.8-build5 to 1.2.8-build6</strong> (a bug-fix
+release; please move to build6. Chromium and its security fixes are the
+same as in build5):</p>
+<ul>
+<li><strong>Fixed: opening a <code>&lt;select&gt;</code> list made the
+application stop responding.</strong> The list now opens as a GTK menu,
+and you can choose with the keyboard or the mouse.</li>
+<li><strong>Fixed: opening the color or date chooser made the
+application stop responding.</strong> The chooser itself does not
+appear.</li>
+<li><strong>Mouse and keyboard input now reaches an iframe from another
+site.</strong> You can type (including Japanese) even when your first
+click is inside the iframe.</li>
+<li><strong>Fixed: at 125% display scaling the page was drawn at 100%
+after loading, so clicks landed away from what you saw.</strong> We
+confirmed this in build5. We did not check earlier versions. If you
+adjusted click coordinates or CSS sizes to avoid this problem, remove
+the adjustment.</li>
+<li><strong>The public API is unchanged</strong> (163 entry
+points).</li>
+</ul>
 <p><strong>From 1.2.8-build3 to 1.2.8-build5</strong> (a security
-update; please move to build5. There is no build4 for Windows):</p>
+update; now move to build6, above. There is no build4 for Windows):</p>
 <ul>
 <li><strong>Chromium is updated from 159.0.8154.58 to
 159.0.8154.112.</strong> This includes the 252 security fixes Google has
@@ -90,9 +111,9 @@ makes the program end abnormally.</strong></li>
 abnormally.</strong></li>
 <li><strong>Known problem:</strong> Opening a
 <code>&lt;select&gt;</code> list, or the color or date chooser, makes
-the application stop responding (1.2.8-build5).</li>
+the application stop responding (1.2.8-build5; fixed in build6).</li>
 <li><strong>Known problem:</strong> Mouse and keyboard input does not
-reach an iframe from another site (1.2.8-build5).</li>
+reach an iframe from another site (1.2.8-build5; fixed in build6).</li>
 <li><strong>Reuse of drawing work when only part of a page changes is
 now on by default.</strong> On the partial-update page of the upstream
 benchmark kit, measured on Windows, the CPU time of all processes was
@@ -405,6 +426,10 @@ termination</td>
 <tr>
 <td>2026-12-28</td>
 <td>Added two known problems</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>Added the section for 1.2.8-build6</td>
 </tr>
 </tbody>
 </table>

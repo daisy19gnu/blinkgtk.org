@@ -24,11 +24,11 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="docs.css" />
-<meta name="description" content="1.2.8-build3 から 1.2.8-build5 へ上げる場合 (セキュリティ更新です。build5 へ上げてください。Windows 版では build4 を出していません):">
+<meta name="description" content="1.2.8-build5 から 1.2.8-build6 へ上げる場合 (不具合の修正版です。build6 へ上げてください。Chromium とセキュリティ修正は build5 と同じです):">
 <link rel="canonical" href="https://blinkgtk.org/docs/windows-upgrade-notes-ja.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="BlinkGTK for Windows — 前の版から上げる方 — BlinkGTK (Windows 版)">
-<meta property="og:description" content="1.2.8-build3 から 1.2.8-build5 へ上げる場合 (セキュリティ更新です。build5 へ上げてください。Windows 版では build4 を出していません):">
+<meta property="og:description" content="1.2.8-build5 から 1.2.8-build6 へ上げる場合 (不具合の修正版です。build6 へ上げてください。Chromium とセキュリティ修正は build5 と同じです):">
 <meta property="og:url" content="https://blinkgtk.org/docs/windows-upgrade-notes-ja.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -55,9 +55,29 @@
 <code>blinkgtk.dll</code> との互換は確かめていません)。</li>
 </ol>
 <p>版ごとの注意は、次のとおりです。</p>
+<p><strong>1.2.8-build5 から 1.2.8-build6 へ上げる場合</strong>
+(不具合の修正版です。build6 へ上げてください。Chromium
+とセキュリティ修正は build5 と同じです):</p>
+<ul>
+<li><strong><code>&lt;select&gt;</code>
+の一覧を開くとアプリが応答しなくなる不具合を直しました。</strong> 一覧は
+GTK のメニューとして開き、キーボードとマウスで選べます。</li>
+<li><strong>色・日付の選択画面を開こうとするとアプリが応答しなくなる不具合を直しました。</strong>
+ただし、選択画面は出ません。</li>
+<li><strong>別のサイトの iframe
+に、マウスとキーボードの入力が届くようにしました。</strong>
+最初のクリックが iframe の中でも、文字 (日本語を含む)
+を入力できます。</li>
+<li><strong>画面の拡大率 125%
+で、ページが読み込みの後に等倍で描かれ、クリックの位置が見えている位置からずれる不具合を直しました。</strong>
+build5 で確認した不具合です。build5
+より前の版は確かめていません。この不具合を避けるために、クリックの座標や
+CSS の大きさを調整していた場合は、その調整を外してください。</li>
+<li><strong>公開 API は変わっていません</strong> (163 件)。</li>
+</ul>
 <p><strong>1.2.8-build3 から 1.2.8-build5 へ上げる場合</strong>
-(セキュリティ更新です。build5 へ上げてください。Windows 版では build4
-を出していません):</p>
+(セキュリティ更新です。今は、上の build6 へ上げてください。Windows
+版では build4 を出していません):</p>
 <ul>
 <li><strong>Chromium を 159.0.8154.58 から 159.0.8154.112
 に更新しました。</strong> Google が公式に発表したセキュリティ修正 252 件
@@ -86,9 +106,10 @@ href="https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-de
 などのシグナルの処理の中でウィンドウを閉じると異常終了する問題を直しました。</strong></li>
 <li><strong>既知の不具合:</strong> <code>&lt;select&gt;</code>
 の一覧や、色・日付の選択画面を開くと、アプリが応答しなくなります
-(1.2.8-build5)。</li>
+(1.2.8-build5。build6 で直しました)。</li>
 <li><strong>既知の不具合:</strong> 別のサイトの iframe
-には、マウスとキーボードの入力が届きません (1.2.8-build5)。</li>
+には、マウスとキーボードの入力が届きません (1.2.8-build5。build6
+で直しました)。</li>
 <li><strong>ページの一部だけが変わるときに、描画の準備を使い回す処理が、既定で有効になりました。</strong>
 本体の計測キットの部分更新の頁を Windows で測ると、全プロセスの CPU
 時間が、無効にした場合より約 10% (既定の経路) から約 13%
@@ -384,6 +405,10 @@ href="windows-test-results-ja.html">検査の結果</a> にあります。</p>
 <tr>
 <td>2026-12-28</td>
 <td>既知の不具合 2 件を足した</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>1.2.8-build6 の項を足した</td>
 </tr>
 </tbody>
 </table>

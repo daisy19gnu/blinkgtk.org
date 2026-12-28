@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>BlinkGTK for Windows — Test results (v1.2.8-build5) — BlinkGTK
+  <title>BlinkGTK for Windows — Test results (v1.2.8-build6) — BlinkGTK
 (Windows)</title>
   <style>
     code{white-space: pre-wrap;}
@@ -24,11 +24,11 @@
     .display.math{display: block; text-align: center; margin: 0.5rem auto;}
   </style>
   <link rel="stylesheet" href="docs.css" />
-<meta name="description" content="This page states how far we checked v1.2.8-build5, with the conditions. The entry page (Getting started) carries only the main points.">
+<meta name="description" content="This page states how far we checked v1.2.8-build6, with the conditions. The entry page (Getting started) carries only the main points.">
 <link rel="canonical" href="https://blinkgtk.org/docs/windows-test-results-en.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="BlinkGTK for Windows — Test results (v1.2.8-build5) — BlinkGTK (Windows)">
-<meta property="og:description" content="This page states how far we checked v1.2.8-build5, with the conditions. The entry page (Getting started) carries only the main points.">
+<meta property="og:title" content="BlinkGTK for Windows — Test results (v1.2.8-build6) — BlinkGTK (Windows)">
+<meta property="og:description" content="This page states how far we checked v1.2.8-build6, with the conditions. The entry page (Getting started) carries only the main points.">
 <meta property="og:url" content="https://blinkgtk.org/docs/windows-test-results-en.html">
 <meta property="og:site_name" content="BlinkGTK">
 <meta property="og:image" content="https://blinkgtk.org/assets/gallery/g1-kusamakura-ch2-v4.png">
@@ -44,18 +44,18 @@
   <a href="../index.html">BlinkGTK</a> ·
   <span class="langsw"><a href="windows-test-results-ja.html" hreflang="ja" lang="ja">日本語</a> / <strong>English</strong></span>
 </div><div class="card doc"><p class="platbar" data-platform="windows">This page is for <strong>Windows</strong> (BlinkGTK for Windows). On Linux, see the <a href="index.html">Linux documentation</a>. macOS documentation is in preparation.</p>
-<h1 id="blinkgtk-for-windows--test-results-v128-build5">BlinkGTK for
-Windows — Test results (v1.2.8-build5)</h1>
-<p>This page states how far we checked v1.2.8-build5, with the
+<h1 id="blinkgtk-for-windows--test-results-v128-build6">BlinkGTK for
+Windows — Test results (v1.2.8-build6)</h1>
+<p>This page states how far we checked v1.2.8-build6, with the
 conditions. The entry page (<a
 href="windows-getting-started-en.html">Getting started</a>) carries only
 the main points.</p>
 <h2 id="1-post-build-checks">1. Post-build checks</h2>
-<p>This page describes <strong>v1.2.8-build5</strong> (Chromium
+<p>This page describes <strong>v1.2.8-build6</strong> (Chromium
 159.0.8154.112). We built it on the Windows 11 build 26300 host on
-2026-12-27 and ran our post-build checks on the final build: 27 items,
-including the preparation and build-confirmation items. All 27 were as
-expected (finished 2026-12-28).</p>
+2026-12-28 and ran our post-build checks on the final build: 28 items,
+including the preparation and build-confirmation items. All 28 were as
+expected.</p>
 <p>They cover:</p>
 <ul>
 <li>calls to 69 of the 163 public API entry points</li>
@@ -67,28 +67,34 @@ shutdown</li>
 <li>the environment variable
 <code>BLINKGTK_PAINT_FOREGROUND_CACHE</code> reaching the sandboxed
 renderer process</li>
+<li>the application staying responsive after opening a
+<code>&lt;select&gt;</code>, color or date field, and choosing a
+<code>&lt;select&gt;</code> item with the keyboard</li>
+<li>clicks, typing and the wheel reaching an iframe from another site
+(including typing when the first click is inside the iframe)</li>
 <li>input (mouse, keyboard, Japanese input, context menu, dropping onto
 a page from outside, touch and JIS keyboard keys)</li>
-<li>display scaling and two views in one window</li>
+<li>display scaling (including that the page is drawn larger by the
+scale factor) and two views in one window</li>
 </ul>
+<p>After the final build we added checks for choosing a
+<code>&lt;select&gt;</code> item with the mouse and typing Japanese into
+an iframe from another site; both passed on the same build.</p>
 <p>We measured at 125% display scaling only. 150% and 200% were not
 measured for this version.</p>
 <p>These checks used the executable and libraries in the build
 directory, not the finished ZIP. The portable ZIP was also unpacked and
 run on its own, with no DLLs loaded from the build tree.</p>
-<p><strong>Known problems</strong>:</p>
+<p><strong>Known limits</strong>:</p>
 <ul>
-<li><strong>Opening a <code>&lt;select&gt;</code> list, or the color or
-date chooser, makes the application stop responding</strong>
-(1.2.8-build5).</li>
-<li><strong>Mouse and keyboard input does not reach an iframe from
-another site</strong> (1.2.8-build5).</li>
+<li><strong>The color and date choosers do not appear</strong>
+(1.2.8-build6).</li>
+<li>If a program calls <code>blink_gtk_init()</code> and then returns
+from <code>main()</code> without running the main loop and without
+calling <code>blink_gtk_shutdown()</code>, it ends abnormally (this also
+happens with build3). Call <code>blink_gtk_shutdown()</code> before
+exiting.</li>
 </ul>
-<p><strong>Known limit</strong>: if a program calls
-<code>blink_gtk_init()</code> and then returns from <code>main()</code>
-without running the main loop and without calling
-<code>blink_gtk_shutdown()</code>, it ends abnormally (this also happens
-with build3). Call <code>blink_gtk_shutdown()</code> before exiting.</p>
 <h2 id="2-calls-to-the-public-api">2. Calls to the public API</h2>
 <ul>
 <li>How we count: from the public header we take the function names,
@@ -97,7 +103,7 @@ leaving out the declarations that disappear on Windows (inside
 export table of <code>blinkgtk.dll</code>. That gives
 <strong>163</strong>.</li>
 <li>We called and confirmed <strong>69 functions (42%)</strong>
-(measured on 2026-12-28 with 1.2.8-build5; all items of the check
+(measured on 2026-12-28 with 1.2.8-build6; all items of the check
 passed).</li>
 <li>The other 94 do not mean "broken"; they are not yet part of the
 automatic check. The list of the 94 names is the same as for build3 and
@@ -110,17 +116,15 @@ WebGL2, WebGPU</h2>
 <p>We measured WebGL, WebGL2 and WebGPU on the default path and on the
 experimental <code>BLINKGTK_WIN_GPU_PATH=vulkan</code>. These
 measurements were made with <strong>1.2.8-build3</strong> and were not
-repeated for build5. The conditions and the table of results are on <a
-href="windows-gpu-webgl-webgpu-en.html">WebGL, WebGL2 and WebGPU
+repeated for build5 or build6. The conditions and the table of results
+are on <a href="windows-gpu-webgl-webgpu-en.html">WebGL, WebGL2 and WebGPU
 measurements</a>.</p>
 <h2 id="4-using-python-and-net-host-launcher">4. Using Python and .NET
 (host launcher)</h2>
-<p>On 2026-12-28 we unpacked the published 1.2.8-build5 ZIP and ran our
-check (<code>blinkgtk-win-host-gate.sh</code>, not shipped in the
-package) in all modes on its <code>bin\</code>
-(<code>blinkgtk.dll</code> was compared with the ZIP by SHA-256).
-Windows 11 build 26300, Python 3.12.10, .NET 8.0.33, .NET Framework
-4.x.</p>
+<p>On 2026-12-28 we unpacked the 1.2.8-build6 ZIP that we distribute and
+ran our check (<code>blinkgtk-win-host-gate.sh</code>, not shipped in
+the package) in all modes on its <code>bin\</code>. Windows 11 build
+26300, Python 3.12.10, .NET 8.0.33, .NET Framework 4.x.</p>
 <table>
 <thead>
 <tr>
@@ -155,12 +159,13 @@ check also confirms that the page is displayed and, for Python, that no
 <li>Windows 10, GPUs other than Intel Iris Xe, arm64.</li>
 <li>The SmartScreen screen on a clean Windows (we did not check the
 screen for this version).</li>
-<li>150% and 200% display scaling (measured with build3; see <a
-href="windows-upgrade-notes-en.html">Upgrading from an earlier
-version</a>).</li>
+<li>150% and 200% display scaling (measured with build3, but we did not
+check the size the page is drawn at).</li>
 <li>Long-press and pinch on touch, the IME switching keys on a JIS
 keyboard and AltGr, dragging from a page to the outside.</li>
 <li>For Japanese input, only Microsoft IME.</li>
+<li>Dropping files or text onto an iframe from another site, and touch
+on such an iframe (from the source, a drop goes to the outer page).</li>
 <li><code>BLINKGTK_EXTRA_SCHEMES</code> may not reach the sandboxed
 renderer process (from reading the source; we did not test the
 behavior).</li>
@@ -197,6 +202,10 @@ which is not shipped in the package</td>
 <tr>
 <td>2026-12-28</td>
 <td>Added two known problems</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>Rewritten with the results for 1.2.8-build6</td>
 </tr>
 </tbody>
 </table>

@@ -116,7 +116,7 @@
 ZIP を展開して <code>bin\blinkgtk_browser.exe</code>
 を実行すれば、すぐに動きます (管理者権限は要りません)。<br />
 Linux 版とほぼ同じ API で、同じコードを両方の OS で使えます。</p>
-<p>この頁は <strong>v1.2.8-build5</strong> (Chromium 159.0.8154.112)
+<p>この頁は <strong>v1.2.8-build6</strong> (Chromium 159.0.8154.112)
 の内容です。</p>
 <p><strong>目次</strong>: <a href="#何が作れるか">何が作れるか</a> / <a
 href="#画面の例">画面の例</a> / <a href="#確認した環境">確認した環境</a>
@@ -171,7 +171,7 @@ alt="見本で、C の関数が計算した答え 5 が頁に出ている" /></p
 <tbody>
 <tr>
 <td>版</td>
-<td>v1.2.8-build5 (Chromium 159.0.8154.112)</td>
+<td>v1.2.8-build6 (Chromium 159.0.8154.112)</td>
 </tr>
 <tr>
 <td>OS</td>
@@ -184,8 +184,8 @@ alt="見本で、C の関数が計算した答え 5 が頁に出ている" /></p
 </tr>
 <tr>
 <td>画面の拡大率</td>
-<td>1.2.8-build5 は 125% で確認しました。150% と 200% は 1.2.8-build3
-までの確認です</td>
+<td>1.2.8-build6 は 125% で確認しました。150% と 200% は 1.2.8-build3
+までの確認で、ページが描かれる大きさは確かめていませんでした</td>
 </tr>
 <tr>
 <td>日本語入力</td>
@@ -200,15 +200,13 @@ SmartScreen の画面</td>
 </table>
 <p>検査の項目と結果は、<a
 href="windows-test-results-ja.html">検査の結果</a> にあります。その頁は
-1.2.8-build5 の結果です。</p>
+1.2.8-build6 の結果です。</p>
 <h2 id="既知の制限">既知の制限</h2>
 <ul>
-<li><strong><code>&lt;select&gt;</code>
-の一覧や、色・日付の選択画面を開くと、アプリが応答しなくなります</strong>
-(1.2.8-build5)。</li>
-<li><strong>別のサイトの iframe
-には、マウスとキーボードの入力が届きません</strong>
-(1.2.8-build5)。</li>
+<li><strong>色・日付の選択画面は出ません</strong>
+(1.2.8-build6)。<code>&lt;input type="color"&gt;</code> と
+<code>&lt;input type="date"&gt;</code>
+などで、選択画面を開こうとしても何も表示されません。</li>
 <li><strong>ZIP とインストーラにコード署名はありません。</strong> 初回に
 SmartScreen の警告が出ることがあります
 (下の「初回は警告が出ることがあります」)。</li>
@@ -331,8 +329,8 @@ Linux でも動く C と C++ の API、Electron は JavaScript
 <h2 id="動かす">動かす</h2>
 <h3 id="1-ダウンロードして展開する">1. ダウンロードして展開する</h3>
 <p><a
-href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build5-windows">blinkgtk-dist
-の <code>v1.2.8-build5-windows</code> のリリース</a> から、ZIP
+href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build6-windows">blinkgtk-dist
+の <code>v1.2.8-build6-windows</code> のリリース</a> から、ZIP
 を取得します。</p>
 <table>
 <thead>
@@ -343,16 +341,16 @@ href="https://github.com/daisy19gnu/blinkgtk-dist/releases/tag/v1.2.8-build5-win
 </thead>
 <tbody>
 <tr>
-<td><code>blinkgtk-1.2.8-build5-windows-x64.zip</code></td>
+<td><code>blinkgtk-1.2.8-build6-windows-x64.zip</code></td>
 <td><strong>動かす用</strong> (portable)。まずこちら</td>
 </tr>
 <tr>
-<td><code>blinkgtk-devel-1.2.8-build5-windows-x64.zip</code></td>
+<td><code>blinkgtk-devel-1.2.8-build6-windows-x64.zip</code></td>
 <td><strong>組み込む用</strong> (ヘッダとライブラリ。<a
 href="#組み込む方">組み込む方</a>)</td>
 </tr>
 <tr>
-<td><code>blinkgtk-1.2.8-build5-windows-x64-setup.exe</code></td>
+<td><code>blinkgtk-1.2.8-build6-windows-x64-setup.exe</code></td>
 <td><strong>インストーラ</strong> (任意。ZIP のかわりに使えます)。<a
 href="#インストーラを使う場合">インストーラを使う場合</a></td>
 </tr>
@@ -408,7 +406,7 @@ href="https://learn.microsoft.com/ja-jp/windows/dev-drive/">Microsoft
 <p>開きたいページを指定するときは、コマンドプロンプト
 (スタートメニューで「cmd」を検索) で、展開したフォルダの
 <code>bin</code> へ移ってから実行します。</p>
-<pre><code>cd /d &quot;C:\BlinkGTK\blinkgtk-1.2.8-build5-windows-x64\bin&quot;
+<pre><code>cd /d &quot;C:\BlinkGTK\blinkgtk-1.2.8-build6-windows-x64\bin&quot;
 blinkgtk_browser.exe https://example.com/</code></pre>
 <p>1 行目の <code>C:\BlinkGTK\...</code>
 は例です。<strong>自分が展開した先の実際のパスに置き換えてください</strong>
@@ -420,17 +418,17 @@ blinkgtk_browser.exe https://example.com/</code></pre>
 を組み込むのに必要なものだけを示す、最小のサンプルです。</p>
 <h3 id="インストーラを使う場合">インストーラを使う場合</h3>
 <p>ZIP のかわりに、インストーラ
-<code>blinkgtk-1.2.8-build5-windows-x64-setup.exe</code> (331,223,560
+<code>blinkgtk-1.2.8-build6-windows-x64-setup.exe</code> (331,223,252
 バイト) でも入れられます。中身は portable ZIP
 と同じものです。<strong>ユーザー単位で入るので、管理者権限は要りません。</strong>
 インストール先の既定は
 <code>%LOCALAPPDATA%\Programs\BlinkGTK for Windows</code>
 で、必要な空き領域は、1.2.7-build1 のインストーラでは最低 1.06 GB
-と表示されました (1.2.8-build5
+と表示されました (1.2.8-build6
 では、この表示を確かめ直していません)。<strong>このインストーラにもコード署名はありません。</strong></p>
 <p>次の画面は、Windows 11 (build 26300) の Edge で、1.2.7-build1
 のインストーラを取得して実行したときのもの (2026-11-22 に撮影)
-です。1.2.8-build5
+です。1.2.8-build6
 のインストーラでは、この画面を撮り直していません。他のブラウザでは確かめていません。</p>
 <p><strong>1. ブラウザで取得する (Edge)。</strong>
 ダウンロード欄に「一般的にダウンロードされていません」という警告が出ます。</p>
@@ -517,7 +515,7 @@ alt="blinkgtk_browser が Google のトップページを表示している画�
 <li><p>手元のものの版は、実行ファイルが答えます。サイトや文書の数字ではなく、これを見てください。</p></li>
 </ul>
 <pre><code>&gt; blinkgtk_browser.exe --version
-BlinkGTK 1.2.8-build5 (Chromium 159.0.8154.112)</code></pre>
+BlinkGTK 1.2.8-build6 (Chromium 159.0.8154.112)</code></pre>
 <ul>
 <li>表示されない、白いまま、起動してすぐ終わる、などのときは、<a
 href="#困ったとき">困ったとき</a>へ。</li>
@@ -797,7 +795,7 @@ VS」を開きます。<code>examples\build-example.bat</code> を
 (2026-12-22、1.2.8-build3。同梱の例そのもの)</strong></td>
 <td><code>blinkgtk_host.exe python hello_python.py</code>。Python 3.12
 (python.org 版)、ctypes
-経由、サンドボックス有効。頁が表示されることを確認。1.2.8-build5
+経由、サンドボックス有効。頁が表示されることを確認。1.2.8-build6
 では、試験プログラムで確認しました (<a
 href="windows-test-results-ja.html">検査の結果</a>)</td>
 </tr>
@@ -939,7 +937,7 @@ href="#試験段階の-gpu-の経路"><code>BLINKGTK_WIN_GPU_PATH=vulkan</code><
 版との違い</a> にあります。</p>
 <hr />
 <h2 id="組み込む方">組み込む方</h2>
-<p>devel ZIP (<code>blinkgtk-devel-1.2.8-build5-windows-x64.zip</code>)
+<p>devel ZIP (<code>blinkgtk-devel-1.2.8-build6-windows-x64.zip</code>)
 に、公開 API のヘッダ、インポートライブラリ、GTK4
 の開発用ファイルが入っています。</p>
 <ul>
@@ -1090,7 +1088,7 @@ cmd で環境変数を指定するときは、<code>set "NAME=値"</code>
 <li><strong>試験段階で、Intel Iris Xe の 1
 機種でのみ確認しています。</strong> 他の
 GPU・ドライバーでは未確認です。既定では無効です。</li>
-<li><strong>拡大率の確認</strong>: 1.2.8-build5 では、125%
+<li><strong>拡大率の確認</strong>: 1.2.8-build6 では、125%
 でウィンドウの操作の検査が合格しました。以下は 1.2.8-build3
 までの結果です。125% と 150%
 で、ウィンドウの大きさの変更・最小化と復帰・最大化の検査が合格しました
@@ -1342,6 +1340,10 @@ C の関数を呼ぶ見本、使える言語の表、Windows
 <td>2026-12-28</td>
 <td>既知の制限に、選択の画面で応答しなくなる不具合と、別のサイトの
 iframe に入力が届かない不具合を足した</td>
+</tr>
+<tr>
+<td>2026-12-28</td>
+<td>1.2.8-build6 に合わせて、版・ファイル名・既知の制限を更新した</td>
 </tr>
 </tbody>
 </table>
